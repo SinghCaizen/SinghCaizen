@@ -47,6 +47,7 @@ const INDEX=[
 ['The Road Ahead','index.html#road-ahead','Being built, step by step — the order in which the group intends to build','road ahead future plans steps roadmap foundation growth'],
 ['Leadership','leadership.html','Founder, management team & committees of the board','leadership founder management team board directors people'],
 ['Saurabh Singh — Founder & Owner','saurabh-singh.html','Profile of the group\u2019s founder & owner','saurabh singh founder owner malik chairman profile biography who'],
+['Shivam Singh — Co-Founder, CEO & CFO','leadership.html','Co-Founder of the group, and its Chief Executive Officer & Chief Financial Officer','shivam singh co-founder co founder ceo cfo chief executive officer chief financial officer management'],
 ['Audit Committee','leadership.html#audit-committee','Keeps an independent eye on the group\u2019s finances','audit committee finance accounts oversight board'],
 ['Nomination & Remuneration Committee','leadership.html#nomination-committee','On appointments and fair rewards','nomination remuneration committee appointments board'],
 ['Risk Management Committee','leadership.html#risk-committee','Watches the risks the group carries','risk management committee board'],

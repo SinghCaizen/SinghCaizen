@@ -940,3 +940,16 @@ html.theme-anim .logo-img{animation:logoFade .95s ease}
 .pref-foot .btn:hover{color:#141416}
 .mega{top:calc(100% - 1px)}
 .mega::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px}
+
+/* ===== V67 — Header visibility fix (2026-12-05): when the mega menu is open, the header bar
+   must follow the SITE THEME (same as the mega panel), not the section behind it.
+   Bug: on the homepage in light mode, adapt() picks hdr-dark (white text + white logo)
+   over the hero, and the :has hover rule then painted the header background white
+   (theme --header-bg) — white logo, links and icons on white, all invisible.
+   Fix: mega open => header colours + logo variant switch together with the background. ===== */
+html[data-theme="light"] header:has(.has-drop:hover),html[data-theme="light"] header:has(.mega:hover),html[data-theme="light"] header:has(.has-drop:focus-within){background:#ffffff!important;--header-text:#141414!important;border-bottom-color:#e6e8eb}
+html[data-theme="light"] header:has(.has-drop:hover) .logo-w,html[data-theme="light"] header:has(.mega:hover) .logo-w,html[data-theme="light"] header:has(.has-drop:focus-within) .logo-w{display:none!important}
+html[data-theme="light"] header:has(.has-drop:hover) .logo-d,html[data-theme="light"] header:has(.mega:hover) .logo-d,html[data-theme="light"] header:has(.has-drop:focus-within) .logo-d{display:block!important}
+html[data-theme="dark"] header:has(.has-drop:hover),html[data-theme="dark"] header:has(.mega:hover),html[data-theme="dark"] header:has(.has-drop:focus-within){background:#050505!important;--header-text:#ffffff!important;border-bottom-color:#2c2d31}
+html[data-theme="dark"] header:has(.has-drop:hover) .logo-w,html[data-theme="dark"] header:has(.mega:hover) .logo-w,html[data-theme="dark"] header:has(.has-drop:focus-within) .logo-w{display:block!important}
+html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dark"] header:has(.mega:hover) .logo-d,html[data-theme="dark"] header:has(.has-drop:focus-within) .logo-d{display:none!important}
