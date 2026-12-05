@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://singhcaizen.github.io/SinghCaizen/sitemap.xml
