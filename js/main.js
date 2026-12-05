@@ -19,14 +19,14 @@ if(btn&&nav){
  }));
 }
 // Preloader
-var __plT0=Date.now();addEventListener('load',()=>setTimeout(()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')},Math.max(0,1650-(Date.now()-__plT0))));setTimeout(()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')},4200);
+addEventListener('load',()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')});setTimeout(()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')},4200);
 // Reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom,.img-reveal,.timeline').forEach(el=>io.observe(el));
 // Counters
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  const end=+e.target.dataset.count,t0=performance.now();
- (function tick(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN')+(p===1?'+':'');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
+ (function tick(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 // Hero slider
 const slides=document.querySelectorAll('.hero-slide'),dots=document.querySelectorAll('.hero-dots button');
@@ -35,27 +35,28 @@ if(slides.length){let cur=0,timer;
  const auto=()=>timer=setInterval(()=>show((cur+1)%slides.length),6500);auto();
  dots.forEach((d,i)=>d.addEventListener('click',()=>{clearInterval(timer);show(i);auto()}));}
 // Search overlay
-const SITES=[['Home','index.html','Singh Caizen Group — homepage'],['About Singh Caizen','about.html','Our story, vision, mission & values'],['Our Businesses','businesses.html','Companies & divisions of the group'],['Leadership','leadership.html','Founder & leadership'],['Newsroom','news.html','News, stories & updates'],['Careers','careers.html','Jobs & life at the group'],['Worldwide','worldwide.html','Rooted in India — global outlook & roadmap'],['Contact Us','contact.html','Enquiries, email & address']];
+const SITES=[['Home','index.html','Singh Caizen Group — homepage'],['About Singh Caizen','about.html','Our story, vision, mission & values'],['Our Businesses','businesses.html','Companies & divisions of the group'],['Leadership','leadership.html','Founder & leadership'],['Newsroom','news.html','News, stories & updates'],['Careers','careers.html','Jobs & life at the group'],['Worldwide','worldwide.html','Rooted in India — global outlook & roadmap'],['Privacy Policy','privacy.html','How Singh Caizen handles your information','privacy policy data protection cookies information rights'],
+['Contact Us','contact.html','Enquiries, email & address']];
 // Full-site content index: everything on the website can be found from search
 const INDEX=[
 ['Home','index.html','Singh Caizen Group — homepage','home main start singh caizen group website'],
 ['About Singh Caizen','about.html','Our story, vision, mission & values','about story vision mission values journey foundation beginning company profile'],
 ['Our Businesses','businesses.html','Companies & divisions of the group','business businesses companies divisions verticals sectors work'],
-['Divisions 01–03 — Revealing Soon','businesses.html','The group\u2019s first divisions are being prepared for their reveal','division 01 02 03 revealing soon coming soon new business sector launch'],
-['Singh Caizen Tower','businesses.html','The group\u2019s first announced company — Division 04','tower division 04 building company landmark spaces first company'],
-['The Road Ahead','index.html','Being built, step by step — the order in which the group intends to build','road ahead future plans steps roadmap foundation growth'],
+['Divisions 01–03 — Revealing Soon','businesses.html#divisions','The group\u2019s first divisions are being prepared for their reveal','division 01 02 03 revealing soon coming soon new business sector launch'],
+['Singh Caizen Tower','businesses.html#tower','The group\u2019s first announced company — Division 04','tower division 04 building company landmark spaces first company'],
+['The Road Ahead','index.html#road-ahead','Being built, step by step — the order in which the group intends to build','road ahead future plans steps roadmap foundation growth'],
 ['Leadership','leadership.html','Founder, management team & committees of the board','leadership founder management team board directors people'],
 ['Saurabh Singh — Founder & Owner','saurabh-singh.html','Profile of the group\u2019s founder & owner','saurabh singh founder owner malik chairman profile biography who'],
-['Audit Committee','leadership.html','Keeps an independent eye on the group\u2019s finances','audit committee finance accounts oversight board'],
-['Nomination & Remuneration Committee','leadership.html','On appointments and fair rewards','nomination remuneration committee appointments board'],
-['Risk Management Committee','leadership.html','Watches the risks the group carries','risk management committee board'],
-['IT Strategy Committee','leadership.html','Guides the group\u2019s technology choices','it strategy committee technology digital board'],
-['CSR & ESG Committee','leadership.html','On the group\u2019s responsibilities to society','csr esg committee social responsibility environment board'],
+['Audit Committee','leadership.html#audit-committee','Keeps an independent eye on the group\u2019s finances','audit committee finance accounts oversight board'],
+['Nomination & Remuneration Committee','leadership.html#nomination-committee','On appointments and fair rewards','nomination remuneration committee appointments board'],
+['Risk Management Committee','leadership.html#risk-committee','Watches the risks the group carries','risk management committee board'],
+['IT Strategy Committee','leadership.html#it-committee','Guides the group\u2019s technology choices','it strategy committee technology digital board'],
+['CSR & ESG Committee','leadership.html#csr-committee','On the group\u2019s responsibilities to society','csr esg committee social responsibility environment board'],
 ['Newsroom','news.html','News, stories & updates from the group','news press media stories updates khabar samachar'],
-['Building teams that improve every day','news.html','How we hire — and how our people keep growing','teams hiring people growth story news'],
-['Focused on quality, project after project','news.html','How our divisions hold a single standard of quality','quality standard project story news'],
-['Committees before companies','news.html','Why the group is setting up its oversight before its businesses','committees governance oversight story news'],
-['India first, with the world in view','news.html','One home ground — and a roadmap that reaches further','india world global story news'],
+['Building teams that improve every day','news.html#story-teams','How we hire — and how our people keep growing','teams hiring people growth story news'],
+['Focused on quality, project after project','news.html#story-quality','How our divisions hold a single standard of quality','quality standard project story news'],
+['Committees before companies','news.html#story-committees','Why the group is setting up its oversight before its businesses','committees governance oversight story news'],
+['India first, with the world in view','news.html#story-india','One home ground — and a roadmap that reaches further','india world global story news'],
 ['Careers','careers.html','Jobs, life at the group & FAQs','careers jobs naukri vacancy hiring work job apply life faq'],
 ['Worldwide','worldwide.html','Rooted in India — global outlook, regions & roadmap','worldwide global world international regions middle east europe north america asia pacific abroad countries'],
 ['Contact Us','contact.html','Enquiries, email & the contact form','contact email phone address sampark pata enquiry form reach mail info'],
@@ -87,7 +88,7 @@ if(rail){document.querySelectorAll('.rail-nav button').forEach((b,i)=>b.addEvent
 // Smart header: hide on scroll down, show on scroll up or when scrolling stops; adapt colour to section behind
 (function(){
  const hdr=document.querySelector('header'); if(!hdr)return;
- let lastY=scrollY, idleT=null, ticking=false;
+ let lastY=scrollY, ticking=false;
  function adapt(){
    let dark=null;
    try{
@@ -113,15 +114,8 @@ if(rail){document.querySelectorAll('.rail-nav button').forEach((b,i)=>b.addEvent
    if(y>340 && y>lastY+4 && !document.querySelector('nav.main.open')) hdr.classList.add('hdr-hide');
    else if(y<lastY-4 || y<=340) hdr.classList.remove('hdr-hide');
    lastY=y;
-   clearTimeout(idleT); idleT=setTimeout(()=>hdr.classList.remove('hdr-hide'),900);
    if(!ticking){ticking=true;requestAnimationFrame(()=>{adapt();ticking=false})}
  }
- let lastEvt=Date.now(), lastSeenY=scrollY;
- addEventListener('wheel',()=>{lastEvt=Date.now()},{passive:true});
- addEventListener('touchmove',()=>{lastEvt=Date.now()},{passive:true});
- const _origScroll=onScroll;
- addEventListener('scroll',()=>{lastEvt=Date.now()},{passive:true});
- setInterval(()=>{ if(hdr.classList.contains('hdr-hide') && Date.now()-lastEvt>900 && scrollY===lastSeenY) hdr.classList.remove('hdr-hide'); lastSeenY=scrollY; },350);
  addEventListener('scroll',onScroll,{passive:true});
  addEventListener('resize',adapt);
  const mb=document.querySelector('.menu-btn'); if(mb)mb.addEventListener('click',()=>hdr.classList.remove('hdr-hide'));
@@ -129,7 +123,7 @@ if(rail){document.querySelectorAll('.rail-nav button').forEach((b,i)=>b.addEvent
  adapt();
 })();
 
-// Contact form — every field is required (*). Messages are delivered to the owner's
+// Contact form — every field except the mobile number is required (*). Messages are delivered to the owner's
 // inbox via Web3Forms (free). Paste the access key between the quotes to go live;
 // until then the form politely reports that the service is being connected.
 // Accordions (board committees, careers FAQ)
@@ -151,15 +145,15 @@ const WEB3FORMS_KEY = '94e01d94-8fae-4cdc-b9b9-716cf169d7dc';
    const phone=document.getElementById('cfPhone').value.trim();
    const subject=document.getElementById('cfSubject').value.trim();
    const message=document.getElementById('cfMessage').value.trim();
-   if(!name||!email||!phone||!subject||!message){ setStatus('Please fill all the required fields (marked *).','err'); return; }
+   if(!name||!email||!subject||!message){ setStatus('Please fill all the required fields (marked *).','err'); return; }
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setStatus('Please enter a valid email address.','err'); document.getElementById('cfEmail').focus(); return; }
    const digits=phone.replace(/\D/g,''); const cc=(window.__scCountry?window.__scCountry():{name:'India',dial:'91',len:10});
-   if(cc.len? digits.length!==cc.len : (digits.length<5||digits.length>15)){ setStatus('Please enter a valid mobile number for '+cc.name+(cc.len?' ('+cc.len+' digits)':'')+'.','err'); document.getElementById('cfPhone').focus(); return; }
+   if(phone && (digits.length<5||digits.length>15)){ setStatus('Please enter a valid mobile number (up to 15 digits).','err'); document.getElementById('cfPhone').focus(); return; }
    if(!WEB3FORMS_KEY){ setStatus('The message service is being connected. Please try again shortly.','err'); return; }
    var hp=document.getElementById('cfWebsite'); if(hp&&hp.value){ setStatus('\u2713 Thank you, '+name.split(' ')[0]+'. Your message has been sent \u2014 we will get back to you shortly.','ok'); form.reset(); return; }
    btn.disabled=true; btn.textContent='Sending...';
    try{
-     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY, subject:'New enquiry from the Singh Caizen website: '+subject, from_name:'Singh Caizen Website', name:name, email:email, phone:'+'+cc.dial+' '+digits, phone_country:cc.name, message:message})});
+     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:WEB3FORMS_KEY, subject:'New enquiry from the Singh Caizen website: '+subject, from_name:'Singh Caizen Website', name:name, email:email, phone:digits?('+'+cc.dial+' '+digits):'', phone_country:cc.name, message:message})});
      const data=await r.json();
      if(data && data.success){ setStatus('\u2713 Thank you, '+name.split(' ')[0]+'. Your message has been sent — we will get back to you shortly.','ok'); form.reset(); if(window.__scResetCountry)window.__scResetCountry(); }
      else setStatus('Could not send your message. Please try again.','err');
@@ -183,7 +177,7 @@ const CC_DATA=("India|91|10;United States|1|10;Canada|1|10;United Kingdom|44|10;
       li.innerHTML='<span></span><span class="cc-code">+'+c.dial+'</span>'; li.firstChild.textContent=c.name;
       li.addEventListener('click',function(){ pick(c,true); }); list.appendChild(li); });
     if(!list.children.length){ list.innerHTML='<li class="cc-empty">No country found</li>'; } }
-  function apply(){ label.textContent='+'+current.dial; phoneIn.maxLength=current.len?current.len:15; }
+  function apply(){ label.textContent='+'+current.dial; phoneIn.maxLength=15; }
   function pick(c,focus){ current=c; apply(); close(); if(focus)phoneIn.focus(); }
   function open(){ render(''); search.value=''; panel.hidden=false; btn.setAttribute('aria-expanded','true'); setTimeout(function(){search.focus();},40); }
   function close(){ panel.hidden=true; btn.setAttribute('aria-expanded','false'); }
@@ -294,7 +288,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   function closeLegal(){ ov.classList.remove('show'); if(!pov.classList.contains('show'))document.body.style.overflow=''; }
   ov.addEventListener('click',function(e){ if(e.target===ov)closeLegal(); });
   ov.querySelector('.legal-x').addEventListener('click',closeLegal);
-  var MAP={'Privacy Policy':'privacy','Terms of Use':'terms','Equal Opportunity':'equal','Sitemap':'sitemap'};
+  var MAP={'Terms of Use':'terms','Equal Opportunity':'equal','Sitemap':'sitemap'};
   document.querySelectorAll('footer a').forEach(function(a){ var tx=(a.textContent||'').trim(); var k=MAP[tx];
     if(k){ a.addEventListener('click',function(e){ e.preventDefault(); openLegal(k); }); }
     else if(tx==='Cookie Preferences'){ a.addEventListener('click',function(e){ e.preventDefault(); if(window.__openPrefs)window.__openPrefs(); }); } });
@@ -314,7 +308,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   var prefs={essential:true,advertising:false,analytics:false,performance:false};
   try{ var saved=localStorage.getItem('sc-cookie-prefs'); if(saved){ var sp=JSON.parse(saved); for(var k in prefs){ if(typeof sp[k]==='boolean')prefs[k]=sp[k]; } prefs.essential=true; } }catch(e){}
   var pov=document.createElement('div'); pov.className='pref-overlay';
-  pov.innerHTML='<div class="pref-modal" role="dialog" aria-modal="true"><div class="pref-head"><img class="modal-logo" src="images/logo-white.svg" alt="Singh Caizen"><h2>Your Cookie Preferences</h2><button type="button" class="legal-x pref-x" aria-label="Close">\u00d7</button></div><p class="pref-intro">We use different types of cookies to optimize your experience on our website. Click on the categories below to learn more about their purpose. You may choose which types of cookies to allow and can change your preferences at any time. Remember that disabling cookies may affect your experience on the website. You can learn more about how we use cookies by visiting our <a href="#" class="pref-pol" style="color:#e31837">Privacy Policy</a>.</p><div class="pref-grid"><div class="pref-cats"></div><div class="pref-pane"></div></div><div class="pref-foot"><button type="button" class="cookie-no pref-save">Save My Preferences</button><button type="button" class="btn pref-all">Accept All</button></div></div>';
+  pov.innerHTML='<div class="pref-modal" role="dialog" aria-modal="true"><div class="pref-head"><img class="modal-logo" src="images/logo-white.svg" alt="Singh Caizen"><h2>Your Cookie Preferences</h2><button type="button" class="legal-x pref-x" aria-label="Close">\u00d7</button></div><p class="pref-intro">We use different types of cookies to optimize your experience on our website. Click on the categories below to learn more about their purpose. You may choose which types of cookies to allow and can change your preferences at any time. Remember that disabling cookies may affect your experience on the website. You can learn more about how we use cookies by visiting our <a href="privacy.html" class="pref-pol" style="color:#e31837">Privacy Policy</a>.</p><div class="pref-grid"><div class="pref-cats"></div><div class="pref-pane"></div></div><div class="pref-foot"><button type="button" class="cookie-no pref-save">Save My Preferences</button><button type="button" class="btn pref-all">Accept All</button></div></div>';
   document.body.appendChild(pov);
   var catsEl=pov.querySelector('.pref-cats'), paneEl=pov.querySelector('.pref-pane'), curCat='essential';
   function renderCats(){ catsEl.innerHTML=''; CATS.forEach(function(ct){ var b=document.createElement('button'); b.type='button'; b.className='pref-cat'+(ct.id===curCat?' sel':'')+(prefs[ct.id]?' on':''); b.innerHTML='<span class="tick">\u2713</span>'+ct.name; b.addEventListener('click',function(){ curCat=ct.id; renderCats(); renderPane(); }); catsEl.appendChild(b); }); }
@@ -327,7 +321,6 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   function closePrefs(){ pov.classList.remove('show'); if(!ov.classList.contains('show'))document.body.style.overflow=''; if(typeof bar!=='undefined'&&bar)bar.classList.remove('bar-hide'); }
   pov.addEventListener('click',function(e){ if(e.target===pov)closePrefs(); });
   pov.querySelector('.pref-x').addEventListener('click',closePrefs);
-  pov.querySelector('.pref-pol').addEventListener('click',function(e){ e.preventDefault(); closePrefs(); openLegal('privacy'); });
   function savePrefs(choice){ try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
   pov.querySelector('.pref-save').addEventListener('click',function(){ savePrefs('custom'); closePrefs(); hideBar(); });
   pov.querySelector('.pref-all').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); closePrefs(); hideBar(); renderPane(); });
@@ -339,13 +332,12 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   var ckForce=location.search.indexOf('ckbar')>-1;
   try{ if(ckForce||!localStorage.getItem('sc-cookie-choice')){
     bar=document.createElement('div'); bar.className='cookie-bar';
-    bar.innerHTML='<div class="cookie-ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.4" fill="#fff" stroke="none"/><circle cx="15.2" cy="10.6" r="1.4" fill="#fff" stroke="none"/><circle cx="10.4" cy="15.2" r="1.4" fill="#fff" stroke="none"/><circle cx="15.6" cy="15.8" r="1.1" fill="#fff" stroke="none"/></svg></div><p><b>We use cookies</b>We store small settings on your device to give you a better experience. By using our website you agree to <a class="cookie-pol">our policies</a>.</p><div class="cookie-btns"><button type="button" class="btn cookie-ok">Accept</button><button type="button" class="cookie-no cookie-rej">Reject</button><button type="button" class="cookie-no cookie-pref">Preferences</button></div>';
+    bar.innerHTML='<div class="cookie-ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.4" fill="#fff" stroke="none"/><circle cx="15.2" cy="10.6" r="1.4" fill="#fff" stroke="none"/><circle cx="10.4" cy="15.2" r="1.4" fill="#fff" stroke="none"/><circle cx="15.6" cy="15.8" r="1.1" fill="#fff" stroke="none"/></svg></div><p><b>We use cookies</b>We store small settings on your device to give you a better experience. By using our website you agree to <a class="cookie-pol" href="privacy.html">our policies</a>.</p><div class="cookie-btns"><button type="button" class="btn cookie-ok">Accept</button><button type="button" class="cookie-no cookie-rej">Reject</button><button type="button" class="cookie-no cookie-pref">Preferences</button></div>';
     document.body.appendChild(bar);
     setTimeout(function(){ if(bar)bar.classList.add('show'); },1400);
     bar.querySelector('.cookie-ok').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); hideBar(); });
     bar.querySelector('.cookie-rej').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
     bar.querySelector('.cookie-pref').addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
-    bar.querySelector('.cookie-pol').addEventListener('click',function(){ openLegal('privacy'); });
   } }catch(e){}
 })();
 

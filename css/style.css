@@ -109,7 +109,7 @@ html[data-theme="light"] .theme-icon-moon{display:block}
 .hero p{font-size:19px;color:#edeae2;margin:18px 0 28px;max-width:640px}
 .hero .eyebrow{color:#ffb59d}
 .hero-dots{position:absolute;z-index:3;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:9px}
-.hero-dots button{width:34px;height:4px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:.3s}
+.hero-dots button{width:34px;height:32px;border:0;background:rgba(255,255,255,.45);background-clip:content-box;cursor:pointer;padding:14px 0;transition:.3s}
 .hero-dots button.active{background:var(--yellow);width:52px}
 .hero-anim{animation:riseIn 1s cubic-bezier(.22,.8,.3,1) both}
 .hero-anim.d1{animation-delay:.15s}.hero-anim.d2{animation-delay:.3s}
@@ -931,3 +931,12 @@ html.theme-anim .logo-img{animation:logoFade .95s ease}
 [data-theme="light"] .logo-panel{background:linear-gradient(150deg,#fffdf6,#f3ecd9);border-color:#e3d5ac}
 [data-theme="light"] .logo-panel .lp-w{display:none}
 [data-theme="light"] .logo-panel .lp-d{display:block}
+
+/* ===== Bug fixes 2026-12-05: button hover text + mega-menu bridge (no design change) ===== */
+.btn.gold:hover{color:#141416}
+.btn.ghost:hover{color:#141416}
+.btn.light:hover{color:#141416}
+.btn.light-btn:hover{color:#ffffff}
+.pref-foot .btn:hover{color:#141416}
+.mega{top:calc(100% - 1px)}
+.mega::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px}
