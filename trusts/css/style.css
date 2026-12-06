@@ -431,3 +431,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .rise{animation:none;opacity:1;transform:none}
   .marquee .track{animation:none}
 }
+
+/* === v17: buttons redesigned (owner request) — colour-swap hover, springy motion, bolder arrows. Rest of the site unchanged. === */
+.btn{background:linear-gradient(135deg,#a92c34,#7e1a20);border-color:#671218;box-shadow:0 8px 20px rgba(103,18,24,.22);transition:transform .45s cubic-bezier(.34,1.4,.64,1),box-shadow .45s ease,background .35s ease,color .35s ease,border-color .35s ease}
+.btn:hover{background:linear-gradient(135deg,#dcb845,#bd9426);border-color:#a37f1e;color:#241c04;transform:translateY(-3px) scale(1.03);box-shadow:0 18px 36px rgba(151,117,29,.40)}
+.btn:active{transform:translateY(-1px) scale(.97)}
+.btn::before{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transition:transform .6s ease}
+.btn.gold{background:linear-gradient(135deg,#dcb845,#bd9426);border-color:#a37f1e;color:#241c04;box-shadow:0 8px 20px rgba(151,117,29,.28)}
+.btn.gold:hover{background:linear-gradient(135deg,#a92c34,#7e1a20);border-color:#671218;color:#fdf9ec;box-shadow:0 18px 36px rgba(103,18,24,.42)}
+.btn.light{background:#fdf9ec;border-color:#fdf9ec;color:#7e1a20}
+.btn.light:hover{background:linear-gradient(135deg,#dcb845,#bd9426);border-color:#a37f1e;color:#241c04;box-shadow:0 18px 36px rgba(151,117,29,.40)}
+.btn.ghost{background:transparent;color:#7e1a20;border-color:#7e1a20;box-shadow:none}
+.btn.ghost:hover{background:linear-gradient(135deg,#a92c34,#7e1a20);border-color:#671218;color:#fdf9ec;box-shadow:0 16px 32px rgba(103,18,24,.35)}
+.arrow-link span{font-weight:900;font-size:1.22em;line-height:1;-webkit-text-stroke:.7px currentColor;transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
+.arrow-link:hover span{transform:translateX(3px)}
+.fcard .go svg{width:24px;height:24px}
+.backtop svg{width:23px;height:23px}
+header nav.main a.grp{font-weight:800}
