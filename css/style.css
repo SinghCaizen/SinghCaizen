@@ -960,3 +960,9 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
 .arrow-link .arr{font-weight:900;-webkit-text-stroke:.8px currentColor;font-size:1.2em;line-height:1}
 .subscribe button{font-weight:900;-webkit-text-stroke:.9px currentColor;font-size:22px}
 .t-subscribe button{font-weight:900;-webkit-text-stroke:.9px currentColor;font-size:23px}
+
+/* === Rail nav redesigned (owner request 2026-12-06): chunky arrows, stronger round buttons === */
+.rail-nav button{width:52px;height:52px;border:2px solid var(--line);background:var(--card);color:var(--text);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(20,22,26,.10);transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.rail-nav button svg{width:24px;height:24px}
+.rail-nav button:hover{background:var(--blue-bright);border-color:var(--blue-bright);color:#fff;transform:scale(1.07);box-shadow:0 10px 22px rgba(232,38,63,.35)}
+.rail-nav button:active{transform:scale(.95)}
