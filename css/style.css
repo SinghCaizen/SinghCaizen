@@ -966,3 +966,41 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
 .rail-nav button svg{width:24px;height:24px}
 .rail-nav button:hover{background:var(--blue-bright);border-color:var(--blue-bright);color:#fff;transform:scale(1.07);box-shadow:0 10px 22px rgba(232,38,63,.35)}
 .rail-nav button:active{transform:scale(.95)}
+
+/* === V70 — Entry popup redesign (owner request 2026-12-06): plain corporate notice, no invitation-card look ===
+   Flat ivory card, red top strip, left-aligned type in the site's own font. No serif display headline, no gold
+   double frame, no shine or liquid-glass animation, no animated check-ring badge. */
+.teaser-overlay{background:rgba(3,4,6,.68);backdrop-filter:none}
+.teaser-overlay .teaser-card{background:#fdfcf8;color:#17171a;border:1px solid #d8d2c2;border-top:4px solid #e31837;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:34px 36px 28px;text-align:left;max-height:88dvh}
+.teaser-card::before,.teaser-card::after{display:none}
+.teaser-overlay.show .teaser-card{animation:tNotice .45s cubic-bezier(.22,.8,.3,1) forwards}
+@keyframes tNotice{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.teaser-overlay .teaser-logo{height:44px;margin:0 0 16px}
+.teaser-overlay .teaser-eyebrow{color:#6f6a5e;justify-content:flex-start;font-size:11px;letter-spacing:.26em}
+.teaser-eyebrow::before,.teaser-eyebrow::after{display:none}
+.teaser-overlay .teaser-title{color:#17171a;font-family:inherit;letter-spacing:.26em;text-align:left}
+.teaser-overlay .teaser-head{font-family:inherit;font-weight:800;color:#17171a;letter-spacing:.01em;text-transform:uppercase;font-size:clamp(30px,6vw,40px);margin-top:8px;background:none;-webkit-background-clip:initial;background-clip:initial;animation:none}
+.teaser-head em{font-style:normal;background:none;color:#e31837;-webkit-background-clip:initial;background-clip:initial;animation:none}
+.teaser-overlay .teaser-line{margin:16px 0 0;width:56px;height:3px;background:#e31837;animation:none}
+.teaser-overlay .teaser-copy{color:#44403a;margin:14px 0 0;max-width:none;font-size:15.5px}
+.teaser-overlay .teaser-form{margin-top:20px}
+.teaser-overlay .teaser-form input{background:#fff;border-color:#c9c2ae;border-radius:4px}
+.teaser-overlay .teaser-form input:focus{outline:2px solid #e31837}
+.teaser-overlay .teaser-note{text-align:left}
+.teaser-overlay .teaser-enter{color:#c00f2a;margin-top:10px;padding:6px 0}
+.teaser-overlay .teaser-x{background:#fff;border:1px solid #d8d2c2;border-radius:4px;color:#33312c;top:12px;right:12px}
+.done-badge{display:none!important}
+.teaser-overlay .teaser-done{text-align:left;margin-top:20px}
+.teaser-done.show{animation:tNotice .4s ease both}
+.teaser-overlay .teaser-done-title{font-family:inherit;font-size:23px;font-weight:700;color:#17171a}
+.teaser-done-title::before{content:"";display:block;width:56px;height:3px;background:#e31837;margin-bottom:16px}
+.teaser-overlay .teaser-done-sub{color:#44403a}
+.teaser-overlay .teaser-card.bye{animation:tByeNotice .35s ease forwards}
+@keyframes tByeNotice{to{opacity:0;transform:translateY(8px)}}
+@media(max-width:640px){
+ .teaser-overlay{padding:16px}
+ .teaser-overlay .teaser-card{width:100%;max-height:84dvh;padding:26px 22px 22px;border-radius:6px;background:#fdfcf8;backdrop-filter:none;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+ .teaser-overlay.show .teaser-card{animation:tNotice .45s cubic-bezier(.22,.8,.3,1) forwards}
+ .teaser-overlay .teaser-logo{height:38px;margin-bottom:12px}
+ .teaser-overlay .teaser-head{font-size:30px}
+}
