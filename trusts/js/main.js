@@ -12,11 +12,22 @@
   function on(){ h.classList.toggle('scrolled', scrollY>30); }
   addEventListener('scroll', on, {passive:true}); on();
 })();
-// Mobile menu
+// Mobile menu (accessible: aria-expanded state, Escape to close, scroll lock via CSS,
+// closed menu is inert so its links cannot take keyboard focus)
 (function(){
   var b=document.querySelector('.burger'); if(!b) return;
-  b.addEventListener('click', function(){ document.body.classList.toggle('menu-open'); });
-  document.querySelectorAll('.mnav a').forEach(function(a){ a.addEventListener('click', function(){ document.body.classList.remove('menu-open'); }); });
+  var nav=document.querySelector('.mnav');
+  function set(open){
+    document.body.classList.toggle('menu-open', open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if(nav && 'inert' in nav) nav.inert = !open;
+  }
+  if(nav && 'inert' in nav) nav.inert = true;
+  b.addEventListener('click', function(){ set(!document.body.classList.contains('menu-open')); });
+  document.querySelectorAll('.mnav a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.body.classList.contains('menu-open')){ set(false); b.focus(); } });
+  addEventListener('resize', function(){ if(innerWidth>1020 && document.body.classList.contains('menu-open')) set(false); });
 })();
 // Reveal on scroll
 (function(){
@@ -32,24 +43,34 @@
   addEventListener('load', scan);
 })();
 // Contact form (Web3Forms — same inbox as the group website)
+// NOTE (security): the Web3Forms access_key below is a PUBLIC form identifier, not a
+// secret — Web3Forms is designed for static sites and the key only routes submissions
+// to the owner's inbox. Real protection is dashboard-side and cannot be set from code:
+// in the Web3Forms dashboard for this key, enable (1) Domain Restriction limited to
+// singhcaizen.github.io and (2) hCaptcha spam protection, then add the hCaptcha widget
+// markup before the submit button if that protection is switched on.
 (function(){
   var f=document.getElementById('cform'); if(!f) return;
   var st=document.getElementById('fstatus');
+  var btn=f.querySelector('button[type=submit]');
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var name=f.querySelector('[name=name]').value.trim(),
         email=f.querySelector('[name=email]').value.trim(),
         subject=f.querySelector('[name=subject]').value,
         msg=f.querySelector('[name=message]').value.trim();
-    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !msg){ st.className='fstatus err'; st.textContent='Please fill your name, a valid email and your message.'; return; }
+    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !msg){ st.className='fstatus err'; st.style.display='block'; st.textContent='Please fill your name, a valid email and your message.'; return; }
     if(f.querySelector('[name=website]').value){ f.reset(); st.className='fstatus ok'; st.style.display='block'; st.textContent='Thank you — your message has been sent. We will reply as soon as we can.'; return; }
     st.className='fstatus'; st.style.display='block'; st.textContent='Sending…';
+    if(btn){ btn.disabled=true; btn.style.opacity='.6'; btn.style.pointerEvents='none'; }
+    function done(){ if(btn){ btn.disabled=false; btn.style.opacity=''; btn.style.pointerEvents=''; } }
     fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
       body: JSON.stringify({access_key:'94e01d94-8fae-4cdc-b9b9-716cf169d7dc', subject:'Singh Caizen Trusts — '+subject+': '+name, from_name:'Singh Caizen Trusts Website', name:name, email:email, phone:f.querySelector('[name=phone]').value.trim(), message:msg})
     }).then(function(r){ return r.json(); }).then(function(d){
-      if(d && d.success){ f.reset(); st.className='fstatus ok'; st.textContent='Thank you — your message has been sent. We will reply as soon as we can.'; }
-      else { st.className='fstatus err'; st.textContent='Could not send right now. Please try again, or write to singhcaizen@outlook.in.'; }
-    }).catch(function(){ st.className='fstatus err'; st.textContent='Could not send right now. Please try again, or write to singhcaizen@outlook.in.'; });
+      done();
+      if(d && d.success){ f.reset(); st.className='fstatus ok'; st.style.display='block'; st.textContent='Thank you — your message has been sent. We will reply as soon as we can.'; }
+      else { st.className='fstatus err'; st.style.display='block'; st.textContent='Could not send right now. Please try again, or write to singhcaizen@outlook.in.'; }
+    }).catch(function(){ done(); st.className='fstatus err'; st.style.display='block'; st.textContent='Could not send right now. Please try again, or write to singhcaizen@outlook.in.'; });
   });
 })();
 // Year
@@ -78,9 +99,11 @@
     if(reg().indexOf(em)>-1){ st.textContent='This email is already on the list — you are already registered.'; return; }
     st.textContent='Joining…';
     var fd=new FormData(); fd.append('EMAIL', em); fd.append('locale','en'); fd.append('email_address_check','');
+    // Brevo is called with mode:'no-cors', so the actual response can never be read back.
+    // Therefore no success is claimed and the email is NOT stored as registered here —
+    // registration is only complete when the visitor confirms from Brevo's email.
     fetch(U, {method:'POST', body:fd, mode:'no-cors'}).then(function(){
-      var r=reg(); r.push(em); try{ localStorage.setItem('sc-reg-emails', JSON.stringify(r)); }catch(e){}
-      input.value=''; st.textContent='Done — please confirm from the email we have just sent you.';
+      input.value=''; st.textContent='Your subscription request has been submitted.';
     }).catch(function(){ st.textContent='Could not join right now — please try again.'; });
   });
 })();
@@ -104,7 +127,7 @@
     v.playbackRate=0.55;
     var p=v.play(); if(p && p.catch) p.catch(function(){});
     vids.forEach(function(o,j){ o.classList.toggle('on', j===i); if(j!==i && !o.paused) o.pause(); });
-    dots.forEach(function(d,j){ d.classList.toggle('on', j===i); });
+    dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
     cur=i;
     clearTimeout(timer);
     timer=setTimeout(next, 9000);
