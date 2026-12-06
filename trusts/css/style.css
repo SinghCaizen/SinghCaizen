@@ -448,3 +448,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fcard .go svg{width:24px;height:24px}
 .backtop svg{width:23px;height:23px}
 header nav.main a.grp{font-weight:800}
+
+/* === v18: ALL buttons now match the main Singh Caizen site (owner request) — Mahindra red #e8263f, gold #f5a623, white sweep wipe on hover, text turns near-black, small lift. Trusts shapes/design unchanged; v17 swap style superseded. === */
+.btn{z-index:1;background:#e8263f;border-color:#e8263f;color:#fff;box-shadow:0 8px 20px rgba(232,38,63,.25);transition:transform .3s ease,box-shadow .3s ease,color .3s ease,border-color .3s ease,background .3s ease}
+.btn::before{background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.25,1);z-index:-1}
+.btn:hover{background:#e8263f;color:#141416;border-color:transparent;transform:translateY(-2px) scale(1);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.btn:hover::before{transform:scaleX(1)}
+.btn:active{transform:translateY(0)}
+.btn.gold{background:#f5a623;border-color:#f5a623;color:#141414;box-shadow:0 8px 20px rgba(245,166,35,.30)}
+.btn.gold:hover{background:#ffb63e;color:#141416;border-color:transparent}
+.btn.light{background:#fdf9ec;border-color:#fdf9ec;color:#141416;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.light::before{background:#e8263f}
+.btn.light:hover{background:#fdf9ec;color:#fff;border-color:transparent}
+.btn.ghost{background:transparent;border-color:#e8263f;color:#e8263f;box-shadow:none}
+.btn.ghost:hover{color:#141416;border-color:transparent}
+header nav.main a.grp{background:#e8263f;border:1.5px solid #e8263f;color:#fff;animation:none;box-shadow:0 8px 20px rgba(232,38,63,.30);z-index:1}
+.hdr-ready header nav.main a.grp{animation:none;background:#e8263f}
+header nav.main a.grp::before{background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.25,1);animation:none;z-index:-1}
+header nav.main a.grp:hover{background:#e8263f;color:#141416;transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22);animation:none}
+header nav.main a.grp:hover::before{transform:scaleX(1)}
+.fcard:hover .go,.fcard:focus-visible .go{background:#e8263f;border-color:#e8263f;color:#fdf9ec;animation:none;box-shadow:0 12px 26px rgba(232,38,63,.40)}
+.fnews button{background:#f5a623;color:#141414}
+.fnews button:hover{background:#fff;color:#141416}
+.backtop:hover{background:#e8263f}
