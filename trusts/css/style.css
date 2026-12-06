@@ -428,7 +428,6 @@ header nav.main a.grp:hover{animation:grpSlide 5s linear infinite;transform:tran
 /* === a11y + motion safety (visual design unchanged) === */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion: reduce){
-  .hero .bg video{display:none}
   .rise{animation:none;opacity:1;transform:none}
   .marquee .track{animation:none}
 }

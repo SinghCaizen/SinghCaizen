@@ -120,12 +120,21 @@
     v.addEventListener('error', function(){ if(dead.indexOf(i)<0) dead.push(i); if(i===cur) next(); });
   });
   function alive(i){ return dead.indexOf(i)<0; }
+  function tryPlay(v){
+    v.muted=true; v.playbackRate=0.55;
+    var p=v.play(); if(p && p.catch) p.catch(function(){ armRetry(); });
+  }
+  var retryArmed=false;
+  function armRetry(){
+    if(retryArmed) return; retryArmed=true;
+    document.addEventListener('pointerdown', function(){ retryArmed=false; if(cur>=0) tryPlay(vids[cur]); }, {once:true});
+    document.addEventListener('keydown', function(){ retryArmed=false; if(cur>=0) tryPlay(vids[cur]); }, {once:true});
+  }
   function show(i){
     if(!alive(i)) return;
     var v=vids[i];
     if(!v.getAttribute('src') && v.dataset.src){ v.src=v.dataset.src; v.load(); }
-    v.playbackRate=0.55;
-    var p=v.play(); if(p && p.catch) p.catch(function(){});
+    tryPlay(v);
     vids.forEach(function(o,j){ o.classList.toggle('on', j===i); if(j!==i && !o.paused) o.pause(); });
     dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
     cur=i;
@@ -146,5 +155,5 @@
     if(document.hidden){ vids.forEach(function(v){ if(!v.paused) v.pause(); }); clearTimeout(timer); }
     else if(cur>=0 && !reduced){ show(cur); }
   });
-  if(!reduced) show(0);
+  show(0);
 })();
