@@ -953,3 +953,10 @@ html[data-theme="light"] header:has(.has-drop:hover) .logo-d,html[data-theme="li
 html[data-theme="dark"] header:has(.has-drop:hover),html[data-theme="dark"] header:has(.mega:hover),html[data-theme="dark"] header:has(.has-drop:focus-within){background:#050505!important;--header-text:#ffffff!important;border-bottom-color:#2c2d31}
 html[data-theme="dark"] header:has(.has-drop:hover) .logo-w,html[data-theme="dark"] header:has(.mega:hover) .logo-w,html[data-theme="dark"] header:has(.has-drop:focus-within) .logo-w{display:block!important}
 html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dark"] header:has(.mega:hover) .logo-d,html[data-theme="dark"] header:has(.has-drop:focus-within) .logo-d{display:none!important}
+
+/* === Chunky arrows (owner request 2026-12-06): thin text arrows made thick and bold, site-wide === */
+.lc-arrow{font-weight:900;-webkit-text-stroke:.9px currentColor;font-size:1.08em}
+.m-card .arr{font-weight:900;-webkit-text-stroke:1px currentColor;font-size:26px}
+.arrow-link .arr{font-weight:900;-webkit-text-stroke:.8px currentColor;font-size:1.2em;line-height:1}
+.subscribe button{font-weight:900;-webkit-text-stroke:.9px currentColor;font-size:22px}
+.t-subscribe button{font-weight:900;-webkit-text-stroke:.9px currentColor;font-size:23px}
