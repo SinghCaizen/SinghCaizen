@@ -1004,3 +1004,9 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
  .teaser-overlay .teaser-logo{height:38px;margin-bottom:12px}
  .teaser-overlay .teaser-head{font-size:30px}
 }
+
+/* To be announced badge (single consistent style site-wide) */
+.tba-badge{display:inline-block;padding:5px 12px;border:1px solid #F28C28;border-radius:999px;background:rgba(242,140,40,.12);color:#F28C28;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;vertical-align:middle;white-space:nowrap}
+.soon-badge.tba-badge{animation:none;background:rgba(242,140,40,.14);color:#F28C28;border:1px solid #F28C28;border-radius:999px;box-shadow:none}
+.tba-num{color:#F28C28!important}
+.faq-head .tba-badge{margin-left:12px}

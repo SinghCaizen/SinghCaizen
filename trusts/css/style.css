@@ -471,3 +471,7 @@ header nav.main a.grp:hover::before{transform:scaleX(1)}
 .fnews button{background:#f5a623;color:#141414}
 .fnews button:hover{background:#fff;color:#141416}
 .backtop:hover{background:#e8263f}
+
+/* To be announced badge (single consistent style site-wide) */
+.tba-badge{display:inline-block;padding:5px 12px;border:1px solid #F28C28;border-radius:999px;background:rgba(242,140,40,.12);color:#F28C28;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;vertical-align:middle;white-space:nowrap}
+.tag.tba-badge,.st.tba-badge{color:#F28C28;background:rgba(242,140,40,.12);border:1px solid #F28C28}

@@ -35,33 +35,34 @@ if(slides.length){let cur=0,timer;
  const auto=()=>timer=setInterval(()=>show((cur+1)%slides.length),6500);auto();
  dots.forEach((d,i)=>d.addEventListener('click',()=>{clearInterval(timer);show(i);auto()}));}
 // Search overlay
-const SITES=[['Home','index.html','Singh Caizen Group — homepage'],['About Singh Caizen','about.html','Our story, vision, mission & values'],['Our Businesses','businesses.html','Companies & divisions of the group'],['Leadership','leadership.html','Founder & leadership'],['Newsroom','news.html','News, stories & updates'],['Careers','careers.html','Jobs & life at the group'],['Worldwide','worldwide.html','Rooted in India — global outlook & roadmap'],['Privacy Policy','privacy.html','How Singh Caizen handles your information','privacy policy data protection cookies information rights'],
-['Contact Us','contact.html','Enquiries, email & address']];
+const SITES=[['Home','index.html','Singh Caizen Group — homepage'],['About Singh Caizen','about.html','Our story, vision, mission & values'],['Our Businesses','businesses.html','Four planned divisions. No company has been announced yet'],['Leadership','leadership.html','Founder & leadership'],['Newsroom','news.html','News, stories & updates'],['Careers','careers.html','Open positions: to be announced'],['Worldwide','worldwide.html','Based in India. No international location has been announced'],['Privacy Policy','privacy.html','How Singh Caizen handles your information','privacy policy data protection cookies information rights'],
+['Contact Us','contact.html','Enquiries and email']];
 // Full-site content index: everything on the website can be found from search
 const INDEX=[
 ['Home','index.html','Singh Caizen Group — homepage','home main start singh caizen group website'],
 ['About Singh Caizen','about.html','Our story, vision, mission & values','about story vision mission values journey foundation beginning company profile'],
-['Our Businesses','businesses.html','Companies & divisions of the group','business businesses companies divisions verticals sectors work'],
-['Divisions 01–03 — Revealing Soon','businesses.html#divisions','The group\u2019s first divisions are being prepared for their reveal','division 01 02 03 revealing soon coming soon new business sector launch'],
-['Singh Caizen Tower','businesses.html#tower','The group\u2019s first announced company — Division 04','tower division 04 building company landmark spaces first company'],
-['The Road Ahead','index.html#road-ahead','Being built, step by step — the order in which the group intends to build','road ahead future plans steps roadmap foundation growth'],
+['Our Businesses','businesses.html','Four planned divisions. No company has been announced yet','business businesses companies divisions verticals sectors work'],
+['Divisions 01–04 — To be announced','businesses.html#divisions','Four planned divisions. Details will be published once a company is announced','division 01 02 03 04 to be announced planned divisions'],
+['Foundation Stage','index.html#road-ahead','Singh Caizen is an Indian group in its foundation stage','foundation stage present position plans'],
 ['Leadership','leadership.html','Founder, management team & committees of the board','leadership founder management team board directors people'],
 ['Saurabh Singh — Founder & Owner','saurabh-singh.html','Profile of the group\u2019s founder & owner','saurabh singh founder owner malik chairman profile biography who'],
 ['Shivam Singh — Co-Founder, CEO & CFO','leadership.html','Co-Founder of the group, and its Chief Executive Officer & Chief Financial Officer','shivam singh co-founder co founder ceo cfo chief executive officer chief financial officer management'],
-['Audit Committee','leadership.html#audit-committee','Keeps an independent eye on the group\u2019s finances','audit committee finance accounts oversight board'],
-['Nomination & Remuneration Committee','leadership.html#nomination-committee','On appointments and fair rewards','nomination remuneration committee appointments board'],
-['Risk Management Committee','leadership.html#risk-committee','Watches the risks the group carries','risk management committee board'],
-['IT Strategy Committee','leadership.html#it-committee','Guides the group\u2019s technology choices','it strategy committee technology digital board'],
-['CSR & ESG Committee','leadership.html#csr-committee','On the group\u2019s responsibilities to society','csr esg committee social responsibility environment board'],
+['Audit Committee','leadership.html#audit-committee','To be announced. The committee will oversee financial reporting and internal controls','audit committee finance accounts oversight board'],
+['Nomination & Remuneration Committee','leadership.html#nomination-committee','To be announced. The committee will oversee appointments and remuneration','nomination remuneration committee appointments board'],
+['Risk Management Committee','leadership.html#risk-committee','To be announced. The committee will oversee risk','risk management committee board'],
+['IT Strategy Committee','leadership.html#it-committee','To be announced. The committee will oversee technology strategy','it strategy committee technology digital board'],
+['CSR & ESG Committee','leadership.html#csr-committee','To be announced. The committee will oversee CSR and ESG matters','csr esg committee social responsibility environment board'],
 ['Newsroom','news.html','News, stories & updates from the group','news press media stories updates khabar samachar'],
-['Building teams that improve every day','news.html#story-teams','How we hire — and how our people keep growing','teams hiring people growth story news'],
-['Focused on quality, project after project','news.html#story-quality','How our divisions hold a single standard of quality','quality standard project story news'],
-['Committees before companies','news.html#story-committees','Why the group is setting up its oversight before its businesses','committees governance oversight story news'],
-['India first, with the world in view','news.html#story-india','One home ground — and a roadmap that reaches further','india world global story news'],
-['Careers','careers.html','Jobs, life at the group & FAQs','careers jobs naukri vacancy hiring work job apply life faq'],
-['Worldwide','worldwide.html','Rooted in India — global outlook, regions & roadmap','worldwide global world international regions middle east europe north america asia pacific abroad countries'],
+['Careers','news.html#story-teams','Open positions: to be announced','careers jobs open positions news'],
+['Planned Divisions','news.html#story-quality','Four divisions are planned. No company has been announced yet','planned divisions quality standard news'],
+['Press Release: To be announced','news.html#story-committees','No press release has been issued yet','press release announcement news'],
+['Based in India','news.html#story-india','Singh Caizen is based in India. No international location has been announced','india based home news'],
+['Careers','careers.html','Open positions: to be announced','careers jobs naukri vacancy open positions faq'],
+['Worldwide','worldwide.html','Based in India. No international location has been announced','worldwide india international locations middle east europe north america asia pacific'],
 ['Contact Us','contact.html','Enquiries, email & the contact form','contact email phone address sampark pata enquiry form reach mail info'],
-['Newsletter & Reveal Updates','index.html','Subscribe in the footer — or register for the reveal — to hear first','newsletter subscribe updates register reveal email list follow']
+['Newsletter','index.html','Subscribe in the footer for updates','newsletter subscribe updates email list follow'],
+['Terms of Use','terms.html','Terms of use of this website','terms use legal conditions'],
+['Sitemap','sitemap.html','All pages of this website','sitemap pages list']
 ];
 const ov=document.querySelector('.search-overlay'),sIn=document.querySelector('.search-overlay input'),sRes=document.querySelector('.search-results');
 function sNorm(s){return (s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
@@ -74,7 +75,7 @@ function renderSearch(q){if(!sRes)return;q=(q||'').trim();
  var hits=INDEX.map((e,i)=>[sScore(e,nq,toks),i,e]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,8);
  if(hits.length){sRes.innerHTML=hits.map(x=>`<a href="${x[2][1]}"><span>${x[2][0]}</span><small>${x[2][2]}</small></a>`).join('');return}
  sRes.innerHTML='<div class="search-none"><p class="sn-title">No match for &ldquo;'+q.replace(/</g,'&lt;')+'&rdquo; yet</p>'
- +'<p class="sn-sub">It may not be on the website yet — the group is still revealing things step by step. Meanwhile, these may help:</p>'
+ +'<p class="sn-sub">It may not be on the website yet. These pages may help:</p>'
  +'<div class="sn-links"><a href="businesses.html">Our Businesses</a><a href="careers.html">Careers</a><a href="news.html">Newsroom</a><a href="contact.html">Contact Us</a></div>'
 +'</div>'}
 if(ov){document.querySelectorAll('[data-open-search]').forEach(b=>b.addEventListener('click',()=>{ov.classList.add('open');renderSearch('');setTimeout(()=>sIn&&sIn.focus(),80)}));
@@ -277,9 +278,9 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
 (function(){
   var LEGAL={
    privacy:{t:'Privacy Policy',h:'<p class="legal-updated">Last updated: 25 October 2026</p><h3>1. Who we are</h3><p>Singh Caizen (\u201cwe\u201d, \u201cour\u201d) operates this website. We respect your privacy and handle the information you share with us carefully and only for the purposes described here.</p><h3>2. Information we collect</h3><ul><li><b>Contact enquiries</b> \u2014 your name, email address, mobile number and message, when you use the Contact form.</li><li><b>Newsletter</b> \u2014 your email address, when you subscribe from the footer.</li><li><b>Careers</b> \u2014 any profile or resume details you choose to send us while expressing interest in a role.</li></ul><h3>3. How we use it</h3><p>We use your information only to respond to your enquiry, send the newsletter to subscribers, and consider profiles for present or future roles. We do not sell, rent or trade your personal information to anyone.</p><h3>4. Who processes it for us</h3><p>Contact-form messages are delivered to our mailbox through Web3Forms, newsletter subscriptions are managed through Brevo, and this website is hosted on GitHub Pages. These providers process the data only to provide their service to us.</p><h3>5. Cookies and local storage</h3><p>This website stores small settings on your device \u2014 your dark/light theme preference and your cookie choices \u2014 so the site works the way you left it. We do not use advertising or cross-site tracking cookies. You can review your choices any time from the Cookie Preferences option in the cookie bar.</p><h3>6. Your choices and rights</h3><p>You may ask us what information we hold about you, and request its correction or deletion, at any time by writing to info@singhcaizen.com. Every newsletter email carries an unsubscribe option.</p><h3>7. Retention and security</h3><p>We keep enquiry and subscription information only as long as it is needed for the purpose it was shared, and we take reasonable care to protect it. No method of transmission over the internet is completely secure, so please share sensitive documents only when we specifically ask for them.</p><h3>8. Changes to this policy</h3><p>If this policy changes, the updated version will be published on this page with a new date. Questions about privacy: info@singhcaizen.com.</p>'},
-   terms:{t:'Terms of Use',h:'<p class="legal-updated">Last updated: 25 October 2026</p><h3>1. Acceptance</h3><p>By using this website, you accept these Terms of Use. If you do not agree with them, please do not use the website.</p><h3>2. About this website</h3><p>This website provides general information about the Singh Caizen Group. Some businesses, projects and plans described here are announced or under formation, and details may change as they are formalised. Nothing on this website is an offer, invitation or promise of investment, employment or business unless expressly stated in writing by the group.</p><h3>3. Intellectual property</h3><p>The Singh Caizen name, logo, text, design and other content on this website belong to Singh Caizen. You may view and share links to pages for personal, non-commercial purposes. Any other use \u2014 including copying the name or logo for another business \u2014 requires our prior written permission.</p><h3>4. Recruitment fraud warning</h3><p>Singh Caizen never charges any fee or security deposit from job seekers at any stage of recruitment, and we do not appoint agents to collect money. If anyone demands payment in our name, it is a fraud \u2014 please report it through the Contact page.</p><h3>5. Third-party links</h3><p>This website links to third-party platforms (such as social media). We are not responsible for the content or practices of those websites.</p><h3>6. Accuracy and liability</h3><p>We work to keep this website accurate and current, but we do not warrant that it is complete or error-free at all times. To the extent permitted by law, Singh Caizen is not liable for any loss arising from reliance on this website.</p><h3>7. Governing law</h3><p>These terms are governed by the laws of India. Courts in India shall have jurisdiction over any dispute arising from the use of this website.</p><h3>8. Changes and contact</h3><p>We may update these terms from time to time; the current version will always be available on this page. Questions: info@singhcaizen.com.</p>'},
-   equal:{t:'Equal Opportunity',h:'<h3>Our commitment</h3><p>Singh Caizen is an equal opportunity employer. We believe a group is judged by the standard it keeps for everyone \u2014 and that standard does not change with who a person is.</p><h3>What this means</h3><ul><li>Hiring, pay and growth decisions are based on merit, ability and performance.</li><li>We do not discriminate on the basis of religion, caste, race, gender, age, disability, marital status, region or any other personal characteristic protected by law.</li><li>Every candidate and colleague is treated with dignity and respect, in every division of the group.</li></ul><h3>Raising a concern</h3><p>If you experience or witness discrimination in any interaction with the group \u2014 including during recruitment \u2014 please write to info@singhcaizen.com or use the Contact page. Every concern is read and taken seriously.</p>'},
-   sitemap:{t:'Sitemap',h:'<p class="legal-updated">Every page of this website</p><ul><li><a href="index.html" style="color:var(--blue-bright);font-weight:600">Home</a></li><li><a href="about.html" style="color:var(--blue-bright);font-weight:600">About Us</a></li><li><a href="businesses.html" style="color:var(--blue-bright);font-weight:600">Our Businesses</a></li><li><a href="leadership.html" style="color:var(--blue-bright);font-weight:600">Leadership</a></li><li><a href="saurabh-singh.html" style="color:var(--blue-bright);font-weight:600">Saurabh Singh \u2014 Founder &amp; Owner</a></li><li><a href="news.html" style="color:var(--blue-bright);font-weight:600">Newsroom</a></li><li><a href="careers.html" style="color:var(--blue-bright);font-weight:600">Careers</a></li><li><a href="worldwide.html" style="color:var(--blue-bright);font-weight:600">Worldwide</a></li><li><a href="contact.html" style="color:var(--blue-bright);font-weight:600">Contact</a></li></ul>'}
+   terms:{t:'Terms of Use',h:'<p class="legal-updated">Last updated: 25 October 2026</p><h3>1. Acceptance</h3><p>By using this website, you accept these Terms of Use. If you do not agree with them, please do not use the website.</p><h3>2. About this website</h3><p>This website provides general information about the Singh Caizen Group. No company or business has been announced yet. Details marked \u201cto be announced\u201d are not final and may change. Nothing on this website is an offer, invitation or promise of investment, employment or business unless expressly stated in writing by the group.</p><h3>3. Intellectual property</h3><p>The Singh Caizen name, logo, text, design and other content on this website belong to Singh Caizen. You may view and share links to pages for personal, non-commercial purposes. Any other use \u2014 including copying the name or logo for another business \u2014 requires our prior written permission.</p><h3>4. Recruitment fraud warning</h3><p>Singh Caizen never charges any fee or security deposit from job seekers at any stage of recruitment, and we do not appoint agents to collect money. If anyone demands payment in our name, it is a fraud \u2014 please report it through the Contact page.</p><h3>5. Third-party links</h3><p>This website links to third-party platforms (such as social media). We are not responsible for the content or practices of those websites.</p><h3>6. Accuracy and liability</h3><p>We work to keep this website accurate and current, but we do not warrant that it is complete or error-free at all times. To the extent permitted by law, Singh Caizen is not liable for any loss arising from reliance on this website.</p><h3>7. Governing law</h3><p>These terms are governed by the laws of India. Courts in India shall have jurisdiction over any dispute arising from the use of this website.</p><h3>8. Changes and contact</h3><p>We may update these terms from time to time; the current version will always be available on this page. Questions: info@singhcaizen.com.</p>'},
+   equal:{t:'Equal Opportunity',h:'<h3>Our commitment</h3><p>Singh Caizen is in its foundation stage and no open position has been announced yet. When positions are announced, recruitment will be conducted without discrimination.</p><h3>What this means</h3><ul><li>Hiring, pay and growth decisions will be based on merit, ability and performance.</li><li>We do not discriminate on the basis of religion, caste, race, gender, age, disability, marital status, region or any other personal characteristic protected by law.</li><li>Every candidate will be treated with dignity and respect.</li></ul><h3>Raising a concern</h3><p>If you experience or witness discrimination in any interaction with the group \u2014 including during recruitment \u2014 please write to info@singhcaizen.com or use the Contact page. Every concern is read and taken seriously.</p>'},
+   sitemap:{t:'Sitemap',h:'<p class="legal-updated">Every page of this website</p><ul><li><a href="index.html" style="color:var(--blue-bright);font-weight:600">Home</a></li><li><a href="about.html" style="color:var(--blue-bright);font-weight:600">About Us</a></li><li><a href="businesses.html" style="color:var(--blue-bright);font-weight:600">Our Businesses</a></li><li><a href="leadership.html" style="color:var(--blue-bright);font-weight:600">Leadership</a></li><li><a href="saurabh-singh.html" style="color:var(--blue-bright);font-weight:600">Saurabh Singh \u2014 Founder &amp; Owner</a></li><li><a href="news.html" style="color:var(--blue-bright);font-weight:600">Newsroom</a></li><li><a href="careers.html" style="color:var(--blue-bright);font-weight:600">Careers</a></li><li><a href="worldwide.html" style="color:var(--blue-bright);font-weight:600">Worldwide</a></li><li><a href="contact.html" style="color:var(--blue-bright);font-weight:600">Contact</a></li><li><a href="privacy.html" style="color:var(--blue-bright);font-weight:600">Privacy Policy</a></li><li><a href="terms.html" style="color:var(--blue-bright);font-weight:600">Terms of Use</a></li><li><a href="sitemap.html" style="color:var(--blue-bright);font-weight:600">Sitemap</a></li><li><a href="trusts/" style="color:var(--blue-bright);font-weight:600">Singh Caizen Trusts</a></li></ul>'}
   };
   var ov=document.createElement('div'); ov.className='legal-overlay';
   ov.innerHTML='<div class="legal-modal" role="dialog" aria-modal="true"><div class="legal-head"><img class="modal-logo" src="images/logo-white.svg" alt="Singh Caizen"><h2></h2><button type="button" class="legal-x" aria-label="Close">\u00d7</button></div><div class="legal-body"></div></div>';
@@ -289,10 +290,10 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   function closeLegal(){ ov.classList.remove('show'); if(!pov.classList.contains('show'))document.body.style.overflow=''; }
   ov.addEventListener('click',function(e){ if(e.target===ov)closeLegal(); });
   ov.querySelector('.legal-x').addEventListener('click',closeLegal);
-  var MAP={'Terms of Use':'terms','Equal Opportunity':'equal','Sitemap':'sitemap'};
+  var MAP={'Equal Opportunity':'equal'};
   document.querySelectorAll('footer a').forEach(function(a){ var tx=(a.textContent||'').trim(); var k=MAP[tx];
     if(k){ a.addEventListener('click',function(e){ e.preventDefault(); openLegal(k); }); }
-    else if(tx==='Cookie Preferences'){ a.addEventListener('click',function(e){ e.preventDefault(); if(window.__openPrefs)window.__openPrefs(); }); } });
+    else if(tx==='Cookie Preferences'||a.hasAttribute('data-cookie-prefs')){ a.addEventListener('click',function(e){ e.preventDefault(); if(window.__openPrefs)window.__openPrefs(); }); } });
   window.__openLegal=openLegal;
 
   /* ---------- Cookie preferences ---------- */
@@ -350,7 +351,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
  document.querySelectorAll('.has-drop').forEach(function(li){ li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); }); li.addEventListener('mouseleave',function(){ hdr.classList.remove('kill-mega'); }); });
 })();
 
-// ===== Coming Soon / Revealing Soon teaser: entry popup + Tower reveal modal =====
+// ===== Entry notice (on refresh only): foundation-stage status + newsletter =====
 (function(){
   // Device registry: emails already registered / subscribed from this device
   function regList(){ try{ var a=JSON.parse(localStorage.getItem('sc-reg-emails')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
@@ -367,11 +368,11 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
    +'<p class="teaser-eyebrow"></p><div class="teaser-title"></div>'
    +'<div class="teaser-head"></div><div class="teaser-line"></div>'
    +'<p class="teaser-copy"></p>'
-   +'<form class="teaser-form"><input type="email" required placeholder="Your email address" aria-label="Your email address"><button type="submit" class="btn">Register for the Reveal</button></form>'
+   +'<form class="teaser-form"><input type="email" required placeholder="Your email address" aria-label="Your email address"><button type="submit" class="btn">Subscribe</button></form>'
    +'<p class="teaser-note"></p>'
    +'<div class="teaser-done"><div class="done-badge"><span class="done-pulse"></span><svg class="done-ring" viewBox="0 0 84 84"><circle class="dr-track" cx="42" cy="42" r="37"/><circle class="dr-prog" cx="42" cy="42" r="37"/><path class="dr-check" d="M28 43.5l9.5 9.5L57 32"/></svg></div>'
    +'<div class="teaser-done-title"></div><p class="teaser-done-sub"></p>'
-   +'<p class="teaser-count">This popup will close in <b class="cd-num">10</b> seconds.<br>You can close it now, or simply wait to enter the site.</p></div>'
+   +'<p class="teaser-count">This notice will close in <b class="cd-num">10</b> seconds.<br>You can close it now, or simply wait to enter the site.</p></div>'
    +'<button type="button" class="teaser-enter">Enter the site →</button></div>';
   document.body.appendChild(ov);
   var card=ov.querySelector('.teaser-card'),
@@ -379,9 +380,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
       cp=ov.querySelector('.teaser-copy'), fm=ov.querySelector('.teaser-form'), nt=ov.querySelector('.teaser-note'),
       dn=ov.querySelector('.teaser-done'), dt=dn.querySelector('.teaser-done-title'), ds=dn.querySelector('.teaser-done-sub'), cn=dn.querySelector('.cd-num');
   var VARIANTS={
-    group:{eb:'The Singh Caizen Group',tt:'',head:'COMING <em>SOON</em>',copy:'Something is being built. The group&rsquo;s businesses, its people and its plans are being prepared for their reveal. Register, and be the first to know when the curtain lifts.'},
-    tower:{eb:'Group Company · Division 04',tt:'Singh Caizen Tower',head:'REVEALING <em>SOON</em>',copy:'The group&rsquo;s first announced company is being prepared for its reveal. Its address, its design and its opening will be published the moment each is final — register, and hear it first.'}
-  };
+    group:{eb:'The Singh Caizen Group',tt:'',head:'TO BE <em>ANNOUNCED</em>',copy:'Singh Caizen is an Indian group in its foundation stage. No company or business has been announced yet. Subscribe for updates.'},  };
   var cdTimer=null;
   function stopCount(){ if(cdTimer){ clearInterval(cdTimer); cdTimer=null; } }
   function showDone(title, sub, withCount){
@@ -406,7 +405,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     if(isReg()){
       var list=regList(); var em=list.length?list[list.length-1]:'';
       em=em.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-      showDone('You Are Already Registered','This device has already registered for the reveal'+(em?' with <b>'+em+'</b>':'')+'.<br>Watch your inbox — the reveal will reach you first.', false);
+      showDone('You Are Already Subscribed','This device has already subscribed for updates'+(em?' with <b>'+em+'</b>':'')+'.<br>Announcements will be published on this website.', false);
     }
   }
   function closeTeaser(){
@@ -420,17 +419,17 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   ov.querySelector('.teaser-x').addEventListener('click',closeTeaser);
   ov.querySelector('.teaser-enter').addEventListener('click',closeTeaser);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeTeaser(); });
-  document.addEventListener('click',function(e){ var t=e.target.closest?e.target.closest('[data-reveal]'):null; if(t){ e.preventDefault(); openTeaser(t.getAttribute('data-reveal')); } });
+  
   fm.addEventListener('submit', async function(e){ e.preventDefault();
     var input=fm.querySelector('input[type=email]'); var email=input.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ input.focus(); return; }
-    if(regHas(email)){ nt.textContent='This email is already registered — you are already on the list for the reveal.'; nt.className='teaser-note ok'; return; }
+    if(regHas(email)){ nt.textContent='This email is already subscribed.'; nt.className='teaser-note ok'; return; }
     var fd=new FormData(); fd.append('EMAIL',email); fd.append('locale','en'); fd.append('email_address_check','');
     try{ await fetch(NEWSLETTER_FORM_URL,{method:'POST',body:fd,mode:'no-cors'});
       regAdd(email);
       try{ localStorage.setItem('sc-reveal-reg',String(Date.now())); }catch(err){}
-      showDone('Successfully Registered!','You are on the list. Watch your inbox — the reveal will reach you first.', true);
-    }catch(err){ nt.textContent='Could not register right now. Please try again.'; }
+      showDone('Subscribed','Your subscription request has been submitted.', true);
+    }catch(err){ nt.textContent='Could not subscribe right now. Please try again.'; }
   });
   // Entry popup: appears ONLY when the page is refreshed (reload) — not on fresh opens or navigation
   var navType='navigate';
@@ -441,11 +440,14 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   if(navType==='reload'){ setTimeout(function(){ openTeaser('group'); },900); }
 })();
 
-// ===== Image fallback: any remote photo that fails to load is replaced by a branded Coming Soon placeholder =====
+// ===== Image fallback: any remote photo that fails to load is replaced by a branded placeholder =====
 (function(){
-  var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#101014"/><rect x="26" y="26" width="1148" height="748" fill="none" stroke="#c9a227" stroke-width="2"/><text x="600" y="376" font-family="Georgia,serif" font-size="54" fill="#f2ead2" text-anchor="middle" letter-spacing="6">SINGH CAIZEN</text><text x="600" y="440" font-family="Georgia,serif" font-size="27" fill="#c9a227" text-anchor="middle" letter-spacing="10">IMAGE COMING SOON</text></svg>');
+  var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#101014"/><rect x="26" y="26" width="1148" height="748" fill="none" stroke="#c9a227" stroke-width="2"/><text x="600" y="376" font-family="Georgia,serif" font-size="54" fill="#f2ead2" text-anchor="middle" letter-spacing="6">SINGH CAIZEN</text><text x="600" y="440" font-family="Georgia,serif" font-size="27" fill="#c9a227" text-anchor="middle" letter-spacing="10">IMAGE TO BE ANNOUNCED</text></svg>');
   function swap(im){ if(im.getAttribute('data-ph'))return; im.setAttribute('data-ph','1'); im.src=PH; }
   function scan(){ var list=document.querySelectorAll('img'); for(var k=0;k<list.length;k++){ (function(im){ var s=im.getAttribute('src')||''; if(s.indexOf('http')!==0) return; im.setAttribute('loading','lazy'); if(im.complete&&im.naturalWidth===0) swap(im); else im.addEventListener('error',function(){ swap(im); }); })(list[k]); } }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else scan();
   addEventListener('load',scan);
 })();
+
+// Contact form: prefill subject from ?subject= (used by enquiry links)
+(function(){ var s=document.getElementById('cfSubject'); if(!s) return; try{ var q=new URLSearchParams(location.search).get('subject'); if(q && !s.value) s.value=q; }catch(e){} })();
