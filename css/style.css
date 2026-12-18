@@ -1010,3 +1010,20 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
 .soon-badge.tba-badge{animation:none;background:rgba(242,140,40,.14);color:#F28C28;border:1px solid #F28C28;border-radius:999px;box-shadow:none}
 .tba-num{color:#F28C28!important}
 .faq-head .tba-badge{margin-left:12px}
+
+/* ===== V72 — Tata-style header dropdown (owner request 2026-12-18): the mega panel
+   drops from the header as a compact panel, it must NOT cover the whole page.
+   Content sits in a centred column under the nav (like tata.com), titles and
+   spacing are tightened, and the page stays visible below the panel.
+   Applies to both dropdowns (Business + About Us) on every page. Desktop only;
+   the mobile side drawer is unchanged. ===== */
+@media(min-width:1021px){
+  .mega{padding:32px 0 36px;max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;border-bottom:1px solid var(--line);box-shadow:0 26px 46px rgba(0,0,0,.16)}
+  .mega .container{width:min(780px,92%)}
+  .mega .mega-title{font-size:28px;line-height:1.25;padding-bottom:10px;margin-bottom:6px;margin-top:20px!important}
+  .mega .container>.mega-title:first-child{margin-top:0!important}
+  .mega .mega-sub{padding:7px 0 10px;font-size:15.5px;line-height:1.45}
+  .mega-cols{gap:2px 36px}
+  .mega a.mlink{font-size:15.5px;line-height:1.45;padding:6px 0}
+  nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:var(--yellow)}
+}
