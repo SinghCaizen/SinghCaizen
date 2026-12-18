@@ -1296,3 +1296,27 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
   .side-nav a.active{background:rgba(227,24,55,.9)}
   .side-nav a.active::after{width:8px;height:8px;background:var(--yellow);border:0}
 }
+
+/* ===== V76 — ALL arrows thick/chunky (owner order 2026-12-18, same as 2026-12-06 rule):
+   every arrow on the site, old and new, gets a heavy stroke. No thin arrows anywhere. ===== */
+.arr,.btn-arr,.round-arr,.job-arr,.mo-arr,.bt-arr,.lc-arrow,.brand-nav,.to-top,
+.subscribe button,.t-subscribe button{font-weight:900;-webkit-text-stroke:1.7px currentColor}
+.btn-arr{font-size:1.18em;line-height:1}
+.round-arr{font-size:25px;-webkit-text-stroke:2.1px currentColor;border-width:2px}
+.brand-nav{font-size:24px;-webkit-text-stroke:2.1px currentColor}
+.bt-arr{font-size:19px;-webkit-text-stroke:1.7px currentColor}
+.job-arr{font-size:25px;-webkit-text-stroke:2px currentColor}
+.mo-arr{-webkit-text-stroke:2.4px currentColor}
+.arrow-link .arr{font-size:1.35em;-webkit-text-stroke:1.5px currentColor}
+.m-card .arr{font-size:29px;-webkit-text-stroke:1.9px currentColor}
+.lc-arrow{font-size:1.15em;-webkit-text-stroke:1.5px currentColor}
+.heritage-link .arr{font-size:1.35em;-webkit-text-stroke:1.6px currentColor}
+.subscribe button{font-size:24px;-webkit-text-stroke:1.6px currentColor}
+.t-subscribe button{font-size:25px;-webkit-text-stroke:1.6px currentColor}
+.to-top{font-size:22px;-webkit-text-stroke:1.8px currentColor}
+.rail-nav button svg{width:26px;height:26px}
+.rail-nav button svg path{stroke-width:3.6}
+.faq-chev{border-width:2px}
+.faq-chev svg{width:18px;height:18px}
+.faq-chev svg path{stroke-width:3.4}
+.cc-arrow{font-weight:900;-webkit-text-stroke:.7px currentColor}
