@@ -534,15 +534,13 @@ a.h-icon{text-decoration:none}
 @media (min-width:1021px) and (pointer:fine){
   html.snap-home{scroll-snap-type:y mandatory}
   html.snap-home.fp-on{scroll-snap-type:none}
-  html.snap-home .snap-sec{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:84px}
+  html.snap-home .snap-sec{scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:0}
 }
 @media (max-width:1020px){
   html.snap-home{scroll-snap-type:y proximity}
   html.snap-home .snap-sec{scroll-snap-align:start;scroll-margin-top:76px}
 }
-@media (prefers-reduced-motion:reduce){
-  html.snap-home{scroll-snap-type:none}
-}
+/* Section snap stays on even with Windows animations OFF (owner order 2026-12-18); other animations still respect reduced motion. */
 
 /* Country-code selector (contact form) */
 .cc-select{position:relative;display:flex}

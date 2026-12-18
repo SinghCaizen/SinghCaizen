@@ -275,10 +275,10 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   var root=document.documentElement;
   if(!root.classList.contains('snap-home'))return;
   if(!window.matchMedia('(min-width:1021px) and (pointer:fine)').matches)return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  /* Section-by-section scroll runs even if Windows animations are OFF (owner order 2026-12-18, Tata-style). Other large animations still respect prefers-reduced-motion. */
   var secs=[].slice.call(document.querySelectorAll('.snap-sec'));
   if(!secs.length)return;
-  var OFF=84, DUR=1000, stops=[], animating=false, acc=0, accTimer=null;
+  var OFF=0, DUR=1000, stops=[], animating=false, acc=0, accTimer=null, lockUntil=0;
   root.classList.add('fp-on'); /* engine owns the movement; CSS snap steps aside */
   function build(){
     var vh=window.innerHeight, maxY=Math.max(0,document.documentElement.scrollHeight-vh), raw=[];
@@ -295,18 +295,18 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   function go(i){ if(i<0||i>=stops.length||animating)return; var from=window.scrollY, to=stops[i];
     if(Math.abs(to-from)<4)return; animating=true; var t0=null;
     function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/DUR), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-      window.scrollTo(0,from+(to-from)*e); if(p<1)requestAnimationFrame(step); else animating=false; }
+      window.scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(p<1)requestAnimationFrame(step); else{animating=false;lockUntil=Date.now()+320;} }
     requestAnimationFrame(step); }
   function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.menu-overlay.open'); }
   window.addEventListener('wheel',function(e){
     if(e.ctrlKey||overlayOpen())return;
-    if(animating){ e.preventDefault(); return; }
+    if(animating||Date.now()<lockUntil){ e.preventDefault(); return; }
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     if(e.target&&e.target.closest&&e.target.closest('.rail'))return;
     if(Math.abs(e.deltaY)<2)return;
     e.preventDefault(); acc+=e.deltaY;
     clearTimeout(accTimer); accTimer=setTimeout(function(){acc=0;},180);
-    if(Math.abs(acc)<22)return;
+    if(Math.abs(acc)<36)return;
     var d=acc>0?1:-1; acc=0; go(d>0?nextIdx():prevIdx());
   },{passive:false});
   window.addEventListener('keydown',function(e){
@@ -527,8 +527,8 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
        var sec=document.getElementById(a.getAttribute('data-side'));
        if(!sec)return;
        e.preventDefault();
-       var y=sec.id==='lead-stories'?0:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-84);
-       window.scrollTo({top:y,behavior:reduced?'auto':'smooth'});
+       var y=Math.max(0,sec.getBoundingClientRect().top+window.scrollY);
+       window.scrollTo({top:y,behavior:'smooth'});
        history.replaceState(null,'','#'+sec.id);
      });
    });
