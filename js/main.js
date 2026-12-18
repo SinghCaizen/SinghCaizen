@@ -26,14 +26,59 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom,.img-
 // Counters
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  const end=+e.target.dataset.count,t0=performance.now();
- (function tick(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
-// Hero slider
-const slides=document.querySelectorAll('.hero-slide'),dots=document.querySelectorAll('.hero-dots button');
-if(slides.length){let cur=0,timer;
- const show=i=>{slides[cur].classList.remove('active');if(dots[cur])dots[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');if(dots[cur])dots[cur].classList.add('active')};
- const auto=()=>timer=setInterval(()=>show((cur+1)%slides.length),6500);auto();
- dots.forEach((d,i)=>d.addEventListener('click',()=>{clearInterval(timer);show(i);auto()}));}
+ (function tick(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.35});
+document.querySelectorAll('[data-count]').forEach(el=>{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.textContent='0';cio.observe(el)});
+// Hero slider: 3 slides, ~6s auto-advance, crossfade + Ken Burns, staggered panel text,
+// numbered list with thumbnails, progress bar on the active slide, Pause/Play.
+(function(){
+ const hero=document.querySelector('.hero'),slides=document.querySelectorAll('.hero-slide');
+ if(!hero||!slides.length)return;
+ const panels=document.querySelectorAll('.hero-panel'),items=document.querySelectorAll('.hero-item'),
+       pauseBtn=document.querySelector('.hero-pause'),
+       reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+       DUR=6000;
+ let cur=0,timer=null,remaining=DUR,startedAt=0,userPaused=false,inView=true;
+ function progressRun(){
+   items.forEach(function(it,i){
+     const bar=it.querySelector('.hi-progress i'); if(!bar)return;
+     bar.classList.remove('run'); bar.style.animationDuration='';
+     if(i===cur&&!reduced){ void bar.offsetWidth; bar.style.animationDuration=DUR+'ms'; bar.classList.add('run'); }
+   });
+ }
+ function show(i){
+   slides[cur].classList.remove('active');
+   if(panels[cur])panels[cur].classList.remove('active');
+   if(items[cur])items[cur].classList.remove('active');
+   cur=(i+slides.length)%slides.length;
+   slides[cur].classList.add('active');
+   if(panels[cur])panels[cur].classList.add('active');
+   if(items[cur])items[cur].classList.add('active');
+   remaining=DUR; progressRun(); schedule();
+ }
+ function schedule(){
+   clearTimeout(timer); timer=null;
+   if(reduced||userPaused||!inView||document.hidden)return;
+   startedAt=Date.now();
+   timer=setTimeout(function(){show(cur+1);},remaining);
+ }
+ function setPaused(p){
+   userPaused=p;
+   hero.classList.toggle('paused',p);
+   if(pauseBtn){pauseBtn.setAttribute('aria-pressed',p?'true':'false');pauseBtn.setAttribute('aria-label',p?'Play slider':'Pause slider');}
+   if(p){ if(timer){remaining=Math.max(0,remaining-(Date.now()-startedAt));} clearTimeout(timer); timer=null; }
+   else schedule();
+ }
+ items.forEach(function(it,i){it.addEventListener('click',function(){show(i);});});
+ if(pauseBtn)pauseBtn.addEventListener('click',function(){setPaused(!userPaused);});
+ document.addEventListener('visibilitychange',function(){
+   if(document.hidden){ if(timer){remaining=Math.max(0,remaining-(Date.now()-startedAt));} clearTimeout(timer); timer=null; }
+   else schedule();
+ });
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting;if(inView)schedule();else{clearTimeout(timer);timer=null;}});},{threshold:.25}).observe(hero);
+ }
+ progressRun(); schedule();
+})();
 // Search overlay
 const SITES=[['Home','index.html','Singh Caizen Group — homepage'],['About Singh Caizen','about.html','Our story, vision, mission & values'],['Our Businesses','businesses.html','Four planned divisions. No company has been announced yet'],['Leadership','leadership.html','Founder & leadership'],['Newsroom','news.html','News, stories & updates'],['Careers','careers.html','Open positions: to be announced'],['Worldwide','worldwide.html','Based in India. No international location has been announced'],['Privacy Policy','privacy.html','How Singh Caizen handles your information','privacy policy data protection cookies information rights'],
 ['Contact Us','contact.html','Enquiries and email']];
@@ -252,7 +297,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/DUR), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
       window.scrollTo(0,from+(to-from)*e); if(p<1)requestAnimationFrame(step); else animating=false; }
     requestAnimationFrame(step); }
-  function overlayOpen(){ return !!document.querySelector('.search-overlay.open'); }
+  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.menu-overlay.open'); }
   window.addEventListener('wheel',function(e){
     if(e.ctrlKey||overlayOpen())return;
     if(animating){ e.preventDefault(); return; }
@@ -451,3 +496,105 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
 
 // Contact form: prefill subject from ?subject= (used by enquiry links)
 (function(){ var s=document.getElementById('cfSubject'); if(!s) return; try{ var q=new URLSearchParams(location.search).get('subject'); if(q && !s.value) s.value=q; }catch(e){} })();
+
+
+// ===== V73 — homepage + leadership interactions (owner spec 2026-12-18) =====
+(function(){
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ // Full-screen overlay menu (hamburger in header, home + leadership)
+ var ovBtn=document.querySelector('.overlay-menu-btn'),ov=document.getElementById('menuOverlay');
+ if(ovBtn&&ov){
+   var closeBtn=ov.querySelector('.menu-overlay-close');
+   function setOv(open){
+     ov.classList.toggle('open',open);
+     ov.setAttribute('aria-hidden',open?'false':'true');
+     document.body.style.overflow=open?'hidden':'';
+     if(open&&closeBtn)closeBtn.focus();
+   }
+   ovBtn.addEventListener('click',function(){setOv(true);});
+   if(closeBtn)closeBtn.addEventListener('click',function(){setOv(false);});
+   ov.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOv(false);});});
+   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))setOv(false);});
+ }
+
+ // Fixed side section navigation (homepage): active label + smooth scroll
+ var side=document.querySelector('.side-nav');
+ if(side){
+   var links=[].slice.call(side.querySelectorAll('a[data-side]'));
+   links.forEach(function(a){
+     a.addEventListener('click',function(e){
+       var sec=document.getElementById(a.getAttribute('data-side'));
+       if(!sec)return;
+       e.preventDefault();
+       var y=sec.id==='lead-stories'?0:Math.max(0,sec.getBoundingClientRect().top+window.scrollY-84);
+       window.scrollTo({top:y,behavior:reduced?'auto':'smooth'});
+       history.replaceState(null,'','#'+sec.id);
+     });
+   });
+   if('IntersectionObserver' in window){
+     var spy=new IntersectionObserver(function(es){
+       es.forEach(function(en){
+         if(!en.isIntersecting)return;
+         links.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-side')===en.target.id);});
+       });
+     },{rootMargin:'-38% 0px -55% 0px'});
+     links.forEach(function(a){var s=document.getElementById(a.getAttribute('data-side'));if(s)spy.observe(s);});
+     var foot=document.querySelector('footer');
+     if(foot)new IntersectionObserver(function(es){es.forEach(function(en){side.classList.toggle('hide',en.isIntersecting);});},{threshold:.08}).observe(foot);
+   }
+ }
+
+ // "Did you know" fact box: refresh icon rotates 360, fact fades out/in
+ var factLine=document.getElementById('factLine'),factBtn=document.getElementById('factRefresh');
+ if(factLine&&factBtn){
+   var facts=[
+     'Singh Caizen is an Indian group in its foundation stage.',
+     'The official website of the Singh Caizen Group is live. October 2026.',
+     'Four divisions are planned. No company has been announced yet.',
+     'Singh Caizen is based in India. No international location has been announced.',
+     'Saurabh Singh is the Founder & Owner. Shivam Singh is Co-Founder, CEO and CFO.',
+     'Announcements will be published in the Newsroom.'
+   ],fi=0,busy=false;
+   factBtn.addEventListener('click',function(){
+     if(busy)return; busy=true;
+     fi=(fi+1)%facts.length;
+     if(reduced){factLine.textContent=facts[fi];busy=false;return;}
+     factBtn.classList.remove('spin'); void factBtn.offsetWidth; factBtn.classList.add('spin');
+     factLine.classList.add('fading');
+     setTimeout(function(){
+       factLine.textContent=facts[fi];
+       factLine.classList.remove('fading');
+       setTimeout(function(){busy=false;},320);
+     },300);
+   });
+ }
+
+ // Our Divisions showcase: thumbnail click crossfades background + big name
+ var thumbs=[].slice.call(document.querySelectorAll('.brand-thumb')),
+     bgs=document.querySelectorAll('.brand-bg'),
+     bName=document.getElementById('brandName'),
+     bDesc=document.getElementById('brandDesc');
+ if(thumbs.length&&bgs.length===2&&bName){
+   var cur=0,front=0;
+   function showBrand(i){
+     i=(i+thumbs.length)%thumbs.length;
+     if(i===cur)return;
+     cur=i;
+     thumbs.forEach(function(t,k){t.classList.toggle('active',k===cur);});
+     var back=bgs[1-front];
+     back.style.backgroundImage="url('"+thumbs[cur].getAttribute('data-img')+"')";
+     back.classList.add('active');
+     bgs[front].classList.remove('active');
+     front=1-front;
+     bName.textContent=thumbs[cur].getAttribute('data-name');
+     if(bDesc)bDesc.textContent=thumbs[cur].getAttribute('data-desc');
+     if(!reduced){bName.classList.remove('brand-anim');void bName.offsetWidth;bName.classList.add('brand-anim');}
+     thumbs[cur].scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest',inline:'nearest'});
+   }
+   thumbs.forEach(function(t,i){t.addEventListener('click',function(){showBrand(i);});});
+   var prev=document.getElementById('brandPrev'),next=document.getElementById('brandNext');
+   if(prev)prev.addEventListener('click',function(){showBrand(cur-1);});
+   if(next)next.addEventListener('click',function(){showBrand(cur+1);});
+ }
+})();

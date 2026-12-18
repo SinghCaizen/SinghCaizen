@@ -10,7 +10,7 @@
 <script>(function(){try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=72"><script type="application/ld+json" data-seo="webpage">{"@context": "https://schema.org", "@type": "WebPage", "name": "Singh Caizen | Official Website — Singh Caizen Group & Company, India", "url": "https://singhcaizen.github.io/SinghCaizen/", "description": "Singh Caizen official website — Singh Caizen Group (Singh Caizen Company), India. Businesses, leadership, newsroom, careers and contact. Singh Caizen is an Indian group in its foundation stage.", "isPartOf": {"@type": "WebSite", "name": "Singh Caizen", "url": "https://singhcaizen.github.io/SinghCaizen/"}, "about": {"@type": "Organization", "name": "Singh Caizen", "url": "https://singhcaizen.github.io/SinghCaizen/"}, "inLanguage": "en-IN"}</script></head><body>
+<link rel="stylesheet" href="css/style.css?v=73"><script type="application/ld+json" data-seo="webpage">{"@context": "https://schema.org", "@type": "WebPage", "name": "Singh Caizen | Official Website — Singh Caizen Group & Company, India", "url": "https://singhcaizen.github.io/SinghCaizen/", "description": "Singh Caizen official website — Singh Caizen Group (Singh Caizen Company), India. Businesses, leadership, newsroom, careers and contact. Singh Caizen is an Indian group in its foundation stage.", "isPartOf": {"@type": "WebSite", "name": "Singh Caizen", "url": "https://singhcaizen.github.io/SinghCaizen/"}, "about": {"@type": "Organization", "name": "Singh Caizen", "url": "https://singhcaizen.github.io/SinghCaizen/"}, "inLanguage": "en-IN"}</script></head><body>
 <div id="preloader"><span class="pl-logo-wrap"><img class="pl-logo-img pl-w" src="images/logo-white.svg" alt="Singh Caizen"><img class="pl-logo-img pl-d" src="images/logo-dark.svg" alt="" aria-hidden="true"><span class="pl-sheen"></span></span><div class="pl-rule"></div><div class="pl-tag">The Singh Caizen Group</div><div class="pl-bar"><i></i></div></div>
 <header><div class="container nav">
 <a class="logo" href="index.html" aria-label="Singh Caizen Group — Home"><img class="logo-img logo-w" src="images/logo-white.svg" alt="Singh Caizen"><img class="logo-img logo-d" src="images/logo-dark.svg" alt="Singh Caizen"></a>
@@ -50,76 +50,155 @@
 <a class="h-icon" href="contact.html" aria-label="Contact us" title="Contact us"><svg width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
 <button class="h-icon" data-open-search aria-label="Search the website" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
 <button class="h-icon theme-toggle" aria-label="Switch dark / light mode" title="Dark / Light mode"><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.5 4.5l1.8 1.8M17.7 17.7l1.8 1.8M19.5 4.5l-1.8 1.8M6.3 17.7l-1.8 1.8"/></svg><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 13.2A8.2 8.2 0 1 1 10.8 4 6.6 6.6 0 0 0 20 13.2z"/></svg></button>
-</div></div></header>
+<button type="button" class="h-icon overlay-menu-btn" aria-label="Open menu" title="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div></header>
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+<button type="button" class="menu-overlay-close" aria-label="Close menu">&times;</button>
+<div class="menu-overlay-in">
+<p class="menu-overlay-brand">Singh Caizen</p>
+<nav class="menu-overlay-links" aria-label="Menu">
+<a href="index.html"><span class="mo-num">01</span>Home<span class="mo-arr">&rarr;</span></a>
+<a href="leadership.html"><span class="mo-num">02</span>Leadership<span class="mo-arr">&rarr;</span></a>
+<a href="index.html#divisions"><span class="mo-num">03</span>Our Divisions<span class="mo-arr">&rarr;</span></a>
+<a href="index.html#heritage"><span class="mo-num">04</span>Heritage<span class="mo-arr">&rarr;</span></a>
+<a href="careers.html"><span class="mo-num">05</span>Careers<span class="mo-arr">&rarr;</span></a>
+<a href="contact.html"><span class="mo-num">06</span>Contact<span class="mo-arr">&rarr;</span></a>
+</nav>
+<p class="menu-overlay-note">Singh Caizen is an Indian group in its foundation stage.</p>
+</div>
+</div>
+
 
 <div class="search-overlay"><button class="search-close" aria-label="Close search">&times;</button>
 <input type="text" placeholder="Search the group..." aria-label="Search the group"><div class="search-results"></div></div>
 
-<section class="hero snap-sec">
+<nav class="side-nav" aria-label="Homepage sections">
+<a href="#lead-stories" data-side="lead-stories" class="active"><span>Lead Stories</span></a>
+<a href="#news" data-side="news"><span>News</span></a>
+<a href="#heritage" data-side="heritage"><span>Heritage</span></a>
+<a href="#careers" data-side="careers"><span>Careers</span></a>
+<a href="#divisions" data-side="divisions"><span>Our Divisions</span></a>
+</nav>
+
+<section class="hero snap-sec" id="lead-stories">
 <div class="hero-slider">
 <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop')"></div>
 <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?q=80&w=2000&auto=format&fit=crop')"></div>
 <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2000&auto=format&fit=crop')"></div>
 </div>
 <div class="container hero-content">
-<p class="eyebrow hero-anim">The Singh Caizen Group</p>
-<h1 class="hero-anim d1">Building businesses for the long term.</h1>
-<p class="hero-anim d2">Singh Caizen is an Indian group in its foundation stage. No company or business has been announced yet.</p>
-<div class="hero-anim d2"><a class="btn" href="businesses.html">Our Businesses</a><a class="btn ghost" href="about.html">About Singh Caizen</a></div>
+<div class="hero-panel active">
+<p class="eyebrow">The Singh Caizen Group</p>
+<h1>Building businesses for the long term.</h1>
+<p>Singh Caizen is an Indian group in its foundation stage. No company or business has been announced yet.</p>
+<div class="hero-btns"><a class="btn" href="about.html">Read story <span class="btn-arr">&rarr;</span></a><a class="btn ghost" href="businesses.html">Our Businesses</a></div>
 </div>
-<div class="hero-dots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+<div class="hero-panel">
+<p class="eyebrow">About Singh Caizen</p>
+<h2 class="hero-title">An Indian group in its foundation stage</h2>
+<p>No company or business has been announced yet. Details will be published on this website once a company is announced.</p>
+<div class="hero-btns"><a class="btn" href="about.html">Read story <span class="btn-arr">&rarr;</span></a></div>
+</div>
+<div class="hero-panel">
+<p class="eyebrow">Our Businesses</p>
+<h2 class="hero-title">Four planned divisions</h2>
+<p>Four divisions are planned. No company has been announced yet.</p>
+<div class="hero-btns"><a class="btn" href="businesses.html">Read story <span class="btn-arr">&rarr;</span></a></div>
+</div>
+</div>
+<div class="hero-controls">
+<div class="hero-list" role="tablist" aria-label="Lead stories">
+<button type="button" class="hero-item active" aria-label="Slide 1: Building businesses for the long term"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&auto=format&fit=crop" alt=""><span class="hi-num">1</span><span class="hi-title">Building businesses for the long term</span><span class="hi-progress"><i></i></span></button>
+<button type="button" class="hero-item" aria-label="Slide 2: An Indian group in its foundation stage"><img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?q=80&w=400&auto=format&fit=crop" alt=""><span class="hi-num">2</span><span class="hi-title">An Indian group in its foundation stage</span><span class="hi-progress"><i></i></span></button>
+<button type="button" class="hero-item" aria-label="Slide 3: Four planned divisions"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=400&auto=format&fit=crop" alt=""><span class="hi-num">3</span><span class="hi-title">Four planned divisions</span><span class="hi-progress"><i></i></span></button>
+</div>
+<button type="button" class="hero-pause" aria-label="Pause slider" aria-pressed="false"><span class="hp-icon" aria-hidden="true"></span></button>
+</div>
 </section>
 
-<section class="section snap-sec"><div class="container">
-<div class="mosaic">
-<div class="m-img reveal"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen group discussion"><span class="m-label">In the News</span></div>
-<article class="m-card m-dark reveal d1"><p class="tag">Press Release</p><h3>Press Release: To be announced</h3><p>No press release has been issued yet. Announcements will be published in the Newsroom.</p><a class="arr" href="news.html" aria-label="Read story">&rarr;</a></article>
-<article class="m-card m-blue reveal d2"><p class="tag">Company News</p><h3>The Singh Caizen Group</h3><p>The official website of the Singh Caizen Group is live.<br><br><i>October 2026</i></p><a class="arr" href="about.html" aria-label="About the group">&rarr;</a></article>
-<article class="m-card m-teal reveal"><p class="tag">Facts</p><h3>Did you know</h3><p>Singh Caizen is an Indian group in its foundation stage.</p><a class="arr" href="about.html" aria-label="About the group">&rarr;</a></article>
-<article class="m-card m-grad m-wide reveal d1"><p class="tag">Instagram</p><h3>@singhcaizen</h3><p>The official Instagram account of the Singh Caizen Group.</p><a class="arr" href="https://www.instagram.com/singhcaizen" target="_blank" rel="noopener" aria-label="Singh Caizen on Instagram">&rarr;</a></article>
-</div></div></section>
-
-<section class="section snap-sec alt"><div class="container split">
-<div class="reveal-left"><p class="eyebrow">About Singh Caizen</p><h2 class="section-title">An Indian group in its foundation stage</h2>
-<p class="section-lead">No company or business has been announced yet. Details will be published on this website once a company is announced.</p>
-<a class="arrow-link" href="about.html">Read our story <span class="arr">&rarr;</span></a></div>
-<div class="img-reveal"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen office"></div>
+<section class="section snap-sec fp-sec" id="news"><div class="container">
+<div class="reveal"><p class="eyebrow">In the News</p><h2 class="section-title">News from the group</h2></div>
+<div class="news-grid">
+<article class="news-card reveal"><div class="news-thumb"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen group discussion"></div><div class="news-body"><p class="tag">Press Release</p><h3>Press Release: To be announced</h3><p>No press release has been issued yet. Announcements will be published in the Newsroom.</p><a class="round-arr" href="news.html" aria-label="Read story">&rarr;</a></div></article>
+<article class="news-card reveal d1"><div class="news-thumb"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen office"></div><div class="news-body"><p class="tag">Company News</p><h3>The Singh Caizen Group</h3><p>The official website of the Singh Caizen Group is live. <i>October 2026</i></p><a class="round-arr" href="about.html" aria-label="About the group">&rarr;</a></div></article>
+<article class="news-card reveal d2"><div class="news-thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen people and teams"></div><div class="news-body"><p class="tag">Instagram</p><h3>@singhcaizen</h3><p>The official Instagram account of the Singh Caizen Group.</p><a class="round-arr" href="https://www.instagram.com/singhcaizen" target="_blank" rel="noopener" aria-label="Singh Caizen on Instagram">&rarr;</a></div></article>
+</div>
+<div class="fact-box reveal">
+<div class="fact-text"><p class="tag">Did you know</p><p class="fact-line" id="factLine">Singh Caizen is an Indian group in its foundation stage.</p></div>
+<button type="button" class="fact-refresh" id="factRefresh" aria-label="Show another fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+</div>
 </div></section>
 
-<section class="parallax-band snap-sec" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop')"><div class="container reveal-zoom">
+<section class="heritage snap-sec" id="heritage" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2000&auto=format&fit=crop')">
+<div class="container heritage-in">
+<div class="heritage-main reveal-left">
+<p class="eyebrow">Heritage</p>
+<h2 class="heritage-title"><i>Our Timelines</i></h2>
+<p class="heritage-lead">Singh Caizen is an Indian group in its foundation stage. No company or business has been announced yet. Details will be published on this website once a company is announced.</p>
 <blockquote>&ldquo;Lasting companies are not built in a day. They are improved, every day.&rdquo;</blockquote>
-<p style="margin-top:14px;color:#d8d5cc">— The Singh Caizen Group</p></div></section>
+<a class="arrow-link heritage-link" href="about.html">Read our story <span class="arr">&rarr;</span></a>
+</div>
+<div class="heritage-steps">
+<article class="h-step reveal"><p class="tag">Step One</p><h3>Foundation</h3><p>Singh Caizen is an Indian group in its foundation stage. No company or business has been announced yet.</p></article>
+<article class="h-step reveal d1"><p class="tag">Step Two</p><h3>Planned divisions</h3><p>Four divisions are planned. No company has been announced yet.</p></article>
+<article class="h-step reveal d2"><p class="tag">Step Three</p><h3>Announcements</h3><p>Announcements will be published in the Newsroom.</p></article>
+</div>
+</div>
+</section>
 
-<section class="section snap-sec band"><div class="container"><div class="stats">
-<div class="stat reveal"><div class="num" data-count="1">1</div><p>Group, one standard</p></div>
-<div class="stat reveal d1"><div class="num" data-count="4">4</div><p>Divisions planned</p></div>
-<div class="stat reveal d2"><div class="num">India</div><p>Home base</p></div>
-<div class="stat reveal d3"><div class="num tba-num">TBA</div><p>First company announcement</p></div>
-</div></div></section>
+<section class="section snap-sec fp-sec alt" id="careers"><div class="container">
+<div class="reveal"><p class="eyebrow">Careers</p><h2 class="section-title">Careers at Singh Caizen</h2><p class="section-lead">Open positions: to be announced.</p></div>
+<div class="career-grid">
+<article class="news-card reveal"><div class="news-thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen people and teams"></div><div class="news-body"><p class="tag">People</p><h3>Careers</h3><p>Open positions: to be announced.</p><a class="round-arr" href="careers.html" aria-label="Careers">&rarr;</a></div></article>
+<article class="news-card reveal d1"><div class="news-thumb"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen careers"></div><div class="news-body"><p class="tag">Careers</p><h3>Open positions</h3><p>Open positions: to be announced. For enquiries, write to us.</p><a class="round-arr" href="careers.html" aria-label="Open positions">&rarr;</a></div></article>
+<div class="numbers-block reveal d2">
+<p class="tag">Singh Caizen in numbers</p>
+<div class="stats">
+<div class="stat"><div class="num" data-count="1">1</div><p>Group, one standard</p></div>
+<div class="stat"><div class="num" data-count="4">4</div><p>Divisions planned</p></div>
+<div class="stat"><div class="num">India</div><p>Home base</p></div>
+<div class="stat"><div class="num tba-num">TBA</div><p>First company announcement</p></div>
+</div>
+</div>
+</div>
+<div class="jobs reveal">
+<h3 class="jobs-title">Featured Jobs</h3>
+<a class="job-row" href="careers.html"><span class="job-name">Open positions</span><span class="tba-badge">To be announced</span><span class="job-arr">&rarr;</span></a>
+<a class="job-row" href="careers.html"><span class="job-name">Equal Opportunity</span><span class="job-meta">Careers</span><span class="job-arr">&rarr;</span></a>
+<a class="job-row" href="contact.html"><span class="job-name">Careers enquiries</span><span class="job-meta">Write to us</span><span class="job-arr">&rarr;</span></a>
+</div>
+</div></section>
 
-<section class="section snap-sec"><div class="container">
-<div class="reveal"><p class="eyebrow">Our Businesses</p><h2 class="section-title">Planned divisions</h2></div>
-<div class="grid c2" style="margin-top:36px">
-<article class="card reveal"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen Division 01"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Division 01</p><h3>Division 01</h3><p>Details will be published here once the company is announced.</p><p><span class="tba-badge">To be announced</span></p><a class="arrow-link" href="businesses.html">Learn more <span class="arr">&rarr;</span></a></div></article>
-<article class="card reveal d1"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen Division 02"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Division 02</p><h3>Division 02</h3><p>Details will be published here once the company is announced.</p><p><span class="tba-badge">To be announced</span></p><a class="arrow-link" href="businesses.html">Learn more <span class="arr">&rarr;</span></a></div></article>
-<article class="card reveal d2"><div class="thumb"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen Division 03"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Division 03</p><h3>Division 03</h3><p>Details will be published here once the company is announced.</p><p><span class="tba-badge">To be announced</span></p><a class="arrow-link" href="businesses.html">Learn more <span class="arr">&rarr;</span></a></div></article> <article class="card reveal"><div class="thumb"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen Division 04"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Division 04</p><h3>Division 04</h3><p>Details will be published here once the company is announced.</p><p><span class="tba-badge">To be announced</span></p><a class="arrow-link" href="businesses.html#division-04">Learn more <span class="arr">&rarr;</span></a></div></article>
-</div></div></section>
+<section class="brand-show snap-sec" id="divisions">
+<div class="brand-bg active" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2000&auto=format&fit=crop')"></div>
+<div class="brand-bg"></div>
+<div class="container brand-in">
+<p class="eyebrow">Our Businesses</p>
+<h2 class="brand-name" id="brandName">Division 01</h2>
+<p class="brand-desc" id="brandDesc">Details will be published here once the company is announced.</p>
+<p><span class="tba-badge">To be announced</span></p>
+<div class="hero-btns"><a class="btn" href="businesses.html">View All <span class="btn-arr">&rarr;</span></a></div>
+</div>
+<div class="brand-strip">
+<button type="button" class="brand-nav" id="brandPrev" aria-label="Previous division">&larr;</button>
+<div class="brand-thumbs" id="brandThumbs">
+<button type="button" class="brand-thumb active" data-name="Division 01" data-desc="Details will be published here once the company is announced." data-img="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2000&auto=format&fit=crop" aria-label="Show Division 01"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=600&auto=format&fit=crop" alt=""><span class="bt-label">Division 01</span><span class="bt-arr">&rarr;</span></button>
+<button type="button" class="brand-thumb" data-name="Division 02" data-desc="Details will be published here once the company is announced." data-img="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2000&auto=format&fit=crop" aria-label="Show Division 02"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop" alt=""><span class="bt-label">Division 02</span><span class="bt-arr">&rarr;</span></button>
+<button type="button" class="brand-thumb" data-name="Division 03" data-desc="Details will be published here once the company is announced." data-img="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=2000&auto=format&fit=crop" aria-label="Show Division 03"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=600&auto=format&fit=crop" alt=""><span class="bt-label">Division 03</span><span class="bt-arr">&rarr;</span></button>
+<button type="button" class="brand-thumb" data-name="Division 04" data-desc="Details will be published here once the company is announced." data-img="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000&auto=format&fit=crop" aria-label="Show Division 04"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop" alt=""><span class="bt-label">Division 04</span><span class="bt-arr">&rarr;</span></button>
+</div>
+<button type="button" class="brand-nav" id="brandNext" aria-label="Next division">&rarr;</button>
+</div>
+</section>
 
-<section class="section snap-sec" id="road-ahead"><div class="container">
-<p class="eyebrow reveal">The Road Ahead</p><h2 class="section-title reveal">Foundation stage</h2><p class="section-lead reveal">This website records the present position of the group. Information will be added as it is confirmed.</p>
-<div class="grid c3">
-<article class="card reveal"><div class="thumb"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen foundation"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Step One</p><h3>Foundation</h3><p>Singh Caizen is an Indian group in its foundation stage. No company or business has been announced yet.</p></div></article>
-<article class="card reveal d1"><div class="thumb"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen planned divisions"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Step Two</p><h3>Planned divisions</h3><p>Four divisions are planned. No company has been announced yet.</p></div></article>
-<article class="card reveal d2"><div class="thumb"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen announcements"><span class="soon-badge tba-badge">To be announced</span></div><div class="card-body"><p class="tag">Step Three</p><h3>Announcements</h3><p>Announcements will be published in the Newsroom.</p></div></article>
-</div></div></section>
-<section class="section snap-sec alt"><div class="container">
-<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px" class="reveal"><div><p class="eyebrow">Lead Stories</p><h2 class="section-title" style="margin:0">Stories from the group</h2></div><div class="rail-nav"><button aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 5.5 3.5 12 10 18.5"/></svg></button><button aria-label="Next stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 5.5 20.5 12 14 18.5"/></svg></button></div></div>
+<section class="section snap-sec alt" id="stories"><div class="container">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px" class="reveal"><div><p class="eyebrow">Lead Stories</p><h2 class="section-title" style="margin:0">Stories from the group</h2></div><div class="rail-nav"><button aria-label="Previous stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button aria-label="Next stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <div class="rail" style="margin-top:30px">
 <article class="card reveal"><div class="thumb"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen group update"></div><div class="card-body"><p class="tag">Group Update</p><h3>Based in India</h3><p>Singh Caizen is based in India. No international location has been announced.</p><a class="arrow-link" href="about.html">Read story <span class="arr">&rarr;</span></a></div></article>
 <article class="card reveal d1"><div class="thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen people and teams"></div><div class="card-body"><p class="tag">People</p><h3>Careers</h3><p>Open positions: to be announced.</p><a class="arrow-link" href="news.html">Read story <span class="arr">&rarr;</span></a></div></article>
 <article class="card reveal d2"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen businesses"></div><div class="card-body"><p class="tag">Business</p><h3>Planned divisions</h3><p>Four divisions are planned. No company has been announced yet.</p><a class="arrow-link" href="businesses.html">Read story <span class="arr">&rarr;</span></a></div></article>
 <article class="card reveal d3"><div class="thumb"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1400&auto=format&fit=crop" alt="Singh Caizen careers"></div><div class="card-body"><p class="tag">Careers</p><h3>Open positions</h3><p>Open positions: to be announced. For enquiries, write to us.</p><a class="arrow-link" href="careers.html">Read story <span class="arr">&rarr;</span></a></div></article>
 </div></div></section>
+
 
 <footer>
 <div class="foot-d"><div class="container"><div class="foot-main">
@@ -163,4 +242,4 @@
 <p class="t-copy">&copy; 2026 Singh Caizen. All rights reserved.</p>
 </div></div>
 </footer>
-<script src="js/main.js?v=63"></script></body></html>
+<script src="js/main.js?v=64"></script></body></html>
