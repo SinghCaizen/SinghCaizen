@@ -1271,3 +1271,28 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
   .news-card:hover .news-thumb img,.brand-thumb:hover img{transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ===== V75 — Side navigation, Tata-style (owner screenshot 2026-12-18):
+   thin vertical line segments; active section label in a dark box with a gold connector.
+   Charcoal box instead of Tata navy — no blue rule. ===== */
+@media(min-width:1021px){
+  .side-nav{right:26px;gap:12px;align-items:center}
+  .side-nav a{position:relative;width:16px;height:40px;padding:0;justify-content:center;background:transparent;text-shadow:none;transition:height .45s ease-out}
+  .side-nav a::after{content:"";width:2px;height:40px;border-radius:2px;background:rgba(150,150,150,.85);box-shadow:0 1px 6px rgba(0,0,0,.35);transition:height .45s ease-out,width .45s ease-out,background .4s ease-out,border-color .4s ease-out}
+  .side-nav a::before{content:"";position:absolute;right:14px;top:50%;width:18px;height:2px;background:var(--yellow);opacity:0;transform:translateY(-50%);transition:opacity .4s ease-out}
+  .side-nav a span{position:absolute;right:32px;top:50%;max-width:none;overflow:visible;white-space:nowrap;opacity:0;transform:translate(10px,-50%);background:rgba(18,16,14,.92);color:#fff;font-size:14.5px;font-weight:600;letter-spacing:.02em;padding:11px 20px;box-shadow:0 14px 34px rgba(0,0,0,.35);transition:opacity .4s ease-out,transform .45s ease-out;pointer-events:none}
+  .side-nav:hover a span{max-width:none;opacity:0}
+  .side-nav a:hover span,.side-nav a:focus-visible span,.side-nav a.active span{opacity:1;transform:translate(0,-50%)}
+  .side-nav a:hover::before,.side-nav a:focus-visible::before,.side-nav a.active::before{opacity:1}
+  .side-nav a:hover::after{background:#fff}
+  .side-nav a.active{height:58px;background:transparent;color:#fff}
+  .side-nav a.active::after{width:8px;height:58px;background:rgba(245,166,35,.16);border:1.5px solid var(--yellow);border-radius:999px;transform:none;box-shadow:none}
+}
+@media(max-width:1020px){
+  .side-nav a{width:auto;height:auto;padding:6px 11px}
+  .side-nav a::before{display:none}
+  .side-nav a::after{width:8px;height:8px;border:0;background:rgba(255,255,255,.55)}
+  .side-nav a span{position:static;max-width:130px;opacity:1;transform:none;background:transparent;padding:0;box-shadow:none;font-size:12.5px}
+  .side-nav a.active{background:rgba(227,24,55,.9)}
+  .side-nav a.active::after{width:8px;height:8px;background:var(--yellow);border:0}
+}
