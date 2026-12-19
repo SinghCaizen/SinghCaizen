@@ -31,10 +31,10 @@ document.querySelectorAll('[data-count]').forEach(el=>{if(!window.matchMedia('(p
 // Hero slider: 3 slides, ~6s auto-advance, crossfade + Ken Burns, staggered panel text,
 // numbered list with thumbnails, progress bar on the active slide, Pause/Play.
 (function(){
- const hero=document.querySelector('.hero'),slides=document.querySelectorAll('.hero-slide');
+ const hero=document.querySelector('.hero:not(.old-hero)'),slides=hero?hero.querySelectorAll('.hero-slide'):[];
  if(!hero||!slides.length)return;
- const panels=document.querySelectorAll('.hero-panel'),items=document.querySelectorAll('.hero-item'),
-       pauseBtn=document.querySelector('.hero-pause'),
+ const panels=hero.querySelectorAll('.hero-panel'),items=hero.querySelectorAll('.hero-item'),
+       pauseBtn=hero.querySelector('.hero-pause'),
        reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
        DUR=6000;
  let cur=0,timer=null,remaining=DUR,startedAt=0,userPaused=false,inView=true;
@@ -130,8 +130,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('open')})
 if(sIn)sIn.addEventListener('input',()=>renderSearch(sIn.value));
 }
 // Story rail arrows
-const rail=document.querySelector('.rail');
-if(rail){document.querySelectorAll('.rail-nav button').forEach((b,i)=>b.addEventListener('click',()=>rail.scrollBy({left:(i?1:-1)*400,behavior:'smooth'})))}
+document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('click',()=>{
+ const sec=b.closest('section'),rail=sec?sec.querySelector('.rail'):document.querySelector('.rail');
+ const btns=b.parentElement?[].slice.call(b.parentElement.querySelectorAll('button')):[];
+ if(rail)rail.scrollBy({left:(btns.indexOf(b)?1:-1)*400,behavior:'smooth'})}));
 // Smart header: hide on scroll down, show on scroll up or when scrolling stops; adapt colour to section behind
 (function(){
  const hdr=document.querySelector('header'); if(!hdr)return;
@@ -597,4 +599,20 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
    if(prev)prev.addEventListener('click',function(){showBrand(cur-1);});
    if(next)next.addEventListener('click',function(){showBrand(cur+1);});
  }
+})();
+
+// V77 — OLD homepage hero slider (phone copy): slides + dots, like the pre-redesign homepage.
+(function(){
+ var h=document.querySelector('.old-hero'); if(!h)return;
+ var slides=h.querySelectorAll('.hero-slide'),dots=h.querySelectorAll('.hero-dots button');
+ if(slides.length<2)return;
+ var cur=0,timer=null,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function show(i){
+   slides[cur].classList.remove('active'); if(dots[cur])dots[cur].classList.remove('active');
+   cur=(i+slides.length)%slides.length;
+   slides[cur].classList.add('active'); if(dots[cur])dots[cur].classList.add('active');
+ }
+ function auto(){ if(reduced)return; clearInterval(timer); timer=setInterval(function(){show(cur+1);},6500); }
+ auto();
+ dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto();});});
 })();

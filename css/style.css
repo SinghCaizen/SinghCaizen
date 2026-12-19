@@ -1320,3 +1320,36 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
 .faq-chev svg{width:18px;height:18px}
 .faq-chev svg path{stroke-width:3.4}
 .cc-arrow{font-weight:900;-webkit-text-stroke:.7px currentColor}
+
+/* ===== V77 — Owner order 2026-12-19: phone homepage = OLD design, leadership = OLD design
+   (phone + desktop), desktop homepage keeps the NEW premium design unchanged.
+   Old base rules were never removed; V73 overrides are neutralised for leadership below,
+   and the old homepage copy (.home-old) only shows at phone widths. ===== */
+.home-old{display:none}
+body.lead-old .lead-hero{min-height:100vh}
+body.lead-old .spotlight{min-height:0;display:block;padding:110px 0}
+body.lead-old .spot-bg{animation:none}
+body.lead-old .spot-card{border-radius:0;box-shadow:none}
+body.lead-old .spot-card h2{font-size:34px}
+body.lead-old .lc-arrow{color:var(--yellow)}
+@media(max-width:640px){
+  body.lead-old .lc-info h3{font-size:19.5px}
+  body.lead-old .lc-info p{font-size:14.5px}
+  body.lead-old .lc-photo.ss span{font-size:64px}
+  body.lead-old .lc-photo.role span{font-size:37px}
+}
+@media(max-width:1020px){
+  html.snap-home{scroll-snap-type:none}
+  .home-new,.side-nav{display:none!important}
+  .home-old{display:block}
+  .home-old .hero{min-height:94vh}
+  .home-old .hero-content{padding:170px 0 78px;max-width:800px;width:min(1240px,92%)}
+  .home-old .hero-slide{transition:opacity 1.6s ease}
+  .home-old .oh1{color:#fff;font-size:clamp(38px,5.6vw,66px);font-weight:800;letter-spacing:-.02em;line-height:1.16;margin:0;max-width:none}
+  .home-old .oh2{font-weight:700;letter-spacing:-.02em;line-height:1.16;color:var(--text)}
+  .home-old .oh3{font-weight:700;letter-spacing:-.02em;line-height:1.16;color:var(--text)}
+  .home-old .m-card .oh3{font-size:23px;color:#fff}
+  .home-old .m-teal .oh3{font-size:21px}
+  .home-old .card .oh3{font-size:20px;margin-bottom:8px}
+  .home-old .parallax-band{background-attachment:scroll}
+}
