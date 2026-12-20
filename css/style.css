@@ -1372,3 +1372,22 @@ body.lead-old .lc-arrow{color:var(--yellow)}
 .home-old .stats{grid-template-columns:repeat(3,1fr)}
 @media(max-width:900px){.home-old .stats{grid-template-columns:1fr}}
 @media(max-width:1020px){.home-old .parallax-band{background-attachment:scroll}}
+
+/* ===== V84 — Header animation only (owner order 2026-12-21): normal homepage
+   stays; on laptop the header slides up while the page scrolls and slides
+   back down when the page rests, and the Business / About Us panel expands
+   downward out of the header and folds back into it, nav underline growing
+   left-to-right. Nothing else changes. ===== */
+@media(min-width:1021px){
+  header{transition:transform .55s cubic-bezier(.22,.61,.36,1),background .35s ease,box-shadow .35s ease}
+  header.hdr-hide{transform:translateY(-101%)}
+  .mega{opacity:0;visibility:hidden;transform:none;clip-path:inset(0 0 100% 0);box-shadow:none;border-bottom:1px solid var(--line);transition:clip-path .48s cubic-bezier(.22,.61,.36,1),opacity .3s ease,visibility 0s linear .48s}
+  .has-drop:hover .mega,.has-drop.mega-open .mega,.has-drop:focus-within .mega{opacity:1;visibility:visible;transform:none;clip-path:inset(0 0 0 0);transition:clip-path .48s cubic-bezier(.22,.61,.36,1),opacity .3s ease,visibility 0s}
+  .mega .container{opacity:0;transform:translateY(-12px);transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
+  .has-drop:hover .mega .container,.has-drop.mega-open .mega .container,.has-drop:focus-within .mega .container{opacity:1;transform:none;transition:opacity .35s ease .08s,transform .45s cubic-bezier(.22,.61,.36,1) .05s}
+  header.kill-mega .mega{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;clip-path:inset(0 0 100% 0)!important}
+  nav.main>a,nav.main>.has-drop>a{position:relative}
+  nav.main>a::after,nav.main>.has-drop>a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+  nav.main>a:hover::after,nav.main>.has-drop:hover>a::after,nav.main>.has-drop:focus-within>a::after,nav.main>a.active::after,nav.main>.has-drop>a.active::after{transform:scaleX(1)}
+  nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:transparent}
+}
