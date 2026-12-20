@@ -139,6 +139,7 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
  const hdr=document.querySelector('header'); if(!hdr)return;
  let lastY=scrollY, ticking=false;
  function adapt(){
+   if(document.documentElement.classList.contains('snap-home')&&innerWidth>1020){const d=document.documentElement.getAttribute('data-theme')!=='light';hdr.classList.toggle('hdr-dark',d);hdr.classList.toggle('hdr-light',!d);hdr.classList.remove('hdr-hide');return;}
    let dark=null;
    try{
      const els=document.elementsFromPoint(Math.min(innerWidth*0.5,600), 30);
@@ -280,7 +281,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   /* Section-by-section scroll runs even if Windows animations are OFF (owner order 2026-12-18, Tata-style). Other large animations still respect prefers-reduced-motion. */
   var secs=[].slice.call(document.querySelectorAll('.snap-sec'));
   if(!secs.length)return;
-  var OFF=0, DUR=1000, stops=[], animating=false, acc=0, accTimer=null, lockUntil=0;
+  var OFF=0, DUR=1150, stops=[], animating=false, acc=0, accTimer=null, lockUntil=0;
   root.classList.add('fp-on'); /* engine owns the movement; CSS snap steps aside */
   function build(){
     var vh=window.innerHeight, maxY=Math.max(0,document.documentElement.scrollHeight-vh), raw=[];
@@ -294,12 +295,14 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   }
   function nextIdx(){ var y=window.scrollY; for(var i=0;i<stops.length;i++){ if(stops[i]>y+6)return i; } return -1; }
   function prevIdx(){ var y=window.scrollY; for(var i=stops.length-1;i>=0;i--){ if(stops[i]<y-6)return i; } return -1; }
-  function go(i){ if(i<0||i>=stops.length||animating)return; var from=window.scrollY, to=stops[i];
+  function goY(to){ if(animating)return; var from=window.scrollY;
     if(Math.abs(to-from)<4)return; animating=true; var t0=null;
     function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/DUR), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-      window.scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(p<1)requestAnimationFrame(step); else{animating=false;lockUntil=Date.now()+320;} }
+      window.scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(p<1)requestAnimationFrame(step); else{window.scrollTo({top:to,behavior:'instant'});animating=false;lockUntil=Date.now()+260;} }
     requestAnimationFrame(step); }
-  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.menu-overlay.open'); }
+  function go(i){ if(i<0||i>=stops.length)return; goY(stops[i]); }
+  window.__scGlideTo=goY;
+  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.teaser-overlay.show'); }
   window.addEventListener('wheel',function(e){
     if(e.ctrlKey||overlayOpen())return;
     if(animating||Date.now()<lockUntil){ e.preventDefault(); return; }
@@ -307,8 +310,8 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     if(e.target&&e.target.closest&&e.target.closest('.rail'))return;
     if(Math.abs(e.deltaY)<2)return;
     e.preventDefault(); acc+=e.deltaY;
-    clearTimeout(accTimer); accTimer=setTimeout(function(){acc=0;},180);
-    if(Math.abs(acc)<36)return;
+    clearTimeout(accTimer); accTimer=setTimeout(function(){acc=0;},140);
+    if(Math.abs(acc)<24)return;
     var d=acc>0?1:-1; acc=0; go(d>0?nextIdx():prevIdx());
   },{passive:false});
   window.addEventListener('keydown',function(e){
@@ -316,6 +319,8 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     var tag=(e.target&&e.target.tagName)||''; if(tag==='INPUT'||tag==='TEXTAREA')return;
     if(e.key==='PageDown'||e.key==='ArrowDown'||e.key===' '){ e.preventDefault(); if(!animating)go(nextIdx()); }
     else if(e.key==='PageUp'||e.key==='ArrowUp'){ e.preventDefault(); if(!animating)go(prevIdx()); }
+    else if(e.key==='Home'){ e.preventDefault(); goY(0); }
+    else if(e.key==='End'){ e.preventDefault(); goY(stops[stops.length-1]); }
   });
   var rz; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(build,250); });
   build(); window.addEventListener('load',function(){ build(); setTimeout(build,900); });
@@ -530,7 +535,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
        if(!sec)return;
        e.preventDefault();
        var y=Math.max(0,sec.getBoundingClientRect().top+window.scrollY);
-       window.scrollTo({top:y,behavior:'smooth'});
+       if(window.__scGlideTo)window.__scGlideTo(y); else window.scrollTo({top:y,behavior:'smooth'});
        history.replaceState(null,'','#'+sec.id);
      });
    });
