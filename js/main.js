@@ -413,10 +413,16 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
 
 // Mega menu: Escape or scrolling closes it; moving the mouse back re-arms it
 (function(){ var hdr=document.querySelector('header'); if(!hdr)return;
- function kill(){ hdr.classList.add('kill-mega'); var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur(); }
+ function kill(){ hdr.classList.add('kill-mega'); document.querySelectorAll('.has-drop.mega-open').forEach(function(li){li.classList.remove('mega-open');}); var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur(); }
  document.addEventListener('keydown',function(e){ if(e.key==='Escape')kill(); });
  var tick=false; window.addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ tick=false; if(document.querySelector('.has-drop:hover'))kill(); }); },{passive:true});
- document.querySelectorAll('.has-drop').forEach(function(li){ li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); }); li.addEventListener('mouseleave',function(){ hdr.classList.remove('kill-mega'); }); });
+ /* Hover intent: panel expands from the header (CSS clip), so keep it open
+    briefly while the mouse travels from the nav word down into the panel. */
+ document.querySelectorAll('.has-drop').forEach(function(li){
+   var closeTimer=null;
+   li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); li.classList.add('mega-open'); });
+   li.addEventListener('mouseleave',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); closeTimer=setTimeout(function(){li.classList.remove('mega-open');},240); });
+ });
 })();
 
 // ===== Entry notice (on refresh only): foundation-stage status + newsletter =====

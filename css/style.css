@@ -1591,3 +1591,22 @@ body.lead-old .lc-arrow{color:var(--yellow)}
   html.snap-home .teaser-overlay.show .teaser-card{animation:fadeSoft .35s ease both!important}
   html.snap-home .teaser-head{animation:none}
 }
+
+/* ===== V80 — Header dropdown expands Tata-style (owner order 2026-12-20):
+   "jo header se expand hokar aata hai, animation ke sath aaye-jaaye Tata ke
+   jaise." The Business / About Us panel now grows downward out of the header
+   (clip-path reveal, no text distortion) and folds back up into it on close;
+   its contents settle in with a short fade. Nav underline grows left-to-right
+   like Tata's. Hover intent in JS (240ms) keeps the panel open while the
+   mouse travels from the nav word into the panel. Laptop only. ===== */
+@media(min-width:1021px){
+  .mega{opacity:0;visibility:hidden;transform:none;clip-path:inset(0 0 100% 0);box-shadow:none;border-bottom:1px solid var(--line);transition:clip-path .48s cubic-bezier(.22,.61,.36,1),opacity .3s ease,visibility 0s linear .48s}
+  .has-drop:hover .mega,.has-drop.mega-open .mega,.has-drop:focus-within .mega{opacity:1;visibility:visible;transform:none;clip-path:inset(0 0 0 0);transition:clip-path .48s cubic-bezier(.22,.61,.36,1),opacity .3s ease,visibility 0s}
+  .mega .container{opacity:0;transform:translateY(-12px);transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
+  .has-drop:hover .mega .container,.has-drop.mega-open .mega .container,.has-drop:focus-within .mega .container{opacity:1;transform:none;transition:opacity .35s ease .08s,transform .45s cubic-bezier(.22,.61,.36,1) .05s}
+  header.kill-mega .mega{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;clip-path:inset(0 0 100% 0)!important}
+  nav.main>a,nav.main>.has-drop>a{position:relative}
+  nav.main>a::after,nav.main>.has-drop>a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+  nav.main>a:hover::after,nav.main>.has-drop:hover>a::after,nav.main>.has-drop:focus-within>a::after,nav.main>a.active::after,nav.main>.has-drop>a.active::after{transform:scaleX(1)}
+  nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:transparent}
+}
