@@ -492,7 +492,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     if(nte&&nte.type){ navType=nte.type; }
     else if(performance.navigation){ navType=(performance.navigation.type===1?'reload':(performance.navigation.type===2?'back_forward':'navigate')); }
   }catch(e){}
-  if(navType==='reload'){ setTimeout(function(){ openTeaser('group'); },900); }
+  /* Entry popup removed 2026-12-21 (owner: AI-looking). Tata-style: site opens clean, no subscribe popup on refresh. */
 })();
 
 // ===== Image fallback: any remote photo that fails to load is replaced by a branded placeholder =====
