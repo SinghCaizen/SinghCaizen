@@ -1524,3 +1524,70 @@ body.lead-old .lc-arrow{color:var(--yellow)}
   html.snap-home .hero-content{padding:122px 0 172px}
   html.snap-home #stories .card .thumb{height:21vh}
 }
+
+/* ===== V79 — Tata header motion + animation purge (owner order 2026-12-20):
+   "header jab scroll ho to animation ke sath upar chala jaye, jab page ruk
+   jaye to niche aa jaye animation ke sath; sab AI jaise animation hatao,
+   Tata wale animation lagao."
+   Header (laptop, all pages): slides up while the page moves, slides back
+   down ~600ms after it rests (JS in main.js); mouse to the top edge or an
+   open dropdown/search keeps it. Homepage desktop animation language is now
+   only Tata's: section glide, photo crossfade, plain fade-in of content,
+   hairline/underline hovers, thick arrow nudging a few px. Removed: Ken
+   Burns zoom, staggered rise, reveal slide, image hover zoom, button sweep,
+   count-up, refresh-icon spin, division-name slide-up, side-label slide,
+   dropdown slide, preloader pulse/sheen/bar, popup pop, long theme wash.
+   Phone and other pages' content animations unchanged. ===== */
+@media(min-width:1021px){
+  header{transition:transform .55s cubic-bezier(.22,.61,.36,1),background .35s ease,box-shadow .35s ease}
+  header.hdr-hide{transform:translateY(-101%)}
+  html.snap-home header{transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+  html.snap-home header.hdr-hide{transform:translateY(-101%)}
+  .mega{transform:none;transition:opacity .25s ease,visibility .25s}
+  .has-drop:hover .mega,.has-drop:focus-within .mega{transform:none}
+  html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition-duration:.3s!important}
+  html.theme-anim .logo-img{animation:none}
+
+  /* Preloader: plain logo, fades out — no pulse, sheen or loading bar */
+  html.snap-home #preloader{transition:opacity .5s ease,visibility .5s}
+  html.snap-home #preloader .pl-logo-img{animation:none}
+  html.snap-home #preloader .pl-sheen,html.snap-home #preloader .pl-bar{display:none}
+
+  /* Content arrives by fade only */
+  html.snap-home .reveal,html.snap-home .reveal-left,html.snap-home .reveal-right,html.snap-home .reveal-zoom{transform:none;transition:opacity .7s ease}
+  html.snap-home .reveal.d1,html.snap-home .reveal.d2,html.snap-home .reveal.d3{transition-delay:0s}
+  html.snap-home .hero-panel.active>*{animation:fadeSoft .6s ease both}
+  html.snap-home .hero-panel.active>*:nth-child(2),html.snap-home .hero-panel.active>*:nth-child(3),html.snap-home .hero-panel.active>*:nth-child(4){animation-delay:0s}
+  @keyframes fadeSoft{from{opacity:0}to{opacity:1}}
+  html.snap-home .brand-name.brand-anim{animation:fadeSoft .5s ease both}
+
+  /* Photos crossfade; nothing zooms */
+  html.snap-home .hero-slide.active,html.snap-home .brand-bg.active{animation:none}
+  html.snap-home .news-thumb img,html.snap-home .brand-thumb img,html.snap-home #stories .card .thumb img{transition:none}
+  html.snap-home .news-card:hover .news-thumb img,html.snap-home .brand-thumb:hover img,html.snap-home #stories .card:hover .thumb img{transform:none}
+
+  /* Buttons and arrows: colour change + a few px, no sweep */
+  html.snap-home .btn::after{display:none}
+  html.snap-home .btn{transition:background .3s ease,color .3s ease,border-color .3s ease}
+  html.snap-home .btn:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+  html.snap-home .btn.ghost:hover{background:#fff;border-color:#fff;color:#111}
+  html.snap-home .btn:hover .btn-arr,html.snap-home .arrow-link:hover .arr,html.snap-home .job-row:hover .job-arr{transform:translateX(3px)}
+  html.snap-home .round-arr{transition:background .3s ease,color .3s ease,border-color .3s ease}
+  html.snap-home .news-card:hover .round-arr{transform:none}
+
+  /* Fact box: text fades, icon does not spin */
+  html.snap-home .fact-refresh.spin svg{animation:none}
+  html.snap-home .fact-line{transition:opacity .3s ease}
+  html.snap-home .fact-line.fading{transform:none}
+
+  /* Side nav: segment grows (Tata), label only fades */
+  html.snap-home .side-nav a span{transform:translateY(-50%);transition:opacity .3s ease}
+  html.snap-home .side-nav a:hover span,html.snap-home .side-nav a:focus-visible span,html.snap-home .side-nav a.active span{transform:translateY(-50%)}
+  html.snap-home .side-nav a::before{transition:opacity .3s ease}
+
+  /* Search + entry popup: fade, no pop/slide */
+  html.snap-home .search-overlay{transition:opacity .25s ease,visibility .25s}
+  html.snap-home .teaser-overlay{transition:opacity .3s ease,visibility .3s}
+  html.snap-home .teaser-overlay.show .teaser-card{animation:fadeSoft .35s ease both!important}
+  html.snap-home .teaser-head{animation:none}
+}

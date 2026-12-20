@@ -27,7 +27,7 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom,.img-
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  const end=+e.target.dataset.count,t0=performance.now();
  (function tick(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.35});
-document.querySelectorAll('[data-count]').forEach(el=>{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.textContent='0';cio.observe(el)});
+document.querySelectorAll('[data-count]').forEach(el=>{const deskHome=document.documentElement.classList.contains('snap-home')&&innerWidth>1020;if(!deskHome&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent='0';cio.observe(el)}});
 // Hero slider: 3 slides, ~6s auto-advance, crossfade + Ken Burns, staggered panel text,
 // numbered list with thumbnails, progress bar on the active slide, Pause/Play.
 (function(){
@@ -137,9 +137,9 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
 // Smart header: hide on scroll down, show on scroll up or when scrolling stops; adapt colour to section behind
 (function(){
  const hdr=document.querySelector('header'); if(!hdr)return;
- let lastY=scrollY, ticking=false;
+ let lastY=scrollY, ticking=false, restTimer=null;
  function adapt(){
-   if(document.documentElement.classList.contains('snap-home')&&innerWidth>1020){const d=document.documentElement.getAttribute('data-theme')!=='light';hdr.classList.toggle('hdr-dark',d);hdr.classList.toggle('hdr-light',!d);hdr.classList.remove('hdr-hide');return;}
+   if(document.documentElement.classList.contains('snap-home')&&innerWidth>1020){const d=document.documentElement.getAttribute('data-theme')!=='light';hdr.classList.toggle('hdr-dark',d);hdr.classList.toggle('hdr-light',!d);return;}
    let dark=null;
    try{
      const els=document.elementsFromPoint(Math.min(innerWidth*0.5,600), 30);
@@ -161,12 +161,27 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
  }
  function onScroll(){
    const y=scrollY;
-   if(y>340 && y>lastY+4 && !document.querySelector('nav.main.open')) hdr.classList.add('hdr-hide');
-   else if(y<lastY-4 || y<=340) hdr.classList.remove('hdr-hide');
+   if(innerWidth>1020){
+     /* Tata-style (owner order 2026-12-20): header slides up while the page is
+        moving, slides back down once the page rests (~600ms after last move).
+        At the very top, or with a dropdown/search open, it stays. */
+     clearTimeout(restTimer);
+     if(y<=4 || document.querySelector('nav.main.open,.search-overlay.open')) hdr.classList.remove('hdr-hide');
+     else{
+       hdr.classList.add('hdr-hide');
+       restTimer=setTimeout(()=>hdr.classList.remove('hdr-hide'),600);
+     }
+   }else{
+     if(y>340 && y>lastY+4 && !document.querySelector('nav.main.open')) hdr.classList.add('hdr-hide');
+     else if(y<lastY-4 || y<=340) hdr.classList.remove('hdr-hide');
+   }
    lastY=y;
    if(!ticking){ticking=true;requestAnimationFrame(()=>{adapt();ticking=false})}
  }
  addEventListener('scroll',onScroll,{passive:true});
+ /* Mouse pushed to the very top edge brings the header back at once (laptop). */
+ addEventListener('mousemove',e=>{if(innerWidth>1020&&e.clientY<=6){clearTimeout(restTimer);hdr.classList.remove('hdr-hide');}},{passive:true});
+ hdr.addEventListener('mouseenter',()=>clearTimeout(restTimer));
  addEventListener('resize',adapt);
  const mb=document.querySelector('.menu-btn'); if(mb)mb.addEventListener('click',()=>hdr.classList.remove('hdr-hide'));
  const tt=document.querySelector('.theme-toggle'); if(tt)tt.addEventListener('click',()=>setTimeout(adapt,60));
@@ -302,9 +317,10 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     requestAnimationFrame(step); }
   function go(i){ if(i<0||i>=stops.length)return; goY(stops[i]); }
   window.__scGlideTo=goY;
-  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.teaser-overlay.show'); }
+  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.teaser-overlay.show,.has-drop:hover,.has-drop:focus-within'); }
   window.addEventListener('wheel',function(e){
-    if(e.ctrlKey||overlayOpen())return;
+    if(e.ctrlKey)return;
+    if(overlayOpen()){e.preventDefault();return;}
     if(animating||Date.now()<lockUntil){ e.preventDefault(); return; }
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     if(e.target&&e.target.closest&&e.target.closest('.rail'))return;
