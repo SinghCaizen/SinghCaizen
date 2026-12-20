@@ -27,7 +27,7 @@ document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom,.img-
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  const end=+e.target.dataset.count,t0=performance.now();
  (function tick(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-IN');if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.35});
-document.querySelectorAll('[data-count]').forEach(el=>{const deskHome=document.documentElement.classList.contains('snap-home')&&innerWidth>1020;if(!deskHome&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent='0';cio.observe(el)}});
+document.querySelectorAll('[data-count]').forEach(el=>{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.textContent='0';cio.observe(el)});
 // Hero slider: 3 slides, ~6s auto-advance, crossfade + Ken Burns, staggered panel text,
 // numbered list with thumbnails, progress bar on the active slide, Pause/Play.
 (function(){
@@ -132,9 +132,8 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
 // Smart header: hide on scroll down, show on scroll up or when scrolling stops; adapt colour to section behind
 (function(){
  const hdr=document.querySelector('header'); if(!hdr)return;
- let lastY=scrollY, ticking=false, restTimer=null;
+ let lastY=scrollY, ticking=false;
  function adapt(){
-   if(document.documentElement.classList.contains('snap-home')&&innerWidth>1020){const d=document.documentElement.getAttribute('data-theme')!=='light';hdr.classList.toggle('hdr-dark',d);hdr.classList.toggle('hdr-light',!d);return;}
    let dark=null;
    try{
      const els=document.elementsFromPoint(Math.min(innerWidth*0.5,600), 30);
@@ -156,27 +155,12 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
  }
  function onScroll(){
    const y=scrollY;
-   if(innerWidth>1020){
-     /* Tata-style (owner order 2026-12-20): header slides up while the page is
-        moving, slides back down once the page rests (~600ms after last move).
-        At the very top, or with a dropdown/search open, it stays. */
-     clearTimeout(restTimer);
-     if(y<=4 || document.querySelector('nav.main.open,.search-overlay.open')) hdr.classList.remove('hdr-hide');
-     else{
-       hdr.classList.add('hdr-hide');
-       restTimer=setTimeout(()=>hdr.classList.remove('hdr-hide'),600);
-     }
-   }else{
-     if(y>340 && y>lastY+4 && !document.querySelector('nav.main.open')) hdr.classList.add('hdr-hide');
-     else if(y<lastY-4 || y<=340) hdr.classList.remove('hdr-hide');
-   }
+   if(y>340 && y>lastY+4 && !document.querySelector('nav.main.open')) hdr.classList.add('hdr-hide');
+   else if(y<lastY-4 || y<=340) hdr.classList.remove('hdr-hide');
    lastY=y;
    if(!ticking){ticking=true;requestAnimationFrame(()=>{adapt();ticking=false})}
  }
  addEventListener('scroll',onScroll,{passive:true});
- /* Mouse pushed to the very top edge brings the header back at once (laptop). */
- addEventListener('mousemove',e=>{if(innerWidth>1020&&e.clientY<=6){clearTimeout(restTimer);hdr.classList.remove('hdr-hide');}},{passive:true});
- hdr.addEventListener('mouseenter',()=>clearTimeout(restTimer));
  addEventListener('resize',adapt);
  const mb=document.querySelector('.menu-btn'); if(mb)mb.addEventListener('click',()=>hdr.classList.remove('hdr-hide'));
  const tt=document.querySelector('.theme-toggle'); if(tt)tt.addEventListener('click',()=>setTimeout(adapt,60));
@@ -291,7 +275,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   /* Section-by-section scroll runs even if Windows animations are OFF (owner order 2026-12-18, Tata-style). Other large animations still respect prefers-reduced-motion. */
   var secs=[].slice.call(document.querySelectorAll('.snap-sec'));
   if(!secs.length)return;
-  var OFF=0, DUR=1150, stops=[], animating=false, acc=0, accTimer=null, lockUntil=0;
+  var OFF=0, DUR=1000, stops=[], animating=false, acc=0, accTimer=null, lockUntil=0;
   root.classList.add('fp-on'); /* engine owns the movement; CSS snap steps aside */
   function build(){
     var vh=window.innerHeight, maxY=Math.max(0,document.documentElement.scrollHeight-vh), raw=[];
@@ -305,24 +289,21 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   }
   function nextIdx(){ var y=window.scrollY; for(var i=0;i<stops.length;i++){ if(stops[i]>y+6)return i; } return -1; }
   function prevIdx(){ var y=window.scrollY; for(var i=stops.length-1;i>=0;i--){ if(stops[i]<y-6)return i; } return -1; }
-  function goY(to){ if(animating)return; var from=window.scrollY;
+  function go(i){ if(i<0||i>=stops.length||animating)return; var from=window.scrollY, to=stops[i];
     if(Math.abs(to-from)<4)return; animating=true; var t0=null;
     function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/DUR), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-      window.scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(p<1)requestAnimationFrame(step); else{window.scrollTo({top:to,behavior:'instant'});animating=false;lockUntil=Date.now()+260;} }
+      window.scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(p<1)requestAnimationFrame(step); else{animating=false;lockUntil=Date.now()+320;} }
     requestAnimationFrame(step); }
-  function go(i){ if(i<0||i>=stops.length)return; goY(stops[i]); }
-  window.__scGlideTo=goY;
-  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.teaser-overlay.show,.has-drop:hover,.has-drop:focus-within'); }
+  function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.menu-overlay.open'); }
   window.addEventListener('wheel',function(e){
-    if(e.ctrlKey)return;
-    if(overlayOpen()){e.preventDefault();return;}
+    if(e.ctrlKey||overlayOpen())return;
     if(animating||Date.now()<lockUntil){ e.preventDefault(); return; }
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     if(e.target&&e.target.closest&&e.target.closest('.rail'))return;
     if(Math.abs(e.deltaY)<2)return;
     e.preventDefault(); acc+=e.deltaY;
-    clearTimeout(accTimer); accTimer=setTimeout(function(){acc=0;},140);
-    if(Math.abs(acc)<24)return;
+    clearTimeout(accTimer); accTimer=setTimeout(function(){acc=0;},180);
+    if(Math.abs(acc)<36)return;
     var d=acc>0?1:-1; acc=0; go(d>0?nextIdx():prevIdx());
   },{passive:false});
   window.addEventListener('keydown',function(e){
@@ -330,8 +311,6 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     var tag=(e.target&&e.target.tagName)||''; if(tag==='INPUT'||tag==='TEXTAREA')return;
     if(e.key==='PageDown'||e.key==='ArrowDown'||e.key===' '){ e.preventDefault(); if(!animating)go(nextIdx()); }
     else if(e.key==='PageUp'||e.key==='ArrowUp'){ e.preventDefault(); if(!animating)go(prevIdx()); }
-    else if(e.key==='Home'){ e.preventDefault(); goY(0); }
-    else if(e.key==='End'){ e.preventDefault(); goY(stops[stops.length-1]); }
   });
   var rz; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(build,250); });
   build(); window.addEventListener('load',function(){ build(); setTimeout(build,900); });
@@ -407,16 +386,10 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
 
 // Mega menu: Escape or scrolling closes it; moving the mouse back re-arms it
 (function(){ var hdr=document.querySelector('header'); if(!hdr)return;
- function kill(){ hdr.classList.add('kill-mega'); document.querySelectorAll('.has-drop.mega-open').forEach(function(li){li.classList.remove('mega-open');}); var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur(); }
+ function kill(){ hdr.classList.add('kill-mega'); var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur(); }
  document.addEventListener('keydown',function(e){ if(e.key==='Escape')kill(); });
  var tick=false; window.addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ tick=false; if(document.querySelector('.has-drop:hover'))kill(); }); },{passive:true});
- /* Hover intent: panel expands from the header (CSS clip), so keep it open
-    briefly while the mouse travels from the nav word down into the panel. */
- document.querySelectorAll('.has-drop').forEach(function(li){
-   var closeTimer=null;
-   li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); li.classList.add('mega-open'); });
-   li.addEventListener('mouseleave',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); closeTimer=setTimeout(function(){li.classList.remove('mega-open');},240); });
- });
+ document.querySelectorAll('.has-drop').forEach(function(li){ li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); }); li.addEventListener('mouseleave',function(){ hdr.classList.remove('kill-mega'); }); });
 })();
 
 // ===== Entry notice (on refresh only): foundation-stage status + newsletter =====
@@ -551,7 +524,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
        if(!sec)return;
        e.preventDefault();
        var y=Math.max(0,sec.getBoundingClientRect().top+window.scrollY);
-       if(window.__scGlideTo)window.__scGlideTo(y); else window.scrollTo({top:y,behavior:'smooth'});
+       window.scrollTo({top:y,behavior:'smooth'});
        history.replaceState(null,'','#'+sec.id);
      });
    });
