@@ -1610,3 +1610,28 @@ body.lead-old .lc-arrow{color:var(--yellow)}
   nav.main>a:hover::after,nav.main>.has-drop:hover>a::after,nav.main>.has-drop:focus-within>a::after,nav.main>a.active::after,nav.main>.has-drop>a.active::after{transform:scaleX(1)}
   nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:transparent}
 }
+
+/* ===== V81 — Button + card animations back to previous (owner correction
+   2026-12-20): he was talking about the yellow line under the cards, not
+   asking to strip button/card motion. Restored on desktop homepage: button
+   white sweep + slight lift, card hover lift + shadow + photo zoom, round
+   arrow nudge, and the gold/yellow line growing along the card's bottom
+   (News, Careers and Lead Stories cards alike). Header hide/show, dropdown
+   expand, section glide and fade-in stay Tata-style from V79/V80. ===== */
+@media(min-width:1021px){
+  html.snap-home .btn{transition:transform .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+  html.snap-home .btn::after{display:block;content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.25,1);z-index:-1}
+  html.snap-home .btn:hover::after{transform:scaleX(1)}
+  html.snap-home .btn:hover{transform:translateY(-2px);background:var(--blue-bright);border-color:transparent;color:#141416;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  html.snap-home .btn.ghost:hover{background:transparent;border-color:#fff;color:#111}
+
+  html.snap-home .news-card,html.snap-home #stories .card{position:relative;transition:transform .45s ease-out,box-shadow .45s ease-out}
+  html.snap-home .news-card::after,html.snap-home #stories .card::after{display:block;content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--yellow);transition:width .45s cubic-bezier(.2,.8,.25,1)}
+  html.snap-home .news-card:hover,html.snap-home #stories .card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(0,0,0,.20)}
+  html.snap-home .news-card:hover::after,html.snap-home #stories .card:hover::after{width:100%}
+  html.snap-home .news-thumb img,html.snap-home #stories .card .thumb img{transition:transform .6s ease-out}
+  html.snap-home .news-card:hover .news-thumb img,html.snap-home #stories .card:hover .thumb img{transform:scale(1.08)}
+  html.snap-home .round-arr{transition:background .4s ease-out,color .4s ease-out,border-color .4s ease-out,transform .4s ease-out}
+  html.snap-home .news-card:hover .round-arr{transform:translateX(4px)}
+  html.snap-home .btn:hover .btn-arr,html.snap-home .arrow-link:hover .arr{transform:translateX(5px)}
+}
