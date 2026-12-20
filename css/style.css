@@ -1406,3 +1406,16 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
 .home-old .hero-anim.d1{animation-delay:.5s}
 .home-old .hero-anim.d2{animation-delay:.65s}
 .home-old .hero-dots{animation:fadeIn .8s ease .9s backwards}
+
+/* ===== V86 — Cookie bar, plain and real (owner order 2026-12-21): full-width
+   bottom strip like Tata, honest text, no floating AI card. The Forms choice
+   in settings actually gates the Contact/newsletter forms. ===== */
+.cookie-bar{left:0;right:0;bottom:0;width:100%;transform:translateY(110%);border-radius:0;border:none;border-top:3px solid #e31837;background:#14161a;color:#e8e6e1;box-shadow:0 -12px 40px rgba(0,0,0,.35);padding:16px 5%}
+.cookie-bar.show{transform:translateY(0)}
+.cookie-bar p{color:#c9c7c2;font-size:13.5px;max-width:900px}
+.cookie-bar p b{color:#fff;font-size:14.5px}
+.cookie-bar p a{color:#fff;text-decoration:underline}
+.cookie-bar .cookie-no{border-color:rgba(255,255,255,.4);color:#fff;border-radius:2px}
+.cookie-bar .cookie-no:hover{border-color:#fff}
+.cookie-bar .btn{border-radius:2px}
+@media(max-width:700px){.cookie-bar{padding:16px 20px}}
