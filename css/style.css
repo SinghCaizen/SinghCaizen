@@ -1391,3 +1391,18 @@ body.lead-old .lc-arrow{color:var(--yellow)}
   nav.main>a:hover::after,nav.main>.has-drop:hover>a::after,nav.main>.has-drop:focus-within>a::after,nav.main>a.active::after,nav.main>.has-drop>a.active::after{transform:scaleX(1)}
   nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:transparent}
 }
+
+/* ===== V85 — Opening animation, Tata-style (owner order 2026-12-21): on
+   refresh/open the header slides down into place and the hero text rises in
+   one by one. Fill-mode is backwards only, so the scroll hide/show header
+   (V84) still owns the transform after the entrance finishes. ===== */
+@keyframes headerIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+header{animation:headerIn .65s cubic-bezier(.22,.61,.36,1) backwards}
+header .logo{animation:fadeIn .6s ease .15s backwards}
+header nav.main{animation:fadeIn .6s ease .28s backwards}
+header .nav-actions{animation:fadeIn .6s ease .4s backwards}
+.home-old .hero-anim{animation:riseIn .9s cubic-bezier(.22,.8,.3,1) .35s both}
+.home-old .hero-anim.d1{animation-delay:.5s}
+.home-old .hero-anim.d2{animation-delay:.65s}
+.home-old .hero-dots{animation:fadeIn .8s ease .9s backwards}
