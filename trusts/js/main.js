@@ -1,19 +1,11 @@
-// Singh Caizen Trusts — main.js
-// Preloader
-(function(){
-  var t0=Date.now();
-  function hide(){ var p=document.getElementById('preloader'); if(p) p.classList.add('hide'); setTimeout(function(){ document.documentElement.classList.add('hdr-ready'); }, 350); }
-  addEventListener('load',function(){ setTimeout(hide, Math.max(0, 950-(Date.now()-t0))); });
-  setTimeout(hide, 3800);
-})();
-// Header state
+// Singh Caizen Trusts — new design JS (2026-12-24). Calm motion only.
+// Header shadow on scroll
 (function(){
   var h=document.querySelector('header'); if(!h) return;
-  function on(){ h.classList.toggle('scrolled', scrollY>30); }
+  function on(){ h.classList.toggle('scrolled', scrollY>10); }
   addEventListener('scroll', on, {passive:true}); on();
 })();
-// Mobile menu (accessible: aria-expanded state, Escape to close, scroll lock via CSS,
-// closed menu is inert so its links cannot take keyboard focus)
+// Mobile menu
 (function(){
   var b=document.querySelector('.burger'); if(!b) return;
   var nav=document.querySelector('.mnav');
@@ -29,19 +21,63 @@
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.body.classList.contains('menu-open')){ set(false); b.focus(); } });
   addEventListener('resize', function(){ if(innerWidth>1020 && document.body.classList.contains('menu-open')) set(false); });
 })();
-// Reveal on scroll
+// Reveal on scroll — short fade-up
 (function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('on'); }); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold:.12});
-  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  els.forEach(function(el){ io.observe(el); });
 })();
-// Image fallback: any remote photo that fails becomes a branded placeholder
+// Image fallback: failed remote photo becomes a branded placeholder
 (function(){
-  var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#7e1a20"/><rect x="26" y="26" width="1148" height="748" fill="none" stroke="#c9a227" stroke-width="2"/><text x="600" y="376" font-family="Georgia,serif" font-size="50" fill="#f3eedd" text-anchor="middle" letter-spacing="5">SINGH CAIZEN TRUSTS</text><text x="600" y="438" font-family="Georgia,serif" font-size="26" fill="#c9a227" text-anchor="middle" letter-spacing="9">IMAGE TO BE ANNOUNCED</text></svg>');
-  function swap(im){ if(im.getAttribute('data-ph')) return; im.setAttribute('data-ph','1'); im.src=PH; }
+  var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#4d0f14"/><rect x="26" y="26" width="1148" height="748" fill="none" stroke="#b98c22" stroke-width="2"/><text x="600" y="386" font-family="Georgia,serif" font-size="46" fill="#f3ecd9" text-anchor="middle" letter-spacing="5">SINGH CAIZEN TRUSTS</text><text x="600" y="442" font-family="Georgia,serif" font-size="24" fill="#b98c22" text-anchor="middle" letter-spacing="9">IMAGE TO BE ANNOUNCED</text></svg>');
+  function swap(im){ if(im.getAttribute('data-ph')) return; im.setAttribute('data-ph','1'); im.classList.add('on'); im.src=PH; }
   function scan(){ document.querySelectorAll('img').forEach(function(im){ var s=im.getAttribute('src')||''; if(s.indexOf('http')!==0) return; if(im.complete && im.naturalWidth===0) swap(im); else im.addEventListener('error', function(){ swap(im); }); }); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scan); else scan();
   addEventListener('load', scan);
 })();
+// Hero films — slow crossfade, dots to switch, pauses when tab hidden
+(function(){
+  var vids=Array.prototype.slice.call(document.querySelectorAll('.hero .bg video.hv'));
+  var img=document.querySelector('.hero .bg img');
+  if(!vids.length){ if(img) img.classList.add('on'); return; }
+  var dots=Array.prototype.slice.call(document.querySelectorAll('.hdot'));
+  var reduced=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dead=[], cur=-1, timer=null;
+  if(img) img.classList.add('on');
+  vids.forEach(function(v,i){ v.playbackRate=0.55; v.addEventListener('error', function(){ if(dead.indexOf(i)<0) dead.push(i); if(i===cur) next(); }); });
+  function alive(i){ return dead.indexOf(i)<0; }
+  function tryPlay(v){ v.muted=true; v.playbackRate=0.55; var p=v.play(); if(p && p.catch) p.catch(function(){}); }
+  function show(i){
+    if(!alive(i)) return;
+    var v=vids[i];
+    if(!v.getAttribute('src') && v.dataset.src){ v.src=v.dataset.src; v.load(); }
+    tryPlay(v);
+    vids.forEach(function(o,j){ o.classList.toggle('on', j===i); if(j!==i && !o.paused) o.pause(); });
+    if(img) img.classList.remove('on');
+    dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
+    cur=i; clearTimeout(timer); timer=setTimeout(next, 9000);
+    var n=(i+1)%vids.length, nv=vids[n];
+    if(alive(n) && !nv.getAttribute('src') && nv.dataset.src){ nv.src=nv.dataset.src; nv.load(); }
+  }
+  function next(){ if(dead.length>=vids.length) return; var n=cur; do{ n=(n+1)%vids.length; }while(!alive(n) && n!==cur); if(alive(n)) show(n); }
+  dots.forEach(function(d,i){ d.addEventListener('click', function(){ if(alive(i)){ clearTimeout(timer); show(i); } }); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ vids.forEach(function(v){ if(!v.paused) v.pause(); }); clearTimeout(timer); }
+    else if(cur>=0 && !reduced){ show(cur); }
+  });
+  if(reduced){ if(img) img.classList.add('on'); return; }
+  show(0);
+})();
+// Year + back to top
+(function(){ var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear(); })();
+(function(){
+  var top=document.querySelector('.backtop'); if(!top) return;
+  function on(){ top.classList.toggle('show', (window.scrollY||0)>600); }
+  addEventListener('scroll', on, {passive:true}); on();
+  top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+
 // Contact form (Web3Forms — same inbox as the group website)
 // NOTE (security): the Web3Forms access_key below is a PUBLIC form identifier, not a
 // secret — Web3Forms is designed for static sites and the key only routes submissions
@@ -74,19 +110,7 @@
     }).catch(function(){ done(); st.className='fstatus err'; st.style.display='block'; st.textContent='Could not send right now. Please try again, or write to singhcaizen@outlook.in.'; });
   });
 })();
-// Year
-(function(){ var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear(); })();
 
-// Back-to-top
-(function(){
-  var top=document.querySelector('.backtop');
-  function on(){
-    var y=window.scrollY||0;
-    if(top) top.classList.toggle('show', y>600);
-  }
-  addEventListener('scroll', on, {passive:true}); on();
-  if(top) top.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
-})();
 // Footer newsletter (Brevo — same Website Subscribers list as the group site)
 (function(){
   var f=document.querySelector('.fnews-form'); if(!f) return;
@@ -110,55 +134,6 @@
   });
 })();
 
-// Hero film slider: slow-motion crossfade between films, photo stays as fallback
-(function(){
-  var vids=Array.prototype.slice.call(document.querySelectorAll('.hero .bg video.hv'));
-  if(!vids.length) return;
-  var dots=Array.prototype.slice.call(document.querySelectorAll('.hdot'));
-  var reduced=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dead=[], cur=-1, timer=null;
-  vids.forEach(function(v,i){
-    v.playbackRate=0.55;
-    v.addEventListener('error', function(){ if(dead.indexOf(i)<0) dead.push(i); if(i===cur) next(); });
-  });
-  function alive(i){ return dead.indexOf(i)<0; }
-  function tryPlay(v){
-    v.muted=true; v.playbackRate=0.55;
-    var p=v.play(); if(p && p.catch) p.catch(function(){ armRetry(); });
-  }
-  var retryArmed=false;
-  function armRetry(){
-    if(retryArmed) return; retryArmed=true;
-    document.addEventListener('pointerdown', function(){ retryArmed=false; if(cur>=0) tryPlay(vids[cur]); }, {once:true});
-    document.addEventListener('keydown', function(){ retryArmed=false; if(cur>=0) tryPlay(vids[cur]); }, {once:true});
-  }
-  function show(i){
-    if(!alive(i)) return;
-    var v=vids[i];
-    if(!v.getAttribute('src') && v.dataset.src){ v.src=v.dataset.src; v.load(); }
-    tryPlay(v);
-    vids.forEach(function(o,j){ o.classList.toggle('on', j===i); if(j!==i && !o.paused) o.pause(); });
-    dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
-    cur=i;
-    clearTimeout(timer);
-    timer=setTimeout(next, 9000);
-    // preload the following film quietly
-    var n=(i+1)%vids.length, nv=vids[n];
-    if(alive(n) && !nv.getAttribute('src') && nv.dataset.src){ nv.src=nv.dataset.src; nv.load(); }
-  }
-  function next(){
-    if(dead.length>=vids.length) return;
-    var n=cur;
-    do{ n=(n+1)%vids.length; }while(!alive(n) && n!==cur);
-    if(alive(n)) show(n);
-  }
-  dots.forEach(function(d,i){ d.addEventListener('click', function(){ if(alive(i)){ clearTimeout(timer); show(i); } }); });
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ vids.forEach(function(v){ if(!v.paused) v.pause(); }); clearTimeout(timer); }
-    else if(cur>=0 && !reduced){ show(cur); }
-  });
-  show(0);
-})();
 
 // ===== Cookie popup (Tata-style card) + floating cookie icon + preferences =====
 // Same choices as the main Singh Caizen website (same domain, same storage):
