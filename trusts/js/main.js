@@ -61,6 +61,9 @@
   }
   function next(){ if(dead.length>=vids.length) return; var n=cur; do{ n=(n+1)%vids.length; }while(!alive(n) && n!==cur); if(alive(n)) show(n); }
   dots.forEach(function(d,i){ d.addEventListener('click', function(){ if(alive(i)){ clearTimeout(timer); show(i); } }); });
+  var prev=document.querySelector('.hero-chev.prev'), nxt=document.querySelector('.hero-chev.next');
+  if(prev) prev.addEventListener('click', function(){ if(dead.length>=vids.length) return; var n=cur; do{ n=(n-1+vids.length)%vids.length; }while(!alive(n) && n!==cur); if(alive(n)){ clearTimeout(timer); show(n); } });
+  if(nxt) nxt.addEventListener('click', function(){ clearTimeout(timer); next(); });
   document.addEventListener('visibilitychange', function(){
     if(document.hidden){ vids.forEach(function(v){ if(!v.paused) v.pause(); }); clearTimeout(timer); }
     else if(cur>=0 && !reduced){ show(cur); }

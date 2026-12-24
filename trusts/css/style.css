@@ -398,3 +398,21 @@ footer .base{border-top:1px solid #ddd6c4;color:#8a8378}
 footer .base a{color:#4c463c}
 footer .base a:hover{color:var(--ink)}
 @media(max-width:700px){.hero{margin:10px;min-height:calc(100svh - 20px)}.hero.small{min-height:66vh}.hero .inner{padding:150px 0 84px}header .header-in{height:74px}header .logo img{height:48px}.fcard .ph{height:230px}}
+
+/* V32 — interface completion, images to be replaced later (owner
+   2026-12-24): hero side chevrons + scroll hint, tall featured cards with
+   red diagonal arrow, footprint-style facts. */
+.hero-chev{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:54px;height:54px;border-radius:50%;border:1px solid rgba(253,249,236,.55);background:rgba(24,6,8,.25);color:#fdf9ec;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,border-color .3s}
+.hero-chev:hover{background:var(--red);border-color:var(--red)}
+.hero-chev.prev{left:26px}.hero-chev.next{right:26px}
+.scroll-hint{position:absolute;right:34px;bottom:30px;z-index:3;color:rgba(253,249,236,.85)}
+.fcard{position:relative;min-height:520px}
+.fcard .bd{position:relative}
+.fcard .bd::after{content:'';position:absolute;top:26px;right:26px;width:16px;height:16px;border-top:3px solid #e8263f;border-right:3px solid #e8263f;transform:rotate(0deg);transition:transform .3s ease,border-color .3s}
+.fcard:hover .bd::after{border-color:#fdf9ec;transform:translate(3px,-3px) scale(.85)}
+.fcard.tile .bd::after{display:none}
+.facts{border-top:0;gap:0}
+.fact{border-top:2px solid var(--red);padding-top:18px}
+.fact b{font-size:46px}
+.section{padding:120px 0}
+@media(max-width:700px){.hero-chev{display:none}.scroll-hint{right:22px;bottom:24px}.fcard{min-height:0}.section{padding:84px 0}}
