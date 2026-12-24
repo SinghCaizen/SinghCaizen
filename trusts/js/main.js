@@ -60,6 +60,7 @@
         subject=f.querySelector('[name=subject]').value,
         msg=f.querySelector('[name=message]').value.trim();
     if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !msg){ st.className='fstatus err'; st.style.display='block'; st.textContent='Please fill your name, a valid email and your message.'; return; }
+    if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.className='fstatus err'; st.style.display='block'; st.textContent='Forms are off in your cookie settings. Turn on Forms in Cookie Preferences (cookie icon at the bottom), or write to us directly by email.'; if(window.__openPrefs)window.__openPrefs(); return; }
     if(f.querySelector('[name=website]').value){ f.reset(); st.className='fstatus ok'; st.style.display='block'; st.textContent='Thank you — your message has been sent. We will reply as soon as we can.'; return; }
     st.className='fstatus'; st.style.display='block'; st.textContent='Sending…';
     if(btn){ btn.disabled=true; btn.style.opacity='.6'; btn.style.pointerEvents='none'; }
@@ -97,6 +98,7 @@
     var em=(input.value||'').trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ st.textContent='Please enter a valid email address.'; return; }
     if(reg().indexOf(em)>-1){ st.textContent='This email is already on the list — you are already registered.'; return; }
+    if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.textContent='Forms are off in your cookie settings — turn on Forms in Cookie Preferences (cookie icon at the bottom) to subscribe.'; if(window.__openPrefs)window.__openPrefs(); return; }
     st.textContent='Joining…';
     var fd=new FormData(); fd.append('EMAIL', em); fd.append('locale','en'); fd.append('email_address_check','');
     // Brevo is called with mode:'no-cors', so the actual response can never be read back.
@@ -156,4 +158,59 @@
     else if(cur>=0 && !reduced){ show(cur); }
   });
   show(0);
+})();
+
+// ===== Cookie popup (Tata-style card) + floating cookie icon + preferences =====
+// Same choices as the main Singh Caizen website (same domain, same storage):
+// Sweet! = Accept all, diet = Reject forms. The Forms setting really gates the
+// Contact form (Web3Forms) and newsletter (Brevo) above.
+(function(){
+  var CATS=[
+   {id:'essential',name:'Essential',always:true,desc:'Stored on your device by this website itself, so the site works the way you left it: <b>sc-theme</b> (dark/light choice on the main website), <b>sc-cookie-choice</b> and <b>sc-cookie-prefs</b> (the choices you save here), and <b>sc-reg-emails</b> (your email, only if you subscribed, so we do not ask again). These stay until you clear your browser storage. This website sets no advertising or tracking cookies.',providers:[
+     {n:'Singh Caizen (this website)',d:'First-party settings listed above, stored on your device by this website itself.',l:''},
+     {n:'GitHub Pages',d:'This website is hosted on GitHub Pages. GitHub may process technical data such as your IP address to serve and secure the site. Read the GitHub Privacy Statement:',l:'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-policy'}]},
+   {id:'performance',name:'Forms',always:false,desc:'Only used when you submit a form. If this is off, the Contact form and newsletter signup will not send — you can still write to us directly by email. Nothing is loaded from these services before you submit.',providers:[
+     {n:'Web3Forms',d:'Delivers your Contact form message to our mailbox.',l:'https://web3forms.com/privacy'},
+     {n:'Brevo',d:'Manages the newsletter subscription list and confirmation emails for subscribers.',l:'https://www.brevo.com/legal/privacypolicy/'}]}
+  ];
+  var prefs={essential:true,performance:false};
+  try{ var saved=localStorage.getItem('sc-cookie-prefs'); if(saved){ var sp=JSON.parse(saved); for(var k in prefs){ if(typeof sp[k]==='boolean')prefs[k]=sp[k]; } prefs.essential=true; } }catch(e){}
+  var pov=document.createElement('div'); pov.className='pref-overlay';
+  pov.innerHTML='<div class="pref-modal" role="dialog" aria-modal="true"><div class="pref-head"><h2>Your Cookie Preferences</h2><button type="button" class="pref-x" aria-label="Close">×</button></div><p class="pref-intro">This website stores only what it needs: your theme and the choices you save here. There are no advertising or tracking cookies. The one choice below controls the services behind our forms, and it takes effect immediately. Details are in our <a href="../privacy.html#cookies" style="color:#7e1a20;font-weight:600">Privacy Policy</a>.</p><div class="pref-grid"><div class="pref-cats"></div><div class="pref-pane"></div></div><div class="pref-foot"><button type="button" class="cookie-no pref-save">Save My Preferences</button><button type="button" class="cookie-ok-btn pref-all">Accept All</button></div></div>';
+  document.body.appendChild(pov);
+  var catsEl=pov.querySelector('.pref-cats'), paneEl=pov.querySelector('.pref-pane'), curCat='essential';
+  function renderCats(){ catsEl.innerHTML=''; CATS.forEach(function(ct){ var b=document.createElement('button'); b.type='button'; b.className='pref-cat'+(ct.id===curCat?' sel':'')+(prefs[ct.id]?' on':''); b.innerHTML='<span class="tick">✓</span>'+ct.name; b.addEventListener('click',function(){ curCat=ct.id; renderCats(); renderPane(); }); catsEl.appendChild(b); }); }
+  function renderPane(){ var ct=null; CATS.forEach(function(x){ if(x.id===curCat)ct=x; }); if(!ct)return;
+    var prov=ct.providers.map(function(p){ return '<details class="pref-prov"><summary>'+p.n+'</summary><p>'+p.d+'</p>'+(p.l?'<a href="'+p.l+'" target="_blank" rel="noopener">'+p.l+'</a>':'')+'</details>'; }).join('');
+    paneEl.innerHTML='<div class="pref-pane-top"><h3>'+ct.name+'</h3><span class="pref-always">'+(ct.always?'Always active':'')+'<label class="switch"><input type="checkbox" '+(prefs[ct.id]?'checked':'')+(ct.always?' disabled':'')+'><span class="track"></span></label></span></div><p>'+ct.desc+'</p>'+(ct.providers.length?'<p style="font-weight:700;letter-spacing:.03em">SERVICES</p>'+prov:'');
+    var tog=paneEl.querySelector('.switch input'); if(tog&&!ct.always){ tog.addEventListener('change',function(){ prefs[ct.id]=tog.checked; renderCats(); }); } }
+  function openPrefs(){ renderCats(); renderPane(); pov.classList.add('show'); document.body.style.overflow='hidden'; }
+  window.__openPrefs=openPrefs;
+  window.__scFormsAllowed=function(){ try{ var p=JSON.parse(localStorage.getItem('sc-cookie-prefs')||'null'); return !!(p&&p.performance===true); }catch(e){ return false; } };
+  function closePrefs(){ pov.classList.remove('show'); document.body.style.overflow=''; if(bar)bar.classList.remove('bar-hide'); }
+  pov.addEventListener('click',function(e){ if(e.target===pov)closePrefs(); });
+  pov.querySelector('.pref-x').addEventListener('click',closePrefs);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape')closePrefs(); });
+  function savePrefs(choice){ try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
+  pov.querySelector('.pref-save').addEventListener('click',function(){ savePrefs('custom'); closePrefs(); hideBar(); });
+  pov.querySelector('.pref-all').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); closePrefs(); hideBar(); renderPane(); });
+
+  var bar=null;
+  function hideBar(){ if(bar){ bar.classList.remove('show'); var b=bar; setTimeout(function(){ b.remove(); },650); bar=null; } }
+  var COOKIE_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="ck-bite-t"><rect width="48" height="48" fill="#fff"/><circle cx="40" cy="9" r="9" fill="#000"/><circle cx="33" cy="5" r="6" fill="#000"/></mask></defs><g mask="url(#ck-bite-t)"><circle cx="23" cy="25" r="18" fill="#e0a458" stroke="#b97a2e" stroke-width="2.4"/><circle cx="16" cy="19" r="2.6" fill="#5b3a1e"/><circle cx="27" cy="15" r="2.2" fill="#5b3a1e"/><circle cx="31" cy="27" r="2.8" fill="#5b3a1e"/><circle cx="19" cy="31" r="2.4" fill="#5b3a1e"/><circle cx="24" cy="23" r="1.9" fill="#5b3a1e"/><circle cx="13" cy="27" r="1.7" fill="#5b3a1e"/></g></svg>';
+  var ckIcon=document.createElement('button');
+  ckIcon.type='button'; ckIcon.className='cookie-fab'; ckIcon.title='Cookie Preferences';
+  ckIcon.setAttribute('aria-label','Cookie Preferences'); ckIcon.innerHTML=COOKIE_SVG;
+  ckIcon.addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
+  document.body.appendChild(ckIcon);
+  var ckForce=location.search.indexOf('ckbar')>-1;
+  try{ if(ckForce||!localStorage.getItem('sc-cookie-choice')){
+    bar=document.createElement('div'); bar.className='cookie-bar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie notice');
+    bar.innerHTML='<div class="cookie-art" aria-hidden="true"><svg viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="30" cy="38" r="19"/><circle cx="23" cy="32" r="1.7" fill="currentColor" stroke="none"/><circle cx="35" cy="29" r="1.7" fill="currentColor" stroke="none"/><circle cx="38" cy="43" r="1.7" fill="currentColor" stroke="none"/><circle cx="25" cy="47" r="1.7" fill="currentColor" stroke="none"/><path d="M24 38h.01M33 38h.01"/><path d="M25 43c2 2 6 2 8 0"/><circle cx="63" cy="26" r="15"/><circle cx="57" cy="21" r="1.5" fill="currentColor" stroke="none"/><circle cx="68" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="70" cy="31" r="1.5" fill="currentColor" stroke="none"/><circle cx="59" cy="33" r="1.5" fill="currentColor" stroke="none"/><circle cx="80" cy="46" r="11"/><circle cx="76" cy="42" r="1.3" fill="currentColor" stroke="none"/><circle cx="84" cy="45" r="1.3" fill="currentColor" stroke="none"/><circle cx="78" cy="51" r="1.3" fill="currentColor" stroke="none"/></svg></div><div class="cookie-txt"><p><b>We use cookies</b>to give you a better experience. We store only your theme and the cookie choice you make here — no advertising or tracking cookies. By using our website you agree to <a class="cookie-pol" href="../privacy.html#cookies">our policies</a>.</p><button type="button" class="cookie-pref-link cookie-pref">Cookie settings</button></div><div class="cookie-btns"><button type="button" class="cookie-ok-btn cookie-ok">Sweet!</button><button type="button" class="cookie-no cookie-rej">Sorry, I’m on a diet</button></div>';
+    document.body.appendChild(bar);
+    setTimeout(function(){ if(bar)bar.classList.add('show'); },900);
+    bar.querySelector('.cookie-ok').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); hideBar(); });
+    bar.querySelector('.cookie-rej').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
+    bar.querySelector('.cookie-pref').addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
+  } }catch(e){}
 })();

@@ -1481,3 +1481,7 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
 .card .arrow-link .arr{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
 .card:hover .arrow-link .arr,.card:focus-within .arrow-link .arr{transform:translateX(9px)}
 @media(prefers-reduced-motion:reduce){.card .thumb img,.card .arrow-link::after,.card .arrow-link .arr{transition:none}}
+
+/* V89 — Cookie icon, proper filled cookie with a bite (owner order 2026-12-24) */
+.cookie-fab{color:inherit;padding:6px}
+.cookie-fab:hover{transform:translateY(-2px) rotate(-8deg)}

@@ -384,7 +384,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   /* ---------- Cookie popup (Tata-style card) + floating cookie icon ---------- */
   var bar=null;
   function hideBar(){ if(bar){ bar.classList.remove('show'); var b=bar; setTimeout(function(){ b.remove(); },650); bar=null; } }
-  var COOKIE_SVG='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="17" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="28" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="31" cy="27" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="30" r="1.6" fill="currentColor" stroke="none"/><circle cx="24" cy="23" r="1.6" fill="currentColor" stroke="none"/></svg>';
+  var COOKIE_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="ck-bite"><rect width="48" height="48" fill="#fff"/><circle cx="40" cy="9" r="9" fill="#000"/><circle cx="33" cy="5" r="6" fill="#000"/></mask></defs><g mask="url(#ck-bite)"><circle cx="23" cy="25" r="18" fill="#e0a458" stroke="#b97a2e" stroke-width="2.4"/><circle cx="16" cy="19" r="2.6" fill="#5b3a1e"/><circle cx="27" cy="15" r="2.2" fill="#5b3a1e"/><circle cx="31" cy="27" r="2.8" fill="#5b3a1e"/><circle cx="19" cy="31" r="2.4" fill="#5b3a1e"/><circle cx="24" cy="23" r="1.9" fill="#5b3a1e"/><circle cx="13" cy="27" r="1.7" fill="#5b3a1e"/></g></svg>';
   var ckIcon=document.createElement('button');
   ckIcon.type='button'; ckIcon.className='cookie-fab'; ckIcon.title='Cookie Preferences';
   ckIcon.setAttribute('aria-label','Cookie Preferences'); ckIcon.innerHTML=COOKIE_SVG;
