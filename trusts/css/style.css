@@ -764,3 +764,36 @@ footer .base{border-top:1px solid rgba(216,207,180,.18);color:#9a8f70}
 #preloader{background:#fdfbf7}
 @media(prefers-reduced-motion:reduce){.rv,.rise{opacity:1;transform:none;animation:none;transition:none}}
 @media(max-width:900px){.section{padding:76px 0}.hero .inner{padding:170px 0 84px}.split{gap:40px}.principles,.steps{border-top:0}.pr,.step{padding:24px 0 6px;border-top:1px solid rgba(227,199,102,.3)}.step{border-top:1px solid var(--line)}}
+
+/* ===== V28 — Calm-down pass to Tata Trusts standard (owner sent
+   tatatrusts.org 2026-12-24: "ek bhi cheap animation nahi hai"): rolling nav
+   words, button sweep, cookie-button sweep, icon rotation, big zooms and
+   long reveals removed. What remains: short fade-up, photo zoom 1.03,
+   arrow stepping, colour darkening. Nothing else moves. ===== */
+header nav.main a .rl{transform:none!important;transition:none}
+header nav.main a:hover .rl{transform:none!important}
+.btn::before,.cookie-bar .cookie-ok-btn::before,.cookie-bar .cookie-no::before,.cookie-pref-btn::before,.pref-foot .cookie-ok-btn::before,.pref-foot .cookie-no::before{display:none}
+.btn:hover{transform:none;box-shadow:none;background:#5c1116;color:#fdf9ec}
+.btn.gold:hover{background:#96700f;color:#fff}
+.btn.light:hover{background:#fdf9ec;color:#4d0f14}
+.btn.ghost:hover{background:#7e1a20;color:#fdf9ec}
+.cookie-bar .cookie-ok-btn:hover,.pref-foot .cookie-ok-btn:hover{transform:none;box-shadow:none;background:#5c1116;color:#fdf9ec}
+.cookie-bar .cookie-no:hover,.pref-foot .cookie-no:hover{transform:none;background:#e9dfc4;color:#221d12}
+.cookie-pref-btn:hover{transform:none;background:#bd9426;color:#241c04}
+.cookie-fab{transition:background .3s ease}
+.cookie-fab:hover{transform:none;box-shadow:0 10px 26px rgba(126,26,32,.4)}
+.cookie-fab:active{transform:none}
+.fcard:hover .ph img,.ucard:hover .ph img,.imgframe:hover img{transform:scale(1.03);filter:none}
+.rv{transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rise{animation-duration:.7s}
+.rise.d1{animation-delay:.1s}.rise.d2{animation-delay:.2s}.rise.d3{animation-delay:.3s}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+header .bar .logo{transition:opacity .3s ease}
+.mast-socials a,header nav.main a,.masthead .logo,.mast-side.right{animation:none}
+.foot-giant{display:none}
+.backtop{transition:opacity .3s ease,visibility .3s}
+.backtop:hover{transform:none;background:#7e1a20}
+.socials a:hover{transform:none}
+footer a.fl:hover{transform:none}
+.arrow-link:hover{gap:10px}
+.fcard .go svg{transition:transform .3s ease}
