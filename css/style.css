@@ -1509,3 +1509,11 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
  .to-top{right:14px;bottom:72px}
 }
 @media(max-width:430px){.cookie-bar .cookie-ok-btn{flex:1}}
+
+/* ===== V91 — Card hover border removed (owner order 2026-12-24): the pink/red
+   outline on hover looked cheap to her. Hover now only zooms the photo with a
+   slight brightness lift, turns the title red, and slides the Learn more
+   arrow over its red underline. Border and shadow stay exactly as at rest. */
+.card:hover,.card:focus-within{border-color:var(--line);box-shadow:none}
+.card .thumb img{transition:transform .8s cubic-bezier(.22,.61,.36,1),filter .5s ease}
+.card:hover .thumb img,.card:focus-within .thumb img{transform:scale(1.08);filter:brightness(1.04) saturate(1.06)}
