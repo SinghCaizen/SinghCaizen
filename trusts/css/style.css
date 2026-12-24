@@ -634,3 +634,133 @@ header nav.main a.grp:focus-visible{outline:2px solid #bd9426;outline-offset:3px
 .cookie-pref-reset{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px 4px}
 .cookie-pref-reset:hover{color:#7e1a20}
 @media(max-width:700px){.pref-foot{justify-content:center}.pref-foot-btns{justify-content:center}}
+
+/* ===== V27 — Trusts redesign, Tata Trusts / Mahindra style language
+   (owner order 2026-12-24): editorial ivory + deep red + gold hairlines,
+   sharp corners, serif headlines, generous spacing, calm fade-up motion.
+   No gradients, glow, shine, marquee or pulsing — nothing AI-looking.
+   Content and honest to-be-announced wording unchanged. ===== */
+:root{--bg:#fdfbf7;--bg2:#f6f1e6;--panel:#ffffff;--ink:#1d1a15;--muted:#5c5648;--green:#7e1a20;--green2:#4d0f14;--gold:#b98c22;--gold2:#96700f;--line:#e3dac6;--shadow:0 18px 44px rgba(29,20,8,.10);--r:3px}
+body{background:var(--bg);font-size:16px;line-height:1.7}
+.container{width:min(1240px,92%)}
+h1,h2,h3,.serif{font-weight:540;letter-spacing:-.01em}
+.eyebrow{font-size:11.5px;letter-spacing:.3em;color:#7e1a20;font-weight:700}
+.eyebrow::before{width:44px;height:2px;background:#b98c22}
+.section{padding:112px 0}
+.section.alt{background:#f6f1e6}
+.section.green{background:#4d0f14}
+.section-title{font-size:clamp(32px,4.2vw,50px);margin:16px 0 18px;color:#1d1a15}
+.section.green .section-title{color:#fdf9ec}
+.section-lead{font-size:18px;color:var(--muted);max-width:700px}
+.section.green .section-lead{color:#d8cfb4}
+/* Header */
+header{background:#fdfbf7}
+.masthead{background:#fdfbf7}
+.navbar{background:#fdfbf7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+header.scrolled{background:rgba(253,251,247,.97);box-shadow:0 10px 30px rgba(29,20,8,.10)}
+header nav.main a{font-size:15px;font-weight:550;color:#2a261e}
+header nav.main a::after{background:#7e1a20;height:2px}
+header nav.main a:hover,header nav.main a.on{color:#7e1a20}
+.mast-socials a{color:#5c5648}
+.mast-socials a:hover{color:#7e1a20;transform:none}
+.mnav{background:#4d0f14}
+/* Hero */
+.hero{min-height:100svh;background:#2b0a0e}
+.hero .bg img,.hero .bg video{animation:none}
+.hero .bg::after{background:linear-gradient(90deg,rgba(24,6,8,.78) 0%,rgba(24,6,8,.45) 52%,rgba(24,6,8,.12) 100%)}
+.hero .inner{padding:220px 0 104px;width:min(1240px,92%)}
+.hero .eyebrow{color:#e3c766}
+.hero h1{font-size:clamp(44px,6vw,78px);max-width:880px;line-height:1.05;margin:20px 0 22px}
+.hero p{font-size:18.5px;color:#efe8d2;max-width:620px}
+.hero.small{min-height:62vh}
+.hero-dots{position:absolute;left:max(4%,calc((100% - 1240px)/2));bottom:34px;z-index:3;display:flex;gap:8px}
+.hdot{width:34px;height:3px;border:0;border-radius:0;background:rgba(253,249,236,.4);cursor:pointer;padding:0;transition:background .35s}
+.hdot.on{background:#e3c766}
+/* Buttons — sharp, Mahindra sweep, no gradient */
+.btn{border-radius:2px;background:#7e1a20;border:1.5px solid #7e1a20;color:#fdf9ec;font-weight:650;font-size:15px;padding:15px 30px;box-shadow:none;transition:color .3s ease,transform .3s ease,box-shadow .3s ease}
+.btn::before{background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.25,1);z-index:-1}
+.btn:hover{background:#7e1a20;color:#1d1a15;border-color:#7e1a20;transform:translateY(-2px);box-shadow:0 12px 26px rgba(29,20,8,.18)}
+.btn:hover::before{transform:scaleX(1)}
+.btn.gold{background:#b98c22;border-color:#b98c22;color:#241c04;box-shadow:none}
+.btn.gold:hover{background:#b98c22;color:#1d1a15}
+.btn.light{background:transparent;border-color:rgba(253,249,236,.85);color:#fdf9ec;box-shadow:none}
+.btn.light::before{background:#fdf9ec}
+.btn.light:hover{color:#4d0f14;border-color:#fdf9ec}
+.btn.ghost{background:transparent;color:#7e1a20;border-color:#7e1a20;box-shadow:none}
+.btn.ghost:hover{color:#1d1a15}
+.arrow-link{color:#7e1a20;border-bottom:2px solid #b98c22;font-weight:650}
+.arrow-link:hover{color:#4d0f14;gap:12px}
+/* Split, facts, image frame */
+.split{gap:72px}
+.facts{gap:0;border-top:1px solid var(--line);margin-top:38px}
+.fact{padding:20px 34px 4px 0;margin-right:34px}
+.fact b{font-family:'Fraunces',Georgia,serif;font-size:38px;font-weight:560;color:#7e1a20;display:block;line-height:1.1}
+.fact span{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.imgframe{border-radius:3px;overflow:hidden;position:relative}
+.imgframe::before{display:none}
+.imgframe img{transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.imgframe:hover img{transform:scale(1.04)}
+/* Marquee removed — gimmick, not editorial */
+.marquee{display:none}
+/* Cards */
+.cards{gap:26px;margin-top:52px}
+.fcard,.ucard{background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:none;transition:border-color .35s ease,box-shadow .35s ease}
+.fcard:hover,.ucard:hover{transform:none;border-color:#cbbd93;box-shadow:0 16px 38px rgba(29,20,8,.10)}
+.fcard .ph,.ucard .ph{height:210px}
+.fcard .bd,.ucard .bd{padding:26px 26px 30px;gap:10px}
+.fcard h3,.ucard h3{font-size:23px;color:#1d1a15}
+.fcard p,.ucard p{font-size:15px;color:var(--muted)}
+.fcard .go{border-radius:50%;background:#fff;border:1.5px solid #b98c22;color:#7e1a20;box-shadow:none}
+.fcard:hover .go,.fcard:focus-visible .go{background:#7e1a20;border-color:#7e1a20;color:#fdf9ec;box-shadow:none}
+/* Principles, steps, values */
+.principles,.steps{gap:0;margin-top:54px;border-top:1px solid rgba(227,199,102,.35)}
+.pr{background:transparent;border:0;border-radius:0;padding:34px 30px 10px 0;box-shadow:none}
+.pr:hover{transform:none;background:transparent}
+.pr .no{font-family:'Fraunces',Georgia,serif;font-size:15px;color:#e3c766;letter-spacing:.2em}
+.pr h3{font-size:24px;color:#fdf9ec;margin:12px 0 10px}
+.pr p{color:#d8cfb4;font-size:15.5px}
+.steps{border-top:1px solid var(--line)}
+.steps::before{display:none}
+.step{background:transparent;border:0;border-radius:0;box-shadow:none;padding:34px 30px 10px 0}
+.step:hover{transform:none;box-shadow:none}
+.val{background:#fff;border:1px solid var(--line);border-radius:3px;padding:30px;box-shadow:none}
+.val::before{display:none}
+.val:hover{transform:none;box-shadow:0 14px 34px rgba(29,20,8,.08)}
+.val h3{font-size:21px;color:#1d1a15}
+/* Photo band */
+.band{padding:140px 0}
+.band .bg::after{background:linear-gradient(90deg,rgba(24,6,8,.84),rgba(24,6,8,.30))}
+.band h2{font-size:clamp(32px,4.4vw,54px)}
+/* Forms */
+.cform{background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:none;padding:40px}
+.cform label{color:#7e1a20}
+.cform input,.cform textarea,.cform select{border:1.5px solid #d8cfb4;border-radius:2px;background:#fdfbf7}
+.cform input:focus,.cform textarea:focus,.cform select:focus{border-color:#7e1a20;box-shadow:0 0 0 3px rgba(126,26,32,.12)}
+/* Footer — deep charcoal-red, quiet */
+footer{background:#1d1410;color:#d8cfb4}
+.foot-giant{color:transparent;-webkit-text-stroke:1px rgba(227,199,102,.28);padding-top:48px}
+.foot-giant .sheen{display:none}
+footer p{color:#b3a888}
+footer h4{color:#e3c766}
+footer a.fl{color:#d8cfb4}
+footer a.fl:hover{color:#fff;transform:none}
+.socials a{border-color:rgba(227,199,102,.4);border-radius:50%}
+.socials a svg{fill:#e3c766}
+.socials a:hover{background:#7e1a20;border-color:#7e1a20;transform:none}
+.socials a:hover svg{fill:#fdf9ec}
+.fnews .row{border:1.5px solid rgba(216,207,180,.4);border-radius:2px;background:transparent}
+.fnews .row:focus-within{border-color:#e3c766;box-shadow:none}
+.fnews input{color:#fdf9ec}
+.fnews button{background:#b98c22;color:#241c04;border-radius:0}
+.fnews button:hover{background:#e3c766;color:#241c04}
+footer .base{border-top:1px solid rgba(216,207,180,.18);color:#9a8f70}
+/* Motion — calm fade-up only */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+.rise{animation:riseIn .9s cubic-bezier(.22,1,.36,1) both}
+.rise.d1{animation-delay:.14s}.rise.d2{animation-delay:.28s}.rise.d3{animation-delay:.42s}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#preloader{background:#fdfbf7}
+@media(prefers-reduced-motion:reduce){.rv,.rise{opacity:1;transform:none;animation:none;transition:none}}
+@media(max-width:900px){.section{padding:76px 0}.hero .inner{padding:170px 0 84px}.split{gap:40px}.principles,.steps{border-top:0}.pr,.step{padding:24px 0 6px;border-top:1px solid rgba(227,199,102,.3)}.step{border-top:1px solid var(--line)}}
