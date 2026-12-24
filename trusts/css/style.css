@@ -339,3 +339,62 @@ header .header-in{height:76px}
 footer .grid{padding:56px 0 40px}
 .btn.gold:hover{background:#96700f;color:#fff}
 @media(max-width:700px){.hero{margin:10px;border-radius:18px;min-height:calc(100svh - 92px)}.hero .eyebrow{font-size:10px;letter-spacing:.18em;white-space:normal}.hero .inner{padding:120px 0 80px}}
+
+/* V31 — closer to Tata Trusts interface (owner 2026-12-24: "kya tu
+   tatatrusts jaisa bana diya"): invisible header over hero, hamburger-only
+   navigation with white full-screen menu, no hero buttons, ghost section
+   titles, tall cards, light quiet footer. */
+header{position:absolute;top:0;left:0;right:0;z-index:210;background:transparent;border-bottom:0;box-shadow:none}
+header.scrolled{position:fixed;background:rgba(255,255,255,.97);box-shadow:0 10px 32px rgba(29,20,8,.10);border-bottom:1px solid var(--line)}
+header .header-in{height:84px}
+header .logo img{height:56px;filter:brightness(0) invert(1);transition:filter .3s}
+header.scrolled .logo img{filter:none}
+nav.main{display:none}
+.burger{display:block;margin-left:auto;width:52px;height:52px;border:1px solid rgba(253,249,236,.55);border-radius:50%}
+.burger i{left:15px;right:15px;background:#fdf9ec}
+.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:25px}.burger i:nth-child(3){top:31px}
+header.scrolled .burger{border-color:var(--line)}
+header.scrolled .burger i{background:var(--ink)}
+body.menu-open header{position:fixed;background:transparent;box-shadow:none;border-bottom:0}
+body.menu-open header .logo img{filter:none}
+body.menu-open .burger{border-color:var(--red);background:var(--red)}
+body.menu-open .burger i{background:#fdf9ec}
+body.menu-open .burger i:nth-child(1){top:25px}
+body.menu-open .burger i:nth-child(3){top:25px}
+.mnav{background:#fff;color:var(--ink);padding:140px 8% 48px;z-index:200}
+.mnav a{font-size:clamp(28px,4vw,44px);color:#8a8378;border-bottom:1px solid var(--line);padding:16px 0;transition:color .25s}
+.mnav a:hover{color:var(--ink)}
+.mnav a small{color:var(--gold)}
+.hero{margin:16px;min-height:calc(100svh - 32px)}
+.hero.small{min-height:72vh}
+.hero .inner{padding:190px 0 96px}
+.hero h1{font-size:clamp(40px,5.2vw,68px);max-width:780px}
+.hero p{max-width:560px}
+.hero-arrow{display:inline-flex;color:#e8263f;transition:transform .3s ease}
+.hero-arrow:hover{transform:translate(4px,-4px)}
+.section-title{position:relative}
+.section-title::after{content:attr(data-ghost);position:absolute;left:-4px;top:-.62em;font-size:1.55em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(28,25,21,.14);white-space:nowrap;pointer-events:none;z-index:-1}
+.dark .section-title::after{-webkit-text-stroke:1px rgba(243,236,217,.16)}
+.section .container{position:relative}
+.fcard .ph{height:280px}
+.fcard{border-radius:16px}
+.fcard .bd{padding:30px 30px 34px}
+.ucard{border-radius:16px}
+footer{background:#f1efe9;color:#4c463c}
+footer .logo img{filter:none}
+footer p{color:#6d6656}
+footer h4{color:var(--red)}
+footer a.fl{color:#4c463c}
+footer a.fl:hover{color:var(--ink)}
+.socials a{border-color:#c9c0a8}
+.socials a svg{fill:#6d6656}
+.socials a:hover{background:var(--red);border-color:var(--red)}
+.socials a:hover svg{fill:#fdf9ec}
+.fnews .row{border-color:#c9c0a8}
+.fnews input{color:var(--ink)}
+.fnews input::placeholder{color:#9a8f70}
+.fnews .fn-status{color:var(--red)}
+footer .base{border-top:1px solid #ddd6c4;color:#8a8378}
+footer .base a{color:#4c463c}
+footer .base a:hover{color:var(--ink)}
+@media(max-width:700px){.hero{margin:10px;min-height:calc(100svh - 20px)}.hero.small{min-height:66vh}.hero .inner{padding:150px 0 84px}header .header-in{height:74px}header .logo img{height:48px}.fcard .ph{height:230px}}
