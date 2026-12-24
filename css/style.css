@@ -1485,3 +1485,27 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
 /* V89 — Cookie icon, proper filled cookie with a bite (owner order 2026-12-24) */
 .cookie-fab{color:inherit;padding:6px}
 .cookie-fab:hover{transform:translateY(-2px) rotate(-8deg)}
+
+/* ===== V90 — Cookie fixes (owner screenshots 2026-12-24): Sweet! text was
+   hidden by the .btn white-sweep animation, so it no longer uses .btn.
+   Cookie Preferences is now a clear bordered button with a sliders icon
+   (Mahindra-style), not a small hidden link. Floating icon moves to the
+   bottom-right as a red circle with a white cookie, like Mahindra;
+   back-to-top stacks above it. ===== */
+.cookie-bar{left:18px;width:min(840px,calc(100% - 36px))}
+.cookie-bar .cookie-ok-btn{background:#f2a007;color:#fff;border:0;border-radius:2px;padding:13px 34px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:.25s}
+.cookie-bar .cookie-ok-btn:hover{background:#d98e04;color:#fff}
+.pref-foot .cookie-ok-btn{background:#e31837;color:#fff;border:0;border-radius:2px;padding:12px 26px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;transition:.25s}
+.pref-foot .cookie-ok-btn:hover{background:#b90f27;color:#fff}
+.cookie-pref-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;border:1.5px solid #e31837;color:#e31837;border-radius:2px;padding:8px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.25s}
+.cookie-pref-btn:hover{background:#e31837;color:#fff}
+.cookie-fab{left:auto;right:18px;bottom:18px;width:48px;height:48px;background:#e31837;border:0;padding:9px;box-shadow:0 10px 26px rgba(227,24,55,.4)}
+.cookie-fab:hover{box-shadow:0 14px 30px rgba(227,24,55,.45)}
+.to-top{right:20px;bottom:78px}
+@media(max-width:700px){
+ .cookie-bar{left:12px;right:12px;bottom:74px;width:auto}
+ .cookie-bar .cookie-ok-btn{padding:11px 14px;font-size:13.5px;text-align:center}
+ .cookie-fab{right:12px;bottom:12px}
+ .to-top{right:14px;bottom:72px}
+}
+@media(max-width:430px){.cookie-bar .cookie-ok-btn{flex:1}}

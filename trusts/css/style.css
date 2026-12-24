@@ -551,3 +551,18 @@ header nav.main a.grp:hover::before{transform:scaleX(1)}
  .cookie-btns{flex-direction:row;flex-wrap:wrap}
  .cookie-ok-btn,.cookie-no{flex:1}
 }
+
+/* ===== V22 — Cookie fixes (owner screenshots 2026-12-24): Cookie Preferences
+   is a clear bordered button with sliders icon, floating icon bottom-right
+   red circle with white cookie (Mahindra-style), back-to-top stacks above. */
+.cookie-bar{left:18px;width:min(840px,calc(100% - 36px))}
+.cookie-pref-btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;border:1.5px solid #7e1a20;color:#7e1a20;border-radius:2px;padding:8px 16px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.25s}
+.cookie-pref-btn:hover{background:#7e1a20;color:#fff}
+.cookie-fab{left:auto;right:18px;bottom:18px;width:48px;height:48px;background:#7e1a20;border:0;padding:9px;box-shadow:0 10px 26px rgba(126,26,32,.4)}
+.cookie-fab:hover{box-shadow:0 14px 30px rgba(126,26,32,.45)}
+.backtop{right:20px;bottom:78px}
+@media(max-width:700px){
+ .cookie-bar{left:12px;right:12px;bottom:74px;width:auto}
+ .cookie-fab{right:12px;bottom:12px}
+ .backtop{right:14px;bottom:72px}
+}
