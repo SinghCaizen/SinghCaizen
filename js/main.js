@@ -203,7 +203,7 @@ const WEB3FORMS_KEY = '94e01d94-8fae-4cdc-b9b9-716cf169d7dc';
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ setStatus('Please enter a valid email address.','err'); document.getElementById('cfEmail').focus(); return; }
    const digits=phone.replace(/\D/g,''); const cc=(window.__scCountry?window.__scCountry():{name:'India',dial:'91',len:10});
    if(phone && (digits.length<5||digits.length>15)){ setStatus('Please enter a valid mobile number (up to 15 digits).','err'); document.getElementById('cfPhone').focus(); return; }
-   if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ setStatus('Forms are off in your cookie settings. Turn on Forms in Cookie Preferences (footer), or email us directly.','err'); if(window.__openPrefs)window.__openPrefs(); return; }
+   if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ setStatus('Forms are off in your cookie settings. Turn on Forms in Cookie Preferences (cookie icon at the bottom, or footer), or email us directly.','err'); if(window.__openPrefs)window.__openPrefs(); return; }
    if(!WEB3FORMS_KEY){ setStatus('The message service is being connected. Please try again shortly.','err'); return; }
    var hp=document.getElementById('cfWebsite'); if(hp&&hp.value){ setStatus('\u2713 Thank you, '+name.split(' ')[0]+'. Your message has been sent \u2014 we will get back to you shortly.','ok'); form.reset(); return; }
    btn.disabled=true; btn.textContent='Sending...';
@@ -256,7 +256,7 @@ document.querySelectorAll('form.subscribe[data-newsletter]').forEach(f=>{
    let note=f.parentElement.querySelector('.sub-note');
    if(!note){ note=document.createElement('p'); note.className='sub-note'; note.style.cssText='font-size:13px;margin-top:10px;opacity:.85'; f.after(note); }
    if(window.__scRegHas&&window.__scRegHas(email)){ note.textContent='This email is already registered \u2014 you are already on the list.'; return; }
-   if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ note.textContent='Forms are off in your cookie settings \u2014 turn on Forms in Cookie Preferences (footer) to subscribe.'; if(window.__openPrefs)window.__openPrefs(); return; }
+   if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ note.textContent='Forms are off in your cookie settings \u2014 turn on Forms in Cookie Preferences (cookie icon at the bottom, or footer) to subscribe.'; if(window.__openPrefs)window.__openPrefs(); return; }
    if(!NEWSLETTER_FORM_URL){ note.textContent='Newsletter is being connected — please check back shortly.'; return; }
    const fd=new FormData(); fd.append('EMAIL', email); fd.append('locale','en'); fd.append('email_address_check','');
    try{ await fetch(NEWSLETTER_FORM_URL,{method:'POST',body:fd,mode:'no-cors'});
@@ -272,7 +272,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ input.focus(); input.reportValidity(); return; }
    const note=(f.nextElementSibling && f.nextElementSibling.classList.contains('sub-done')) ? f.nextElementSibling : null;
    if(window.__scRegHas&&window.__scRegHas(email)){ if(note){ note.textContent='This email is already registered \u2014 you are already on the list.'; note.hidden=false; } return; }
-   if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ if(note){ note.textContent='Forms are off in your cookie settings \u2014 turn on Forms in Cookie Preferences (footer) to subscribe.'; note.hidden=false; } if(window.__openPrefs)window.__openPrefs(); return; }
+   if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ if(note){ note.textContent='Forms are off in your cookie settings \u2014 turn on Forms in Cookie Preferences (cookie icon at the bottom, or footer) to subscribe.'; note.hidden=false; } if(window.__openPrefs)window.__openPrefs(); return; }
    const fd=new FormData(); fd.append('EMAIL', email); fd.append('locale','en'); fd.append('email_address_check','');
    try{ await fetch(NEWSLETTER_FORM_URL,{method:'POST',body:fd,mode:'no-cors'});
      if(window.__scRegAdd)window.__scRegAdd(email); f.reset(); if(note){ note.textContent='Thank you for subscribing to Singh Caizen updates.'; note.hidden=false; }
@@ -381,15 +381,21 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   pov.querySelector('.pref-all').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); closePrefs(); hideBar(); renderPane(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeLegal(); closePrefs(); } });
 
-  /* ---------- Cookie bar: Accept / Reject / Preferences ---------- */
+  /* ---------- Cookie popup (Tata-style card) + floating cookie icon ---------- */
   var bar=null;
   function hideBar(){ if(bar){ bar.classList.remove('show'); var b=bar; setTimeout(function(){ b.remove(); },650); bar=null; } }
+  var COOKIE_SVG='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="17" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="28" cy="16" r="1.6" fill="currentColor" stroke="none"/><circle cx="31" cy="27" r="1.6" fill="currentColor" stroke="none"/><circle cx="20" cy="30" r="1.6" fill="currentColor" stroke="none"/><circle cx="24" cy="23" r="1.6" fill="currentColor" stroke="none"/></svg>';
+  var ckIcon=document.createElement('button');
+  ckIcon.type='button'; ckIcon.className='cookie-fab'; ckIcon.title='Cookie Preferences';
+  ckIcon.setAttribute('aria-label','Cookie Preferences'); ckIcon.innerHTML=COOKIE_SVG;
+  ckIcon.addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
+  document.body.appendChild(ckIcon);
   var ckForce=location.search.indexOf('ckbar')>-1;
   try{ if(ckForce||!localStorage.getItem('sc-cookie-choice')){
-    bar=document.createElement('div'); bar.className='cookie-bar';
-    bar.innerHTML='<p><b>Cookies on this website</b>We store only your theme choice and the cookie choice you make here. No advertising or tracking cookies. Our Contact form and newsletter use Web3Forms and Brevo, only when you submit them. <a class="cookie-pol" href="privacy.html#cookies">Read the details</a></p><div class="cookie-btns"><button type="button" class="btn cookie-ok">Accept all</button><button type="button" class="cookie-no cookie-rej">Reject forms</button><button type="button" class="cookie-no cookie-pref">Cookie settings</button></div>';
+    bar=document.createElement('div'); bar.className='cookie-bar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie notice');
+    bar.innerHTML='<div class="cookie-art" aria-hidden="true"><svg viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="30" cy="38" r="19"/><circle cx="23" cy="32" r="1.7" fill="currentColor" stroke="none"/><circle cx="35" cy="29" r="1.7" fill="currentColor" stroke="none"/><circle cx="38" cy="43" r="1.7" fill="currentColor" stroke="none"/><circle cx="25" cy="47" r="1.7" fill="currentColor" stroke="none"/><path d="M24 38h.01M33 38h.01"/><path d="M25 43c2 2 6 2 8 0"/><circle cx="63" cy="26" r="15"/><circle cx="57" cy="21" r="1.5" fill="currentColor" stroke="none"/><circle cx="68" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="70" cy="31" r="1.5" fill="currentColor" stroke="none"/><circle cx="59" cy="33" r="1.5" fill="currentColor" stroke="none"/><circle cx="80" cy="46" r="11"/><circle cx="76" cy="42" r="1.3" fill="currentColor" stroke="none"/><circle cx="84" cy="45" r="1.3" fill="currentColor" stroke="none"/><circle cx="78" cy="51" r="1.3" fill="currentColor" stroke="none"/></svg></div><div class="cookie-txt"><p><b>We use cookies</b>to give you a better experience. We store only your theme and the cookie choice you make here \u2014 no advertising or tracking cookies. By using our website you agree to <a class="cookie-pol" href="privacy.html#cookies">our policies</a>.</p><button type="button" class="cookie-pref-link cookie-pref">Cookie settings</button></div><div class="cookie-btns"><button type="button" class="btn cookie-ok">Sweet!</button><button type="button" class="cookie-no cookie-rej">Sorry, I\u2019m on a diet</button></div>';
     document.body.appendChild(bar);
-    setTimeout(function(){ if(bar)bar.classList.add('show'); },1400);
+    setTimeout(function(){ if(bar)bar.classList.add('show'); },900);
     bar.querySelector('.cookie-ok').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); hideBar(); });
     bar.querySelector('.cookie-rej').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
     bar.querySelector('.cookie-pref').addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
