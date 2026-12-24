@@ -416,3 +416,16 @@ footer .base a:hover{color:var(--ink)}
 .fact b{font-size:46px}
 .section{padding:120px 0}
 @media(max-width:700px){.hero-chev{display:none}.scroll-hint{right:22px;bottom:24px}.fcard{min-height:0}.section{padding:84px 0}}
+
+/* V33 — visual-check fixes: header inside frame, solid scrolled header,
+   ghost titles removed (looked like a glitch), proper diagonal card arrow,
+   scroll hint clear of cookie button, tile content centred. */
+header{top:16px}
+header.scrolled{top:0;background:#fff}
+.section-title::after{display:none}
+.scroll-hint{right:96px}
+.fcard .bd::after{width:20px;height:20px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8263f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M9 6h9v9'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .3s ease}
+.fcard:hover .bd::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fdf9ec' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18L18 6M9 6h9v9'/%3E%3C/svg%3E");transform:translate(3px,-3px) scale(.88)}
+.fcard.tile .bd{margin:auto 0}
+.rv{transition:opacity .55s ease,transform .55s ease}
+@media(max-width:700px){header{top:10px}.scroll-hint{right:84px}}
