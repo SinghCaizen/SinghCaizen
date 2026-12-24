@@ -566,3 +566,29 @@ header nav.main a.grp:hover::before{transform:scaleX(1)}
  .cookie-fab{right:12px;bottom:12px}
  .backtop{right:14px;bottom:72px}
 }
+
+/* ===== V23 — Trusts cookie redesign + card hover cleanup (owner order
+   2026-12-24): cookie card in Trusts colours — cream card, gold hairline,
+   serif heading, deep-red Sweet! button. Card top gold line, photo shine
+   sweep, lift, border change and pulsing expanding arrow removed (cheap /
+   AI feel); hover now only zooms the photo, fills the round arrow gold and
+   slides it. ===== */
+.cookie-bar{background:#fffdf7;border:1px solid #dbcd9f;border-top:3px solid #bd9426}
+.cookie-bar p b{font-family:'Fraunces',Georgia,serif;font-size:21px;color:#5c1116}
+.cookie-art{color:#7e1a20}
+.cookie-bar .cookie-ok-btn{background:#7e1a20}
+.cookie-bar .cookie-ok-btn:hover{background:#5c1116}
+.cookie-no{background:#f3ecd9;color:#5e563e}
+.cookie-no:hover{background:#e9dfc4;color:#221d12}
+.cookie-pref-btn{border-color:#bd9426;color:#97751d;background:#fffdf7}
+.cookie-pref-btn:hover{background:#bd9426;color:#241c04}
+.fcard::before{display:none}
+.fcard:hover::before{transform:scaleX(0)}
+.fcard .ph::after,.ucard .ph::after{display:none}
+.fcard:hover,.ucard:hover{transform:none;border-color:var(--line);box-shadow:0 8px 26px rgba(24,32,20,.07)}
+.fcard:hover .ph img,.ucard:hover .ph img{transform:scale(1.06);filter:brightness(1.03)}
+.fcard .ph img,.ucard .ph img{transition:transform .9s cubic-bezier(.22,1,.36,1),filter .5s ease}
+.fcard .go{transition:background .35s,color .35s,box-shadow .35s,border-color .35s}
+.fcard:hover .go,.fcard:focus-visible .go{width:48px;background:#bd9426;border-color:#97751d;color:#241c04;animation:none}
+.fcard:hover .go .go-t,.fcard:focus-visible .go .go-t{max-width:0;opacity:0;margin-right:0}
+.fcard:hover .go svg{transform:translateX(3px)}
