@@ -1517,3 +1517,10 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
 .card:hover,.card:focus-within{border-color:var(--line);box-shadow:none}
 .card .thumb img{transition:transform .8s cubic-bezier(.22,.61,.36,1),filter .5s ease}
 .card:hover .thumb img,.card:focus-within .thumb img{transform:scale(1.08);filter:brightness(1.04) saturate(1.06)}
+
+/* V92 — Cookie preferences chevron fixed (owner screenshot 2026-12-24): the
+   text glyph looked like a broken red v. Now a proper thick CSS chevron in a
+   soft circle, rotating up when the row opens. */
+.pref-prov summary{align-items:center;gap:14px}
+.pref-prov summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.6px solid #e31837;border-bottom:2.6px solid #e31837;transform:rotate(45deg);transition:transform .3s cubic-bezier(.22,1,.36,1);margin-right:6px}
+.pref-prov[open] summary::after{transform:rotate(225deg)}

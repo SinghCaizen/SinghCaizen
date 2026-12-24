@@ -604,3 +604,9 @@ header nav.main a.grp:hover{background:#5c1116;border-color:#5c1116;color:#fdf9e
 header nav.main a.grp:hover::before{transform:none}
 header nav.main a.grp:hover .grp-arr{transform:translate(2.5px,-2.5px)}
 header nav.main a.grp:focus-visible{outline:2px solid #bd9426;outline-offset:3px}
+
+/* V25 — Cookie preferences chevron fixed (owner screenshot 2026-12-24):
+   proper thick CSS chevron, rotates up when the row opens. */
+.pref-prov summary{align-items:center;gap:14px}
+.pref-prov summary::after{content:"";flex:none;width:9px;height:9px;border-right:2.6px solid #7e1a20;border-bottom:2.6px solid #7e1a20;transform:rotate(45deg);transition:transform .3s cubic-bezier(.22,1,.36,1);margin-right:6px}
+.pref-prov[open] summary::after{transform:rotate(225deg)}
