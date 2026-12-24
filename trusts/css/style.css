@@ -307,3 +307,35 @@ footer .base a:hover{color:#fff}
   .cookie-ok-btn,.cookie-no{flex:1}
   .fact{margin-right:22px;padding-right:22px}
 }
+
+/* V30 — Tata Trusts comparison fixes (2026-12-24): framed hero, instant
+   headline, lighter overlay, card hover flood, shorter rows/footer. */
+header .header-in{height:76px}
+.hero{margin:16px;border-radius:24px;min-height:calc(100svh - 108px)}
+.hero.small{min-height:56vh}
+.hero .bg::after{background:linear-gradient(90deg,rgba(24,6,8,.62) 0%,rgba(24,6,8,.30) 54%,rgba(24,6,8,.04) 100%)}
+.hero .inner{padding:150px 0 92px}
+.hero .eyebrow{white-space:nowrap}
+.rise{animation-duration:.45s}
+.rise.d1{animation-delay:.06s}.rise.d2{animation-delay:.12s}.rise.d3{animation-delay:.18s}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rv{transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.fcard{transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.fcard:hover{background:var(--red);border-color:var(--red);box-shadow:0 16px 38px rgba(77,15,20,.28)}
+.fcard:hover h3{color:#fdf9ec}
+.fcard:hover p{color:#e9dcc0}
+.fcard:hover .area-no{color:var(--gold-soft)}
+.fcard:hover .explore{color:var(--gold-soft)}
+.fcard .explore .arr{transition:transform .3s ease}
+.fcard:hover .explore .arr{transform:translate(4px,-4px)}
+.fcard.tile{background:var(--red-dark);border-color:var(--red-dark);justify-content:center}
+.fcard.tile h3{color:#fdf9ec;font-size:28px}
+.fcard.tile p{color:#d8cfb4;flex:none}
+.fcard.tile .area-no{color:var(--gold-soft)}
+.fcard.tile .explore{color:var(--gold-soft)}
+.fcard.tile:hover{background:var(--red)}
+@media(min-width:1021px){.fcard:nth-child(4){grid-column:span 2}}
+.row-item{padding:26px 0}
+footer .grid{padding:56px 0 40px}
+.btn.gold:hover{background:#96700f;color:#fff}
+@media(max-width:700px){.hero{margin:10px;border-radius:18px;min-height:calc(100svh - 92px)}.hero .eyebrow{font-size:10px;letter-spacing:.18em;white-space:normal}.hero .inner{padding:120px 0 80px}}

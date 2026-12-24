@@ -25,7 +25,7 @@
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('on'); }); return; }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold:.12});
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold:.05, rootMargin:'0px 0px -4% 0px'});
   els.forEach(function(el){ io.observe(el); });
 })();
 // Image fallback: failed remote photo becomes a branded placeholder
@@ -192,4 +192,19 @@
     bar.querySelector('.cookie-rej').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
     bar.querySelector('.cookie-pref').addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
   } }catch(e){}
+})();
+
+// Fact numbers count up once when seen (calm, 1.1s ease-out)
+(function(){
+  var els=document.querySelectorAll('.fact b');
+  if(!els.length || !('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(!e.isIntersecting) return; io.unobserve(e.target);
+    var el=e.target, n=parseInt(el.textContent,10);
+    if(isNaN(n) || String(n)!==el.textContent.trim()) return;
+    var t0=null;
+    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1100,1); el.textContent=Math.round(n*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }); }, {threshold:.4});
+  els.forEach(function(el){ io.observe(el); });
 })();
