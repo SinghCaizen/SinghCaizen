@@ -19,6 +19,7 @@
   b.addEventListener('click', function(){ set(!document.body.classList.contains('menu-open')); });
   document.querySelectorAll('.mnav a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.body.classList.contains('menu-open')){ set(false); b.focus(); } });
+  addEventListener('resize', function(){ if(innerWidth>1020 && document.body.classList.contains('menu-open')) set(false); });
 })();
 // Reveal on scroll — short fade-up
 (function(){

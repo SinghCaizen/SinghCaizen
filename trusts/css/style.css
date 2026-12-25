@@ -429,3 +429,74 @@ header.scrolled{top:0;background:#fff}
 .fcard.tile .bd{margin:auto 0}
 .rv{transition:opacity .55s ease,transform .55s ease}
 @media(max-width:700px){header{top:10px}.scroll-hint{right:84px}}
+
+/* V34 — desktop header nav visible, hamburger only on phone; social row in
+   mobile menu; cookie button/popup phone fit (owner 2026-12-25). */
+.socials{flex-wrap:wrap}
+.mnav{overflow-y:auto}
+.mnav-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:28px}
+.mnav-socials a{width:44px;height:44px;padding:0;border:1px solid #c9c0a8;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mnav-socials a svg{width:18px;height:18px;fill:#6d6656}
+.mnav-socials a:hover,.mnav-socials a:active{background:var(--red);border-color:var(--red)}
+.mnav-socials a:hover svg,.mnav-socials a:active svg{fill:#fdf9ec}
+@media(min-width:1021px){
+  nav.main{display:flex;gap:28px}
+  .burger{display:none}
+  .mnav{display:none}
+  header::before{content:'';position:absolute;inset:0 0 auto;height:128px;background:linear-gradient(180deg,rgba(24,6,8,.48),rgba(24,6,8,0));pointer-events:none;transition:opacity .3s}
+  header.scrolled::before{opacity:0}
+  .header-in{position:relative}
+  nav.main a{color:#fdf9ec;text-shadow:0 1px 10px rgba(24,6,8,.45)}
+  nav.main a:hover,nav.main a.on{color:#fff}
+  nav.main a::after{background:var(--gold-soft)}
+  header.scrolled nav.main a{color:#2a261e;text-shadow:none}
+  header.scrolled nav.main a:hover,header.scrolled nav.main a.on{color:var(--red)}
+  header.scrolled nav.main a::after{background:var(--red)}
+  nav.main a.grp{color:#fdf9ec;text-shadow:none}
+  header.scrolled nav.main a.grp{color:#fdf9ec}
+}
+@media(min-width:1021px) and (max-width:1180px){
+  .header-in{gap:20px}
+  header .logo img{height:48px}
+  nav.main{gap:17px}
+  nav.main a{font-size:14px}
+  nav.main a.grp{padding:9px 15px;font-size:13.5px}
+}
+@media(max-width:1020px){
+  nav.main{display:none}
+  .burger{display:block;width:48px;height:48px;border:0;border-radius:50%;background:transparent}
+  .burger i{left:12px;right:12px;height:2.5px;border-radius:2px}
+  .burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:23px}.burger i:nth-child(3){top:30px}
+  body.menu-open .burger{background:var(--red)}
+  body.menu-open .burger i:nth-child(1){top:23px}
+  body.menu-open .burger i:nth-child(3){top:23px}
+}
+@media(max-width:700px){
+  .cookie-fab{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px}
+  .backtop{right:max(14px,env(safe-area-inset-right));bottom:calc(74px + env(safe-area-inset-bottom));width:48px;height:48px}
+  footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .cookie-bar{left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;max-height:calc(100dvh - 96px);overflow-y:auto;flex-direction:column;align-items:stretch;padding:16px;gap:12px}
+  .cookie-art{display:none}
+  .cookie-btns{flex-direction:row;flex-wrap:wrap;width:100%}
+  .cookie-ok-btn,.cookie-no{flex:1 1 140px;min-height:48px;padding:12px 14px;font-size:14px;text-align:center}
+  .cookie-pref-btn{min-height:44px}
+  .pref-overlay{padding:10px}
+  .pref-modal{width:100%;max-height:calc(100dvh - 20px)}
+  .pref-head{padding:16px 18px}
+  .pref-intro{padding:16px 18px 4px}
+  .pref-grid{padding:12px 18px 6px}
+  .pref-status{padding:12px 18px 0}
+  .pref-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+  .pref-foot-btns{width:100%}
+  .pref-foot-btns button{flex:1 1 130px;min-height:48px}
+  .scroll-hint{right:82px;bottom:calc(26px + env(safe-area-inset-bottom))}
+}
+.family-strip{border-bottom:1px solid #ddd6c4;padding:44px 0 30px;margin-bottom:8px}
+.family-strip h4{color:var(--red);margin-bottom:16px}
+.family-items{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center}
+.family-items a{color:#4c463c;font-weight:600}
+.family-items a:hover{color:var(--red)}
+.family-items>span{color:#6d6656;display:inline-flex;align-items:center;gap:9px}
+.family-items .family-current{color:var(--ink);font-weight:700}
+nav.main a:focus-visible,.burger:focus-visible,.socials a:focus-visible,.mnav-socials a:focus-visible,.family-items a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.family-strip{padding:36px 0 24px}.family-items{gap:12px 22px}}
