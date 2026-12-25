@@ -502,3 +502,23 @@ nav.main a:focus-visible,.burger:focus-visible,.socials a:focus-visible,.mnav-so
 @media(max-width:700px){.family-strip{padding:36px 0 24px}.family-items{gap:12px 22px}}
 .family-founder{color:#4c463c;margin:-6px 0 16px;font-size:15px}
 .family-founder strong{color:var(--ink)}
+
+/* V36 — Trusts cookie identity distinct from main site + phone bottom
+   sheet, never full screen (owner 2026-12-25). Ivory, deep-red, gold
+   hairline, serif heading, calm. */
+.cookie-bar{background:#fffdf7;border:1px solid #dbcd9f;border-top:3px solid var(--red);border-radius:6px}
+.cookie-bar p b{font-family:'Fraunces',Georgia,serif;color:#5c1116}
+.cookie-ok-btn{background:var(--red);border-radius:4px}
+.cookie-ok-btn:hover{background:var(--red-dark)}
+.cookie-no{background:transparent;border:1.5px solid #c9c0a8;color:#4c463c;border-radius:4px}
+.cookie-no:hover{background:#f3ecd9;color:var(--ink)}
+.cookie-pref-btn{border-color:var(--gold);color:#96700f;border-radius:4px}
+.cookie-fab{background:#fffdf7;border:1.5px solid var(--gold);box-shadow:0 10px 26px rgba(92,17,22,.28)}
+.cookie-fab:hover{background:#f3ecd9}
+.pref-head h2,.pref-pane h3{font-family:'Fraunces',Georgia,serif;color:#5c1116}
+@media(max-width:700px){
+  .cookie-bar{max-height:72dvh;border-radius:16px}
+  .pref-overlay{align-items:flex-end;padding:12px}
+  .pref-modal{max-height:78dvh;border-radius:16px 16px 12px 12px}
+  .pref-x{min-width:44px;min-height:44px}
+}

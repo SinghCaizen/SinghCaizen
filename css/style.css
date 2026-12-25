@@ -1549,3 +1549,26 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
 .cookie-pref-reset{background:none;border:0;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:8px 4px}
 .cookie-pref-reset:hover{color:#e31837}
 @media(max-width:700px){.pref-foot{justify-content:center}.pref-foot-btns{justify-content:center}}
+
+/* ===== V94 — Cookie phone bottom sheet, never full screen (owner
+   2026-12-25). Main-site corporate style unchanged; only phone sizing:
+   side margins, rounded corners, capped height, internal scroll. ===== */
+@media(max-width:700px){
+ .cookie-bar{left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;max-height:72dvh;overflow-y:auto;border-radius:16px;padding:16px;gap:12px;flex-direction:column;align-items:stretch}
+ .cookie-art{display:none}
+ .cookie-bar .cookie-btns{flex-direction:row;flex-wrap:wrap;width:100%}
+ .cookie-bar .cookie-ok-btn,.cookie-bar .cookie-no{flex:1 1 140px;min-height:48px;padding:12px 14px;text-align:center}
+ .cookie-pref-btn{min-height:44px}
+ .cookie-fab{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px}
+ .to-top{right:max(14px,env(safe-area-inset-right));bottom:calc(74px + env(safe-area-inset-bottom))}
+ .pref-overlay{align-items:flex-end;padding:12px}
+ .pref-modal{width:100%;max-height:78dvh;border-radius:18px 18px 12px 12px}
+ .pref-head{padding:16px 18px}
+ .pref-x{min-width:44px;min-height:44px}
+ .pref-intro{padding:16px 18px 4px}
+ .pref-grid{padding:12px 18px 6px}
+ .pref-status{padding:12px 18px 0}
+ .pref-foot{padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
+ .pref-foot-btns{width:100%}
+ .pref-foot-btns button{flex:1 1 130px;min-height:48px}
+}
