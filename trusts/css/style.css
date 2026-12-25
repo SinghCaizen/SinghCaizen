@@ -500,3 +500,5 @@ header.scrolled{top:0;background:#fff}
 .family-items .family-current{color:var(--ink);font-weight:700}
 nav.main a:focus-visible,.burger:focus-visible,.socials a:focus-visible,.mnav-socials a:focus-visible,.family-items a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:700px){.family-strip{padding:36px 0 24px}.family-items{gap:12px 22px}}
+.family-founder{color:#4c463c;margin:-6px 0 16px;font-size:15px}
+.family-founder strong{color:var(--ink)}
