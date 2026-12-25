@@ -536,3 +536,37 @@ body.menu-open header{transform:none;border-bottom:0}
   .header-in{animation:none}
   header{transition:none}
 }
+
+/* V38 — Coming Soon photograph panels (owner 2026-12-25): stock
+   photos/films removed, designed placeholder keeps each image slot's
+   proportions so real photographs drop in later. Own Trusts colours. */
+.cs-banner{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(120% 140% at 85% 10%,rgba(227,199,102,.20),rgba(227,199,102,0) 55%),
+    linear-gradient(135deg,#5c1116 0%,#7e1a20 58%,#4d0f14 100%);
+  color:#f3ecd9;text-align:center;overflow:hidden}
+.cs-banner::before{content:'';position:absolute;inset:14px;border:1px solid rgba(227,199,102,.45);pointer-events:none}
+.cs-frame{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 26px;max-width:88%}
+.cs-mark{font-size:10.5px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft)}
+.cs-title{font-family:'Fraunces',Georgia,serif;font-size:clamp(26px,3.4vw,44px);line-height:1.1;color:#fdf9ec}
+.cs-sub{font-size:13px;letter-spacing:.06em;color:rgba(243,236,217,.82)}
+.cs-hero{position:absolute;inset:0}
+.hero .cs-frame,.band .cs-frame{margin-left:auto;margin-right:6%}
+.hero .cs-title{font-size:clamp(30px,4vw,54px)}
+.cs-card .cs-frame{padding:14px 16px;gap:5px}
+.cs-card .cs-title{font-size:clamp(21px,2vw,27px)}
+.cs-card .cs-mark{display:none}
+.cs-card .cs-sub{font-size:11.5px}
+.cs-frame-img{min-height:220px}
+.fcard .ph .cs-banner,.ucard .ph .cs-banner{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.fcard:hover .ph .cs-banner,.ucard:hover .ph .cs-banner{transform:scale(1.04)}
+@media(max-width:700px){
+  .hero .cs-frame,.band .cs-frame{margin:0 auto 38%}
+  .cs-banner::before{inset:10px}
+  .cs-frame-img{min-height:190px}
+}
+@media(max-width:700px){
+  .hero .cs-banner,.band .cs-banner{align-items:flex-start}
+  .hero .cs-frame,.band .cs-frame{margin:108px auto 0}
+  .hero .cs-title,.band .cs-title{font-size:29px}
+}
