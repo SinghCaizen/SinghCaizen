@@ -49,50 +49,6 @@
   // Safety: anything already in/near view is shown even if IO is slow.
   setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight*1.15) el.classList.add('on'); }); }, 900);
 })();
-// Image fallback: failed remote photo becomes a branded placeholder
-(function(){
-  var PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"><rect width="1200" height="800" fill="#4d0f14"/><rect x="26" y="26" width="1148" height="748" fill="none" stroke="#b98c22" stroke-width="2"/><text x="600" y="386" font-family="Georgia,serif" font-size="46" fill="#f3ecd9" text-anchor="middle" letter-spacing="5">SINGH CAIZEN TRUSTS</text><text x="600" y="442" font-family="Georgia,serif" font-size="24" fill="#b98c22" text-anchor="middle" letter-spacing="9">IMAGE TO BE ANNOUNCED</text></svg>');
-  function swap(im){ if(im.getAttribute('data-ph')) return; im.setAttribute('data-ph','1'); im.classList.add('on'); im.src=PH; }
-  function scan(){ document.querySelectorAll('img').forEach(function(im){ var s=im.getAttribute('src')||''; if(s.indexOf('http')!==0) return; if(im.complete && im.naturalWidth===0) swap(im); else im.addEventListener('error', function(){ swap(im); }); }); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', scan); else scan();
-  addEventListener('load', scan);
-})();
-// Hero films — slow crossfade, dots to switch, pauses when tab hidden
-(function(){
-  var vids=Array.prototype.slice.call(document.querySelectorAll('.hero .bg video.hv'));
-  var img=document.querySelector('.hero .bg img');
-  if(!vids.length){ if(img) img.classList.add('on'); return; }
-  var dots=Array.prototype.slice.call(document.querySelectorAll('.hdot'));
-  var reduced=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dead=[], cur=-1, timer=null;
-  if(img) img.classList.add('on');
-  vids.forEach(function(v,i){ v.playbackRate=0.55; v.addEventListener('error', function(){ if(dead.indexOf(i)<0) dead.push(i); if(i===cur) next(); }); });
-  function alive(i){ return dead.indexOf(i)<0; }
-  function tryPlay(v){ v.muted=true; v.playbackRate=0.55; var p=v.play(); if(p && p.catch) p.catch(function(){}); }
-  function show(i){
-    if(!alive(i)) return;
-    var v=vids[i];
-    if(!v.getAttribute('src') && v.dataset.src){ v.src=v.dataset.src; v.load(); }
-    tryPlay(v);
-    vids.forEach(function(o,j){ o.classList.toggle('on', j===i); if(j!==i && !o.paused) o.pause(); });
-    if(img) img.classList.remove('on');
-    dots.forEach(function(d,j){ d.classList.toggle('on', j===i); if(j===i) d.setAttribute('aria-current','true'); else d.removeAttribute('aria-current'); });
-    cur=i; clearTimeout(timer); timer=setTimeout(next, 9000);
-    var n=(i+1)%vids.length, nv=vids[n];
-    if(alive(n) && !nv.getAttribute('src') && nv.dataset.src){ nv.src=nv.dataset.src; nv.load(); }
-  }
-  function next(){ if(dead.length>=vids.length) return; var n=cur; do{ n=(n+1)%vids.length; }while(!alive(n) && n!==cur); if(alive(n)) show(n); }
-  dots.forEach(function(d,i){ d.addEventListener('click', function(){ if(alive(i)){ clearTimeout(timer); show(i); } }); });
-  var prev=document.querySelector('.hero-chev.prev'), nxt=document.querySelector('.hero-chev.next');
-  if(prev) prev.addEventListener('click', function(){ if(dead.length>=vids.length) return; var n=cur; do{ n=(n-1+vids.length)%vids.length; }while(!alive(n) && n!==cur); if(alive(n)){ clearTimeout(timer); show(n); } });
-  if(nxt) nxt.addEventListener('click', function(){ clearTimeout(timer); next(); });
-  document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ vids.forEach(function(v){ if(!v.paused) v.pause(); }); clearTimeout(timer); }
-    else if(cur>=0 && !reduced){ show(cur); }
-  });
-  if(reduced){ if(img) img.classList.add('on'); return; }
-  show(0);
-})();
 // Year + back to top
 (function(){ var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear(); })();
 (function(){
@@ -218,17 +174,41 @@
   } }catch(e){}
 })();
 
-// Fact numbers count up once when seen (calm, 1.1s ease-out)
+// True numbers count up once when seen (05 focus areas, 04 divisions)
 (function(){
-  var els=document.querySelectorAll('.fact b');
-  if(!els.length || !('IntersectionObserver' in window)) return;
+  var els=document.querySelectorAll('[data-count]');
+  if(!els.length) return;
+  var reduced=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el,n){ var pad=parseInt(el.getAttribute('data-pad')||'0',10); var t=String(n); while(t.length<pad)t='0'+t; return t; }
+  if(reduced || !('IntersectionObserver' in window)){ els.forEach(function(el){ el.textContent=fmt(el,parseInt(el.getAttribute('data-count'),10)); }); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){
     if(!e.isIntersecting) return; io.unobserve(e.target);
-    var el=e.target, n=parseInt(el.textContent,10);
-    if(isNaN(n) || String(n)!==el.textContent.trim()) return;
-    var t0=null;
-    function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/1100,1); el.textContent=Math.round(n*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
+    var el=e.target, n=parseInt(el.getAttribute('data-count'),10), t0=null;
+    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/1300,1);
+      el.textContent=fmt(el,Math.round(n*(1-Math.pow(1-pr,3))));
+      if(pr<1)requestAnimationFrame(step); }
     requestAnimationFrame(step);
-  }); }, {threshold:.4});
+  }); }, {threshold:.45});
   els.forEach(function(el){ io.observe(el); });
+})();
+// Gentle parallax on image slots (transform only, rAF-throttled)
+(function(){
+  var els=Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  if(!els.length) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight||1;
+    els.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.bottom<-80 || r.top>vh+80) return;
+      var f=parseFloat(el.getAttribute('data-parallax'))||0.05;
+      var off=(r.top + r.height/2 - vh/2) * -f;
+      el.style.transform='translateY('+off.toFixed(1)+'px)';
+    });
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
+  addEventListener('resize', update);
+  update();
 })();

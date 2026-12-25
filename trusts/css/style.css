@@ -54,7 +54,7 @@ a:hover .arr{transform:translateX(6px)}
 /* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto 0;z-index:200;background:var(--ivory);
   border:none;transition:transform .5s var(--ease),box-shadow .4s;
-  animation:hdrIn .8s var(--ease) both}
+  animation:hdrIn .8s var(--ease) backwards}
 @keyframes hdrIn{from{transform:translateY(-100%)}to{transform:translateY(0)}}
 header.scrolled{box-shadow:0 10px 34px rgba(33,28,22,.10)}
 header.hdr-hidden{transform:translateY(-110%)}
@@ -410,3 +410,132 @@ a.fl:hover{color:#fff;padding-left:8px}
 nav.main a{white-space:nowrap}
 .tba-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:#2b1a05;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap}
 section[id]{scroll-margin-top:84px}
+
+/* ============================================================
+   v41 PREMIUM ELEVATION (2026-12-25)
+   Institutional finish: refined type scale, generous rhythm,
+   magazine stories, true-numbers band, leadership, report
+   covers, gentle parallax, image slots ready for photographs.
+   ============================================================ */
+.skip{position:absolute;left:-9999px;top:0;z-index:400;background:var(--red);color:#fff;
+  padding:12px 20px;font-weight:700}
+.skip:focus{left:12px;top:12px}
+body{font-size:17px}
+.display{font-size:clamp(46px,6.8vw,96px);letter-spacing:-.015em}
+.h2{font-size:clamp(36px,4.6vw,62px)}
+.lead{line-height:1.75}
+.section{padding:clamp(76px,11vh,140px) 0}
+.sec-head{margin-bottom:clamp(48px,7vh,76px)}
+.eyebrow{letter-spacing:.36em}
+
+/* header: solid + shrink on scroll, still no border line */
+header{background:rgba(246,241,230,.97)}
+header.scrolled{background:var(--paper);box-shadow:0 14px 40px rgba(33,28,22,.12)}
+.header-in{transition:height .45s var(--ease)}
+header.scrolled .header-in{height:64px}
+header.scrolled .logo img{height:38px}
+.logo img{transition:height .45s var(--ease)}
+
+/* hero: immersive editorial composition */
+.hero{position:relative;padding-top:calc(78px + clamp(56px,9vh,110px));
+  padding-bottom:clamp(72px,10vh,120px);overflow:hidden}
+.hero::before{content:"TRUSTS";position:absolute;right:-.04em;top:.18em;z-index:0;
+  font-family:var(--serif);font-weight:640;font-size:clamp(120px,19vw,280px);
+  line-height:1;letter-spacing:.02em;color:transparent;
+  -webkit-text-stroke:1px rgba(126,26,32,.13);pointer-events:none}
+.hero-grid{position:relative;z-index:1}
+.hero h1{max-width:11ch}
+.hero-panel{aspect-ratio:4/5.1;min-height:440px;box-shadow:0 40px 80px rgba(77,15,20,.22)}
+.scroll-cue{display:flex;align-items:center;gap:14px;margin-top:44px;
+  font-size:11px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{display:block;width:1.5px;height:44px;background:var(--gold);
+  transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+.page-hero{padding-top:calc(78px + clamp(60px,10vh,116px))}
+.page-hero h1{max-width:16ch}
+
+/* image slots: fixed proportion, photograph drops in unchanged.
+   Future <img class="slot-img"> fills the slot with object-fit. */
+.img-slot{width:100%}
+.img-slot .slot-img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;transition:transform 1.2s var(--ease)}
+.story:hover .slot-img,.report:hover .slot-img,.leader:hover .slot-img{transform:scale(1.045)}
+.cs-in{transition:transform 1.2s var(--ease)}
+.story:hover .cs-in,.report:hover .cs-in{transform:scale(1.05)}
+[data-parallax]{will-change:transform}
+
+/* stories: magazine grid */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,44px)}
+.story .img-slot{aspect-ratio:4/3.1}
+.story:nth-child(2){margin-top:clamp(0px,4vh,44px)}
+.story-txt{padding:26px 2px 0}
+.story-cat{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--red);margin-bottom:12px}
+.story-txt h3{font-size:clamp(24px,2.5vw,32px);margin-bottom:10px}
+.story-txt p:not(.story-cat){color:var(--ink2);font-size:15.5px;margin-bottom:18px;max-width:42ch}
+
+/* numbers: true figures only, count-up on 05 / 04 */
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-top:2.5px solid var(--ink)}
+.num{padding:clamp(30px,5vh,52px) clamp(18px,2.5vw,36px) clamp(30px,5vh,52px) 0;
+  border-bottom:1px solid var(--line)}
+.num b{font-family:var(--serif);font-weight:640;font-size:clamp(48px,5.6vw,84px);
+  line-height:1;color:var(--red);display:block;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.num span{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* leadership */
+.leader{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,6vw,88px);align-items:center}
+.leader .img-slot{aspect-ratio:4/5;max-height:560px}
+.leader-name{font-size:clamp(40px,5vw,68px);margin:6px 0 20px}
+.leader-txt .body-txt{font-size:17px}
+
+/* reports: cover-style panels */
+.reports{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.5vw,44px)}
+.report .report-cover{aspect-ratio:3/3.9}
+.report .cs-title{font-size:clamp(26px,2.8vw,36px)}
+
+/* contact slot */
+.contact-slot{aspect-ratio:16/10;margin-top:36px}
+
+/* micro-interactions */
+.idx h3{transition:transform .4s var(--ease)}
+a.idx:hover h3{transform:translateX(8px)}
+.prin article{transition:background .4s,transform .4s var(--ease)}
+.btn{transition:background .3s,color .3s,transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.family-items a,.family-items>span{transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.family-items a:hover{transform:translateY(-2px)}
+.rv{transition:opacity .95s var(--ease),transform .95s var(--ease)}
+
+/* footer: institutional columns, firmer rhythm */
+footer{padding-top:clamp(76px,11vh,116px)}
+.foot-grid{grid-template-columns:1.6fr .75fr .85fr 1.25fr}
+
+@media (max-width:1020px){
+  .stories,.reports{grid-template-columns:1fr 1fr}
+  .story:nth-child(2){margin-top:0}
+  .numbers{grid-template-columns:1fr 1fr}
+  .leader{grid-template-columns:1fr}
+  .leader .img-slot{max-height:480px}
+  header.scrolled .header-in{height:60px}
+}
+@media (max-width:640px){
+  .stories,.reports{grid-template-columns:1fr}
+  .report .report-cover{aspect-ratio:4/3.4}
+  .hero-panel{min-height:340px}
+  .hero::before{font-size:104px;top:.6em}
+  .scroll-cue{display:none}
+  .numbers{grid-template-columns:1fr 1fr}
+  .num b{font-size:46px}
+  header.scrolled .header-in{height:58px}
+  header.scrolled .logo img{height:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scroll-cue i{animation:none}
+  [data-parallax]{transform:none!important}
+}
+
+.hero-note{position:relative;z-index:2;background:var(--ivory);padding-top:4px}
+@media (max-width:1020px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.foot-grid{grid-template-columns:1fr}}
+
+.mnav{padding-bottom:104px}
