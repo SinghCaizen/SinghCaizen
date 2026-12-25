@@ -522,3 +522,17 @@ nav.main a:focus-visible,.burger:focus-visible,.socials a:focus-visible,.mnav-so
   .pref-modal{max-height:78dvh;border-radius:16px 16px 12px 12px}
   .pref-x{min-width:44px;min-height:44px}
 }
+
+/* V37 — page-open entrance + smart header, no header border line
+   (owner 2026-12-25). Header slides up on scroll down, returns on
+   scroll up; separation by soft shadow only, never a colour line. */
+header{border-bottom:0;transition:transform .38s cubic-bezier(.4,0,.2,1),background-color .3s ease,box-shadow .3s ease;will-change:transform}
+header.scrolled{border-bottom:0;box-shadow:0 8px 28px rgba(29,20,8,.08)}
+header.hdr-hidden{transform:translateY(-110%)}
+body.menu-open header{transform:none;border-bottom:0}
+.header-in{animation:hdrIn .55s ease both}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .header-in{animation:none}
+  header{transition:none}
+}

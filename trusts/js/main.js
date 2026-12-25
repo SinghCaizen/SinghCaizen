@@ -1,9 +1,28 @@
 // Singh Caizen Trusts — new design JS (2026-12-24). Calm motion only.
-// Header shadow on scroll
+// Smart header: slides up out of view on scroll down, returns on
+// scroll up, always visible at top. Never hides while the phone menu
+// or cookie preferences are open.
 (function(){
   var h=document.querySelector('header'); if(!h) return;
-  function on(){ h.classList.toggle('scrolled', scrollY>10); }
-  addEventListener('scroll', on, {passive:true}); on();
+  var lastY=window.scrollY||0, ticking=false;
+  function locked(){
+    return document.body.classList.contains('menu-open') ||
+      !!document.querySelector('.pref-overlay.show');
+  }
+  function update(){
+    ticking=false;
+    var y=Math.max(window.scrollY||0,0), dy=y-lastY;
+    h.classList.toggle('scrolled', y>10);
+    if(y<=120 || locked()) h.classList.remove('hdr-hidden');
+    else if(dy>6) h.classList.add('hdr-hidden');
+    else if(dy<-6) h.classList.remove('hdr-hidden');
+    if(Math.abs(dy)>6 || y<=120) lastY=y;
+  }
+  addEventListener('scroll', function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(update); }
+  }, {passive:true});
+  h.addEventListener('focusin', function(){ h.classList.remove('hdr-hidden'); });
+  update();
 })();
 // Mobile menu
 (function(){
