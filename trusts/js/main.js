@@ -34,7 +34,8 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   var cycle=null, paused=false;
   function current(){ var a=menu.querySelector('.menu-top.act'); return a?tops.indexOf(a):0; }
   function stopCycle(){ if(cycle)clearInterval(cycle); cycle=null; }
-  function startCycle(){ stopCycle(); } // one animation system: menu is user-driven, no auto-cycle
+  function startCycle(){ stopCycle(); if(REDUCED) return;
+    cycle=setInterval(function(){ if(paused||menu.hidden) return; show(tops[(current()+1)%tops.length].getAttribute('data-panel')); },4000); }
   tops.forEach(function(t){ var k=t.getAttribute('data-panel');
     t.addEventListener('mouseenter',function(){paused=true;stopCycle();show(k);});
     t.addEventListener('focus',function(){paused=true;stopCycle();show(k);});
@@ -58,13 +59,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 (function(){
   var sheet=document.getElementById('search'); if(!sheet) return;
   var input=sheet.querySelector('.search-input'), list=sheet.querySelector('.search-results');
-  var PAGES=[['About','about.html','Purpose, founder, family'],['Focus Areas','focus-areas.html','Health, education, livelihoods, water, environment'],
-   ['Health','focus-areas.html#health','Focus area'],['Education','focus-areas.html#education','Focus area'],
-   ['Livelihoods','focus-areas.html#livelihoods','Focus area'],['Water & Sanitation','focus-areas.html#water','Focus area'],
-   ['Environment','focus-areas.html#environment','Focus area'],['Our Approach','approach.html','Principles'],
-   ['Updates','updates.html','Status, stories, reports'],['Stories','updates.html#stories','Coming soon'],
-   ['Reports','updates.html#reports','To be announced'],['Contact','contact.html','Write to us'],
-   ['Leadership','about.html#founder','Governance']];
+  var PAGES=[['Home','index.html','Singh Caizen Trusts'],['About','about.html','Purpose and governance'],['Overview','overview.html','Know Us'],['Trustees','trustees.html','Trust and Board of Trustees'],['Leadership','leadership.html','Executive Leadership'],['Legacy Makers','legacy-makers.html','Know Us'],['Foundations of Change','foundations-of-change.html','Know Us'],['Annual Reports','annual-reports.html','Reports and financial declaration'],['Know Us','know-us.html','The planned trust'],['Explore Our Work','explore-our-work.html','Five planned focus areas'],['Drivers of Transformation','drivers-of-transformation.html','Explore Our Work'],['Healthcare','healthcare.html','Focus area'],['Nutrition','nutrition.html','Focus area status'],['Education','education.html','Focus area'],['Sports','sports.html','Focus area status'],['Individual Grants','individual-grants.html','Explore Our Work'],['Rural Livelihoods','rural-livelihoods.html','Focus area'],['Urban Poverty Alleviation','urban-poverty-alleviation.html','Focus area status'],['Arts and Culture','arts-and-culture.html','Focus area status'],['Water, Sanitation and Hygiene','water-sanitation-hygiene.html','Focus area'],['Institutions','institutions.html','Explore Our Work'],['Safeguarding the Planet','safeguarding-planet.html','Environment'],['Focus Areas','focus-areas.html','Health, education, livelihoods, water, environment'],['See Change Unfold','see-change-unfold.html','Stories and campaigns'],['Impact Stories','impact-stories.html','When work begins'],['Campaigns','campaigns.html','None announced'],['Discover Insights','discover-insights.html','Magazine, publications, videos'],['Magazine','magazine.html','Discover Insights'],['Publications and Reports','publications.html','Archive'],['Videos','videos.html','Discover Insights'],['Follow Updates','follow-updates.html','Press, features, opinions, events'],['Press Releases','press-releases.html','Announcements'],['Features','features.html','Follow Updates'],['Opinions','opinions.html','Follow Updates'],['Events','events.html','Follow Updates'],['Updates','updates.html','Status, stories, reports'],['Join Us','join-us.html','Work and partner'],['Work With Us','work-with-us.html','Vacancies'],['Grantee Opportunities','grantee-opportunities.html','Partner with a planned trust'],['Our Approach','approach.html','Principles'],['Contact','contact.html','Write to us'],['FAQs','faqs.html','Questions answered'],['Partners','partners.html','Join Us'],['Legal Notice','legal.html','Legal'],['Caution Notice','caution.html','Disclaimer'],['Privacy Policy','privacy.html','Privacy'],['Terms','terms.html','Terms'],['Site Map','sitemap.html','Every page']];
   function render(q){ q=(q||'').trim().toLowerCase();
     if(!q){ list.innerHTML=''; return; }
     var hits=PAGES.filter(function(p){ return (p[0]+' '+p[2]).toLowerCase().indexOf(q)>-1; });
@@ -152,7 +147,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   if(REDUCED||!('IntersectionObserver' in window)){ els.forEach(function(el){el.textContent=fmt(el,parseInt(el.getAttribute('data-count'),10));}); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting)return; io.unobserve(e.target);
     var el=e.target,n=parseInt(el.getAttribute('data-count'),10),t0=null;
-    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/800,1);
+    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/1600,1);
       el.textContent=fmt(el,Math.round(n*(pr===1?1:1-Math.pow(2,-10*pr)))); if(pr<1)requestAnimationFrame(step); }
     requestAnimationFrame(step); }); },{threshold:.45});
   els.forEach(function(el){io.observe(el);});
@@ -166,7 +161,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     top.classList.toggle('show',y>500);
     if(ring) ring.style.strokeDashoffset=String(C-(max>0?C*Math.min(y/max,1):0)); }
   addEventListener('scroll',on,{passive:true}); on();
-  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'});});
+  top.addEventListener('click',function(){ if(REDUCED){window.scrollTo(0,0);return;}
+    var y0=window.scrollY||0,t0=null;
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/700,1),e=1-Math.pow(1-p,4);
+      window.scrollTo(0,Math.round(y0*(1-e))); if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step); });
 })();
 
 // Contact form (Web3Forms — same inbox as the group website)
@@ -186,7 +185,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         email=f.querySelector('[name=email]').value.trim(),
         subject=f.querySelector('[name=subject]').value,
         msg=f.querySelector('[name=message]').value.trim();
-    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !msg){ st.className='fstatus err'; st.style.display='block'; st.textContent='Please fill your name, a valid email and your message.'; return; }
+    if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !msg){ st.className='fstatus err shake'; st.style.display='block'; st.textContent='Please fill your name, a valid email and your message.'; return; }
     if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.className='fstatus err'; st.style.display='block'; st.textContent='Forms are off in your cookie settings. Turn on Forms in Cookie Preferences (cookie icon at the bottom), or write to us directly by email.'; if(window.__openPrefs)window.__openPrefs(); return; }
     if(f.querySelector('[name=website]').value){ f.reset(); st.className='fstatus ok'; st.style.display='block'; st.textContent='Thank you — your message has been sent. We will reply as soon as we can.'; return; }
     st.className='fstatus'; st.style.display='block'; st.textContent='Sending…';
@@ -310,4 +309,77 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.opacity='1'; c.style.transform='none'; }); }); }
     });
   }); });
+})();
+
+// ===== v49 deep animation: parallax, section .on, gov tabs, quick dots =====
+// Ghost title parallax drift + fade; inner hero / banner gentle parallax
+(function(){
+  if(REDUCED) return;
+  var ghosts=[].slice.call(document.querySelectorAll('.ghost'));
+  var heroBg=document.querySelector('.hero-inner .slot-hero');
+  var banner=document.querySelector('.slot-banner');
+  if(!ghosts.length&&!heroBg&&!banner) return;
+  var ticking=false;
+  function update(){ ticking=false; var vh=innerHeight;
+    ghosts.forEach(function(g){ var r=g.getBoundingClientRect();
+      if(r.bottom<-80||r.top>vh+80) return;
+      var p=(vh-r.top)/(vh+r.height); // 0 entering -> 1 leaving
+      g.style.setProperty('--gx',Math.round((p-.5)*56)+'px');
+      g.style.setProperty('--go',String(Math.max(.35,Math.min(1,p*1.6)))); });
+    if(heroBg){ var y=Math.min(window.scrollY||0,600);
+      heroBg.style.setProperty('--py',Math.round(y*.12)+'px'); }
+    if(banner){ var br=banner.getBoundingClientRect();
+      if(br.bottom>-80&&br.top<vh+80){ var bp=(vh-br.top)/(vh+br.height);
+        banner.style.transform='translateY('+Math.round((bp-.5)*-22)+'px) scale(1.04)'; } }
+  }
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(update);} },{passive:true});
+  addEventListener('resize',update); update();
+})();
+// .on for banner text stagger, footer rule/columns, stats icons, heading rules
+(function(){
+  var els=document.querySelectorAll('.banner-in,.footer,.stats-panel,.sec-head,.ghost-wrap');
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)||REDUCED){ els.forEach(function(el){el.classList.add('on');}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); },{threshold:.18});
+  els.forEach(function(el){io.observe(el);});
+})();
+// Governance / Trustees tabs: curved underline slide + panel crossfade
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.gov-tabs button'));
+  var grid=document.querySelector('.gov-grid'); if(tabs.length<2||!grid) return;
+  tabs.forEach(function(t){ t.addEventListener('click',function(){
+    if(t.classList.contains('act')) return;
+    tabs.forEach(function(x){x.classList.remove('act');}); t.classList.add('act');
+    if(REDUCED) return;
+    grid.classList.add('switching');
+    setTimeout(function(){ grid.classList.remove('switching'); },420);
+  }); });
+})();
+// Quick Links dots are clickable (smooth scroll to card)
+(function(){
+  var track=document.querySelector('.quick-track'), dots=document.querySelector('.quick-dots');
+  if(!track||!dots) return;
+  var cards=track.querySelectorAll('.quick-card');
+  dots.querySelectorAll('i').forEach(function(d,k){
+    d.setAttribute('role','button'); d.setAttribute('aria-label','Quick link '+(k+1));
+    d.addEventListener('click',function(){
+      if(cards[k]) track.scrollTo({left:cards[k].offsetLeft-track.offsetLeft,behavior:REDUCED?'auto':'smooth'}); });
+  });
+})();
+// Smooth in-page anchors with header offset (trustees/focus sections)
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href'); if(id.length<2) return;
+      var el=document.getElementById(id.slice(1)); if(!el) return;
+      e.preventDefault();
+      var y=el.getBoundingClientRect().top+(window.scrollY||0)-96;
+      if(REDUCED){ window.scrollTo(0,y); return; }
+      var y0=window.scrollY||0,t0=null;
+      function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/700,1),e2=1-Math.pow(1-p,4);
+        window.scrollTo(0,Math.round(y0+(y-y0)*e2)); if(p<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  });
 })();
