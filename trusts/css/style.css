@@ -716,3 +716,54 @@ h2{font-size:56px;line-height:62px;font-weight:600;letter-spacing:0}
 .foot-tile .slot-tag{left:auto;right:14px;top:12px;bottom:auto}
 @media(max-width:640px){.voice{height:auto;padding:30px 24px}.voice-stage{height:auto}}
 .quick-track{scroll-padding-left:max(20px,calc((100vw - 1290px)/2 + 20px))}
+
+/* v46 fresh-eyes parity */
+.slot-tag{font-size:10px;letter-spacing:.06em;opacity:.75}
+.person-link{position:relative}
+.partner-pill{position:absolute;top:calc(100% + 10px);right:0;background:#111;color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(-4px);pointer-events:none;transition:.25s}
+.person-link:hover .partner-pill,.person-link:focus-visible .partner-pill{opacity:1;transform:none}
+.logo-txt{font-weight:800;letter-spacing:.02em}
+.feat{transition:background .3s,color .3s;overflow:hidden}
+.feat:hover{background:var(--cat);color:#fff}
+.feat:hover .eyebrow,.feat:hover p{color:rgba(255,255,255,.9)}
+.feat:hover .slot-feat{background:transparent}
+.feat:hover .slot-tag{color:#fff;opacity:1}
+.feat .slot-feat{border-radius:0}
+.story{overflow:hidden;padding-bottom:22px}
+.story:hover{background:var(--cat);color:#fff}
+.story:hover .eyebrow,.story:hover p{color:rgba(255,255,255,.92)}
+.story:hover .slot-story{background:transparent}
+.story:hover .slot-tag{color:#fff;opacity:1}
+.menu-card .slot-menu{transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.menu-card:hover .slot-menu{transform:scale(1.04)}
+.menu-card:hover .menu-card-t{color:var(--red)}
+.quick-card{position:relative;overflow:hidden;isolation:isolate}
+.quick-card::before{content:"";position:absolute;inset:0;background:#f3e9ec;transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,.61,.36,1);z-index:-1}
+.quick-card:hover::before{transform:scaleX(1)}
+.quick-card:hover{color:#111}
+.prio-card{background:#fff;transition:background .3s,color .3s}
+.prio-card:hover{background:var(--cat,#c8102e);color:#fff}
+.prio-card:hover p,.prio-card:hover .prio-tba{color:rgba(255,255,255,.9)}
+.stat-ic svg{stroke-width:1.6}
+.voices{background:#fff;padding-top:90px}
+.voice-stage{background:linear-gradient(100deg,#f9eef2,#f1e8f5);border-radius:24px;padding:34px 0}
+.voice figcaption{margin-top:14px}
+.foot-tile .slot-tile{background:linear-gradient(140deg,var(--cat),#111);transition:transform .5s}
+.foot-tile:hover .slot-tile{transform:scale(1.05)}
+.foot-tile span:last-child{color:#fff;font-weight:700}
+.banner-in{color:#fff;max-width:560px}
+.banner-in h2{color:#fff;margin-bottom:14px}
+.banner-in p{margin-bottom:24px;color:rgba(255,255,255,.92)}
+.banner-in .pill-btn{background:#111}
+.banner-in .pill-btn:hover{background:var(--red)}
+.hero .pill-btn{background:#111}
+.scroll-cue{color:#fff}
+.rv{transition-duration:.55s}
+.hero-h{overflow:visible;padding-bottom:.08em}
+.search-sheet{background:#fff;color:#111}
+.search-q{border-bottom:2px solid var(--red)}
+.search-x{background:var(--red);color:#fff;border-radius:50%}
+.cookie-fab{transform:scale(.82);transform-origin:bottom left}
+.backtop .ring{stroke:#333;stroke-width:1.6}
+.crumb a{color:inherit}
+@media(max-width:640px){.partner-pill{display:none}.voice-stage{padding:22px 0}}
