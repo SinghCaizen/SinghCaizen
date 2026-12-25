@@ -1,4 +1,5 @@
 // Singh Caizen Trusts — Tata-system JS (2026-12-25). Calm motion, one system.
+document.documentElement.classList.add('js');
 var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Header: transparent over hero, disappears on scroll down, returns on scroll up/top
 (function(){
@@ -33,8 +34,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   var cycle=null, paused=false;
   function current(){ var a=menu.querySelector('.menu-top.act'); return a?tops.indexOf(a):0; }
   function stopCycle(){ if(cycle)clearInterval(cycle); cycle=null; }
-  function startCycle(){ stopCycle(); if(REDUCED||menu.hidden||paused) return;
-    cycle=setInterval(function(){ if(!paused&&!menu.hidden) show(tops[(current()+1)%tops.length].getAttribute('data-panel')); },4000); }
+  function startCycle(){ stopCycle(); } // one animation system: menu is user-driven, no auto-cycle
   tops.forEach(function(t){ var k=t.getAttribute('data-panel');
     t.addEventListener('mouseenter',function(){paused=true;stopCycle();show(k);});
     t.addEventListener('focus',function(){paused=true;stopCycle();show(k);});
@@ -129,7 +129,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   function go(n){ if(dots[i])dots[i].classList.remove('act');
     i=(n+voices.length)%voices.length; paint(); if(dots[i])dots[i].classList.add('act');
     tabs.forEach(function(t,k){ t.classList.toggle('act', i===2 ? k===1 : k===0); }); }
-  function play(){ if(REDUCED) return; stop(); timer=setInterval(function(){go(i+1);},5000); }
+  function play(){ if(REDUCED) return; stop(); timer=setInterval(function(){go(i+1);},6000); }
   function stop(){ if(timer) clearInterval(timer); timer=null; }
   dots.forEach(function(d,k){ d.addEventListener('click',function(){go(k);play();}); });
   tabs.forEach(function(t,k){ t.addEventListener('click',function(){go(k===1?2:0);play();}); });
@@ -152,7 +152,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   if(REDUCED||!('IntersectionObserver' in window)){ els.forEach(function(el){el.textContent=fmt(el,parseInt(el.getAttribute('data-count'),10));}); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting)return; io.unobserve(e.target);
     var el=e.target,n=parseInt(el.getAttribute('data-count'),10),t0=null;
-    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/1200,1);
+    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/800,1);
       el.textContent=fmt(el,Math.round(n*(pr===1?1:1-Math.pow(2,-10*pr)))); if(pr<1)requestAnimationFrame(step); }
     requestAnimationFrame(step); }); },{threshold:.45});
   els.forEach(function(el){io.observe(el);});
@@ -286,14 +286,6 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 })();
 
 
-// Ghost title slight parallax
-(function(){
-  var ghosts=document.querySelectorAll('.ghost'); if(!ghosts.length||REDUCED) return;
-  var ticking=false;
-  function upd(){ ticking=false; ghosts.forEach(function(g){ var r=g.parentNode.getBoundingClientRect();
-    if(r.bottom>0&&r.top<innerHeight) g.style.transform='translateY('+Math.max(-18,Math.min(18,(r.top-innerHeight/2)*-0.03))+'px)'; }); }
-  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(upd);} },{passive:true}); upd();
-})();
 // Quick Links dots
 (function(){
   var track=document.querySelector('.quick-track'), dots=document.querySelector('.quick-dots');
@@ -314,7 +306,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     var f=(b.textContent||'').trim().toLowerCase();
     cards.forEach(function(c){ var show=(f==='all'||c.getAttribute('data-cat')===f);
       c.classList.toggle('hide',!show);
-      if(show){ c.style.opacity='0'; c.style.transform='translateY(14px)';
+      if(show){ c.style.opacity='0'; c.style.transform='translateY(20px)';
         requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.style.opacity='1'; c.style.transform='none'; }); }); }
     });
   }); });
