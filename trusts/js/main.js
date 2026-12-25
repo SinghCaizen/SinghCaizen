@@ -44,8 +44,10 @@
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('on'); }); return; }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold:.05, rootMargin:'0px 0px -4% 0px'});
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); }, {threshold:0, rootMargin:'0px 0px 12% 0px'});
   els.forEach(function(el){ io.observe(el); });
+  // Safety: anything already in/near view is shown even if IO is slow.
+  setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight*1.15) el.classList.add('on'); }); }, 900);
 })();
 // Image fallback: failed remote photo becomes a branded placeholder
 (function(){

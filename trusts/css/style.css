@@ -570,3 +570,25 @@ body.menu-open header{transform:none;border-bottom:0}
   .hero .cs-frame,.band .cs-frame{margin:108px auto 0}
   .hero .cs-title,.band .cs-title{font-size:29px}
 }
+
+/* V39 — professional polish pass (owner 2026-12-25 quality audit):
+   consistent spacing rhythm, no awkward wraps/empty tile, facts grid
+   even on phone, reveal never leaves content stuck. */
+.section{padding:96px 0}
+.hero.small{min-height:62vh}
+.fcard{min-height:0}
+.family-founder{max-width:none}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.fact{margin-right:0;padding-right:0}
+@media(max-width:700px){
+  .section{padding:68px 0}
+  .facts{gap:16px}
+  .fact b{font-size:30px}
+  .fact span{font-size:10px;letter-spacing:.14em}
+}
+@media(max-width:700px){
+  .band .cs-banner{align-items:flex-end;justify-content:flex-end}
+  .band .cs-frame{margin:0 18px 20px auto;padding:10px 12px;gap:3px}
+  .band .cs-title{font-size:22px}
+  .band .cs-mark{display:none}
+}
