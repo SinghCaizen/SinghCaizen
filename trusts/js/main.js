@@ -1,5 +1,10 @@
 // Singh Caizen Trusts — Tata-system JS (2026-12-25). Calm motion, one system.
 document.documentElement.classList.add('js');
+// v88: new page opens clean at top — no scroll-restoration journey,
+// no smooth-scroll on navigation (LILA 22:19: page scroll hote hue dikhta hai)
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+if(!location.hash){ document.documentElement.style.scrollBehavior='auto';
+  window.scrollTo(0,0); }
 var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Header: transparent over hero, disappears on scroll down, returns on scroll up/top
 (function(){
@@ -55,8 +60,9 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         hdr.style.top=cs.top; hdr.style.left=cs.left; hdr.style.right=cs.right;
         hdr.style.height=cs.height; hdr.style.padding=cs.padding; }
       menu.classList.add('closing'); document.body.classList.add('menu-closing');
-      if(toTop){ document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0);
-        document.documentElement.style.scrollBehavior=''; }
+      if(toTop){ document.documentElement.style.scrollBehavior='auto';
+        try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }
+        catch(e){ window.scrollTo(0,0); } }
       setTimeout(function(){ menu.hidden=true; menu.classList.remove('closing');
         document.body.classList.remove('menu-open'); document.body.classList.remove('menu-closing');
         document.body.classList.add('burger-settle');
@@ -66,7 +72,23 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   burger.addEventListener('pointerleave',function(){document.body.classList.remove('burger-settle');});
   burger.addEventListener('click',function(){set(menu.hidden,true);});
   menu.querySelector('.menu-x').addEventListener('click',function(){set(false,true);});
-  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+  // v88: menu link tap must NOT show page scrolling. Keep the menu
+  // covering the screen while the browser navigates; new page opens
+  // at top. Same-page link: close instantly, jump instantly.
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){
+    var href=a.getAttribute('href')||'';
+    if(a.target==='_blank'||/^(https?:|mailto:|tel:)/.test(href)) return;
+    var dest=href.split('#')[0], here=location.pathname.split('/').pop()||'index.html';
+    if(dest&&dest!==here){ document.documentElement.style.scrollBehavior='auto';
+      document.body.classList.add('menu-leaving'); return; }
+    e.preventDefault(); menu.hidden=true;
+    document.body.classList.remove('menu-open','menu-closing');
+    document.body.style.overflow='';
+    document.documentElement.style.scrollBehavior='auto';
+    var hash=href.split('#')[1], el=hash&&document.getElementById(hash);
+    if(el) el.scrollIntoView({behavior:'auto',block:'start'});
+    else try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(err){ window.scrollTo(0,0); }
+  });});
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!menu.hidden) set(false,true); });
 })();
 // Search sheet — real filter over site pages
@@ -166,7 +188,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) restart(); });
   window.__heroReset=function(){ go(0); restart(); };
   addEventListener('pageshow',function(){ go(0); restart(); });
-  if('scrollRestoration' in history) history.scrollRestoration='auto';
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
   go(0); restart();
 })();
 // Voices: Principles / Community groups, 7s autoplay, prev/next, pause on interaction
@@ -610,8 +632,20 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     socials.appendChild(a.cloneNode(true)); });
   acc.appendChild(socials);
   menu.appendChild(acc);
+  // v88: do NOT x.click() here — that scrolled the page to top visibly
+  // (smooth) before navigating. Menu stays covering; browser navigates;
+  // new page opens at top. Same-page: instant close + instant jump.
   acc.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click',function(){
-      var x=menu.querySelector('.menu-x'); if(x&&a.getAttribute('href').indexOf('http')!==0) x.click();
+    a.addEventListener('click',function(e){
+      var href=a.getAttribute('href')||'';
+      if(a.target==='_blank'||/^(https?:|mailto:|tel:)/.test(href)) return;
+      var dest=href.split('#')[0], here=location.pathname.split('/').pop()||'index.html';
+      if(dest&&dest!==here){ document.documentElement.style.scrollBehavior='auto';
+        document.body.classList.add('menu-leaving'); return; }
+      e.preventDefault(); menu.hidden=true;
+      document.body.classList.remove('menu-open','menu-closing');
+      document.body.style.overflow='';
+      document.documentElement.style.scrollBehavior='auto';
+      try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(err){ window.scrollTo(0,0); }
     }); });
 })();

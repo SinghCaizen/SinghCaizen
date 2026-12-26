@@ -3281,3 +3281,32 @@ html body .backtop{width:56px;height:56px;border-width:3px}
  .tfoot-copy .wrap{padding-top:11px;padding-bottom:76px}
  html body .backtop{width:52px;height:52px;right:14px;bottom:14px}
 }
+
+/* ===== v88 menu behaviour (LILA 22:19) =====
+   1) No visible scrolling on menu-link navigation: html smooth-scroll
+      OFF (custom JS animations unaffected), menu stays covering while
+      browser navigates (JS menu-leaving), new page opens at top.
+   2) Menu opens SLOWLY like Tata: panel .9s gentle, items .85s stagger.
+   3) Tata gaps: more side padding, taller rows, gap under header
+      hairline, gap before socials. */
+html{scroll-behavior:auto !important}
+html body .menu{animation:menudown .9s cubic-bezier(.65,0,.35,1) !important}
+html body .menu.closing{animation:menuup .5s cubic-bezier(.65,0,.35,1) forwards !important}
+body.menu-leaving .menu,body.menu-leaving .menu .m-sec,
+body.menu-leaving .menu .m-socials{animation:none !important}
+@media(max-width:768px){
+ html body .m-acc{padding:30px 26px 60px !important}
+ html body .m-sec-btn{padding:27px 2px !important;font-size:22px !important}
+ html body .m-sec:first-child .m-sec-btn{padding-top:27px !important}
+ html body .m-sub{padding:17px 2px !important}
+ html body .m-socials{padding:40px 0 12px !important;gap:12px !important}
+ html body .menu .m-sec{animation:mitem .85s cubic-bezier(.22,1,.36,1) both !important}
+ html body .menu .m-sec:nth-child(2){animation-delay:.09s !important}
+ html body .menu .m-sec:nth-child(3){animation-delay:.18s !important}
+ html body .menu .m-sec:nth-child(4){animation-delay:.27s !important}
+ html body .menu .m-sec:nth-child(5){animation-delay:.36s !important}
+ html body .menu .m-sec:nth-child(6){animation-delay:.45s !important}
+ html body .menu .m-socials{animation:mitem .85s cubic-bezier(.22,1,.36,1) .54s both !important}
+ html body .menu.closing .m-sec,html body .menu.closing .m-socials{
+  animation:mitemout .38s cubic-bezier(.65,0,.35,1) both !important}
+}
