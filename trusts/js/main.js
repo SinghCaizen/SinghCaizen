@@ -7,11 +7,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   var lastY=window.scrollY||0, ticking=false;
   function locked(){ return document.body.classList.contains('menu-open')||document.body.classList.contains('search-open')||!!document.querySelector('.pref-overlay.show'); }
   function update(){ ticking=false; var y=Math.max(window.scrollY||0,0), dy=y-lastY;
-    h.classList.toggle('scrolled', y>120);
-    if(y<=120||locked()) h.classList.remove('hdr-hidden');
-    else if(dy>2) h.classList.add('hdr-hidden');
-    else if(dy<-2) h.classList.remove('hdr-hidden');
-    if(Math.abs(dy)>2||y<=120) lastY=y; }
+    h.classList.toggle('scrolled', y>60);
+    if(y<=40||locked()) h.classList.remove('hdr-hidden');
+    else if(dy>5) h.classList.add('hdr-hidden');
+    else if(dy<-5) h.classList.remove('hdr-hidden');
+    if(Math.abs(dy)>5||y<=60) lastY=y; }
   addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(update);} },{passive:true});
   h.addEventListener('focusin',function(){h.classList.remove('hdr-hidden');}); update();
   addEventListener('pageshow',function(){ lastY=window.scrollY||0; h.classList.remove('hdr-hidden'); update(); });
@@ -193,13 +193,13 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   els.forEach(function(el){
     var sibs=el.parentNode?[].slice.call(el.parentNode.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
     var k=sibs.indexOf(el);
-    if(k>0&&el.tagName!=='SECTION') el.style.transitionDelay=Math.min(k*140,560)+'ms';
+    if(k>0&&el.tagName!=='SECTION') el.style.transitionDelay=Math.min(k*80,320)+'ms';
   });
   function show(el){ el.classList.add('on'); }
   if(!('IntersectionObserver' in window)){ els.forEach(show); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting||e.boundingClientRect.top<0){ show(e.target); io.unobserve(e.target); } }); },
-    {threshold:0,rootMargin:'0px 0px -6% 0px'});
+    {threshold:.15,rootMargin:'0px'});
   els.forEach(function(el){
     var r=el.getBoundingClientRect();
     if(r.bottom<0||r.top<innerHeight) show(el); else io.observe(el);
