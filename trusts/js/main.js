@@ -53,7 +53,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
       var act=menu.querySelector('.menu-top.act')||tops[0]; show(act.getAttribute('data-panel'));
       menu.focus({preventScroll:true}); paused=false; startCycle(); }
     else { stopCycle(); burger.blur();
-      if(REDUCED||menu.hidden){ menu.hidden=true; document.body.classList.remove('menu-open'); document.body.style.overflow=''; return; }
+      if(menu.hidden){ menu.hidden=true; document.body.classList.remove('menu-open'); document.body.style.overflow=''; return; }
       menu.classList.add('closing');
       setTimeout(function(){ menu.hidden=true; menu.classList.remove('closing');
         document.body.classList.remove('menu-open'); document.body.style.overflow=''; },450); } }
@@ -202,7 +202,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     if(k>0&&el.tagName!=='SECTION') el.style.transitionDelay=Math.min(k*140,560)+'ms';
   });
   function show(el){ el.classList.add('on'); }
-  if(!('IntersectionObserver' in window)||REDUCED){ els.forEach(show); return; }
+  if(!('IntersectionObserver' in window)){ els.forEach(show); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting||e.boundingClientRect.top<0){ show(e.target); io.unobserve(e.target); } }); },
     {threshold:0,rootMargin:'0px 0px -6% 0px'});
@@ -426,7 +426,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 (function(){
   var els=document.querySelectorAll('.banner-in,.footer,.stats-panel,.sec-head,.ghost-wrap');
   if(!els.length) return;
-  if(!('IntersectionObserver' in window)||REDUCED){ els.forEach(function(el){el.classList.add('on');}); return; }
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){el.classList.add('on');}); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); },{threshold:.18});
   els.forEach(function(el){io.observe(el);});

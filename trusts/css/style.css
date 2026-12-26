@@ -1527,7 +1527,7 @@ html,body{overflow-x:clip}
 /* BUBBLE: ellipse from mouse point, in 320ms, out 480ms to exit point */
 .feat::before,.story::before,.report::before,.pub-card::before,.pg-card::before,.prin::before,.cat-tile::before,.prio-card::before,.quick-card::before,.gov-card::before,.foot-tile::before,.voice::before,.callout::before,.pullquote::before{
  clip-path:ellipse(0% 0% at var(--bx,50%) var(--by,50%));
- transition:clip-path .48s cubic-bezier(.65,0,.35,1)}
+ transition:clip-path .62s cubic-bezier(.4,0,.2,1)}
 .feat:hover::before,.feat:focus-visible::before,.story:hover::before,.story:focus-visible::before,
 .report:hover::before,.pub-card:hover::before,.pg-card:hover::before,.pg-card:focus-visible::before,
 .prin:hover::before,.cat-tile:hover::before,.prio-card:hover::before,.quick-card:hover::before,
@@ -1535,7 +1535,7 @@ html,body{overflow-x:clip}
 .feat:active::before,.story:active::before,.pg-card:active::before,.quick-card:active::before,
 .feat.bubble-on::before,.story.bubble-on::before,.pg-card.bubble-on::before,.quick-card.bubble-on::before{
  clip-path:ellipse(150% 150% at var(--bx,50%) var(--by,50%));
- transition:clip-path .32s cubic-bezier(.22,1,.36,1)}
+ transition:clip-path .52s cubic-bezier(.4,0,.2,1)}
 /* menu cards: NO bubble, subtle image scale only */
 .menu-card::before{display:none !important;content:none}
 .menu-card .slot-menu{transition:transform .45s var(--ease)}
@@ -1583,4 +1583,33 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
  .menu,.menu.closing,.menu-panel:not([hidden]) .menu-card{animation:none}
  html.js .rv{transform:none;transition:opacity .15s linear}
  .slide .hero-content{transform:none}
+}
+
+/* ===== v52 ROOT-CAUSE FIX: reduced-motion must not kill core animation =====
+   User PC: Windows animation effects OFF => prefers-reduced-motion:reduce.
+   Global kill-switches above (.01ms / opacity-only !important) silently
+   disabled bubble, menu and scroll reveal for her. Core motion now runs
+   in reduced mode too (slightly softer); only autoplay/parallax/count/
+   looping motion stays off. Specific !important beats the * kill-switch. */
+@media(prefers-reduced-motion:reduce){
+ html body .feat::before,html body .story::before,html body .report::before,html body .pub-card::before,html body .pg-card::before,html body .prin::before,html body .cat-tile::before,html body .prio-card::before,html body .quick-card::before,html body .gov-card::before,html body .foot-tile::before,html body .voice::before,html body .callout::before,html body .pullquote::before{
+  transition:clip-path .62s cubic-bezier(.4,0,.2,1) !important}
+ html body .feat:hover::before,html body .feat:focus-visible::before,html body .story:hover::before,html body .story:focus-visible::before,html body .report:hover::before,html body .pub-card:hover::before,html body .pg-card:hover::before,html body .prin:hover::before,html body .cat-tile:hover::before,html body .prio-card:hover::before,html body .quick-card:hover::before,html body .gov-card:hover::before,html body .foot-tile:hover::before,html body .voice.act:hover::before,html body .callout:hover::before,html body .pullquote:hover::before,html body .feat.bubble-on::before,html body .story.bubble-on::before,html body .pg-card.bubble-on::before,html body .quick-card.bubble-on::before{
+  transition:clip-path .52s cubic-bezier(.4,0,.2,1) !important}
+ html body .feat h3,html body .feat p,html body .feat .eyebrow,html body .story h3,html body .story p,html body .story .eyebrow,html body .prio-card h3,html body .prio-card p{
+  transition:color .35s ease .08s !important}
+ html body .menu{animation:menudown .55s cubic-bezier(.65,0,.35,1) !important}
+ html body .menu.closing{animation:menuup .45s cubic-bezier(.65,0,.35,1) forwards !important}
+ html body .menu-panel:not([hidden]) .menu-card{animation:cardrow .45s cubic-bezier(.65,0,.35,1) both !important}
+ html body .menu-panel:not([hidden]) .menu-card:nth-child(2){animation-delay:.06s !important}
+ html body .menu-panel:not([hidden]) .menu-card:nth-child(3){animation-delay:.12s !important}
+ html body .menu-panel:not([hidden]) .menu-card:nth-child(4){animation-delay:.18s !important}
+ html body .menu-panel:not([hidden]) .menu-card:nth-child(5){animation-delay:.24s !important}
+ html body .menu-top{transition:color .35s ease !important}
+ html body .menu-rule i{transition:left .4s cubic-bezier(.65,0,.35,1),width .4s cubic-bezier(.65,0,.35,1) !important}
+ html body .burger i{transition:transform .35s ease,opacity .25s ease,background .25s ease !important}
+ html.js body .rv{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1) !important}
+ html.js body .rv.on{opacity:1;transform:none}
+ html body .slide .hero-content{transition:opacity .4s ease,transform .4s ease !important}
+ html body .menu-card .slot-menu{transition:transform .45s ease !important}
 }
