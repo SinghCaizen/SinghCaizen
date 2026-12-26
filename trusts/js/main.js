@@ -245,8 +245,8 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     var el=e.target,n=parseInt(el.getAttribute('data-count'),10),t0=null;
     function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/1200,1);
       el.textContent=fmt(el,Math.round(n*(pr===1?1:1-Math.pow(2,-10*pr)))); if(pr<1)requestAnimationFrame(step); }
-    requestAnimationFrame(step); }); },{threshold:.45});
-  els.forEach(function(el){io.observe(el);});
+    requestAnimationFrame(step); }); },{threshold:.15});
+  els.forEach(function(el){io.observe(el);}); setTimeout(function(){els.forEach(function(el){if(el.textContent==='0')el.textContent=fmt(el,parseInt(el.getAttribute('data-count'),10));});},6000);
 })();
 // Year + back-to-top progress ring
 (function(){ var y=document.getElementById('yr'); if(y)y.textContent=new Date().getFullYear(); })();
@@ -445,7 +445,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   if(!('IntersectionObserver' in window)){ els.forEach(function(el){el.classList.add('on');}); return; }
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){
     if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }); },{threshold:.18});
-  els.forEach(function(el){io.observe(el);});
+  els.forEach(function(el){io.observe(el);}); setTimeout(function(){els.forEach(function(el){if(el.textContent==='0')el.textContent=fmt(el,parseInt(el.getAttribute('data-count'),10));});},6000);
 })();
 // Governance / Trustees tabs: curved underline slide + panel crossfade
 (function(){

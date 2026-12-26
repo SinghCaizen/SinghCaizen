@@ -2610,3 +2610,25 @@ body.menu-closing .hdr .burger:hover i,body.menu-closing .hdr .burger:focus-visi
  .hero-home .notch-prev:hover svg.notch-chev,.hero-home .notch-prev:focus-visible svg.notch-chev{transform:translateX(-2px)!important}
  .hero-home .notch-next:hover svg.notch-chev,.hero-home .notch-next:focus-visible svg.notch-chev{transform:translateX(2px)!important}
 }
+
+/* ===== v76 full-site audit fixes (arrow v75 untouched) ===== */
+/* inner hero frame fully below header, all sides visible */
+.hero-inner .hero-frame{top:104px!important;left:60px!important;right:60px!important;bottom:48px!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:36px!important;-webkit-mask-image:none!important;mask-image:none!important}
+@media(max-width:767px){.hero-inner .hero-frame{top:84px!important;left:16px!important;right:16px!important;bottom:36px!important;border-radius:28px!important}}
+/* breadcrumb pill: red edge inside pill, not clipped blob */
+.crumb-cur{overflow:hidden!important;border-right:0!important;padding-right:20px!important}
+.crumb-cur::after{right:0!important;top:0!important;bottom:0!important;width:6px!important;height:auto!important;border-radius:0!important;transform:none!important}
+/* featured card photo slot flush to card edges */
+.feat>.slot-feat{width:calc(100% + 56px)!important;max-width:none!important}
+@media(max-width:700px){.feat>.slot-feat{width:calc(100% + 44px)!important}}
+/* story/feat text never cut with ellipsis */
+.story p,.feat p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+/* cookie: fab hidden while bar open, smaller on phone, never cover form text */
+body:has(.cookie-bar.show) .cookie-fab{opacity:0!important;pointer-events:none!important}
+@media(max-width:767px){.cookie-fab{width:44px!important;height:44px!important;left:12px!important;bottom:12px!important}.cookie-bar{max-height:72dvh!important}}
+/* banner button natural width */
+.banner-band .pill-btn{padding:13px 28px!important}
+/* footer bottom space so fab/backtop never cover last line */
+footer{padding-bottom:84px!important}
+
+.crumb-cur::after{display:none!important}
