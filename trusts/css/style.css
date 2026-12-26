@@ -3012,3 +3012,64 @@ html body.menu-open.menu-closing .hdr .burger:focus-visible i.mid{opacity:1 !imp
   width:1px !important;height:24px !important;margin:0 8px 0 4px !important}
  html body.menu-open .hdr .hdr-right .search-open + .hdr-div{background:rgba(0,0,0,.3) !important}
 }
+
+/* ===== v82 X compact like Tata + phone menu/accordion animation =====
+   LILA 21:18: X too big/long vs Tata. X arms now SHORTER than burger
+   lines (phone 24 vs 28, desktop 26 vs 30), same 2px weight, centred
+   on the burger centre, morph in place. Menu items stagger in on open
+   and out on close; accordion height animates (JS sets px height). */
+body.menu-open .hdr .burger i:nth-child(1),body.menu-open .hdr .burger:hover i:nth-child(1),
+body.menu-open .hdr .burger:focus-visible i:nth-child(1){
+ left:9px !important;width:26px !important;transform:translateY(9px) rotate(45deg) !important}
+body.menu-open .hdr .burger i:nth-child(3),body.menu-open .hdr .burger:hover i:nth-child(3),
+body.menu-open .hdr .burger:focus-visible i:nth-child(3){
+ left:9px !important;width:26px !important;transform:translateY(-9px) rotate(-45deg) !important}
+@media(max-width:768px){
+ html body.menu-open .hdr .burger i:nth-child(1){
+  left:7px !important;width:24px !important;top:14px !important;
+  transform:translateY(7px) rotate(45deg) !important}
+ html body.menu-open .hdr .burger i:nth-child(3){
+  left:7px !important;width:24px !important;top:28px !important;
+  transform:translateY(-7px) rotate(-45deg) !important}
+ /* menu open: sections stagger up, socials last */
+ .menu .m-sec{animation:mitem .5s cubic-bezier(.22,1,.36,1) both}
+ .menu .m-sec:nth-child(2){animation-delay:.05s}
+ .menu .m-sec:nth-child(3){animation-delay:.1s}
+ .menu .m-sec:nth-child(4){animation-delay:.15s}
+ .menu .m-sec:nth-child(5){animation-delay:.2s}
+ .menu .m-sec:nth-child(6){animation-delay:.25s}
+ .menu .m-socials{animation:mitem .5s cubic-bezier(.22,1,.36,1) .3s both}
+ @keyframes mitem{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+ /* menu close: items slide/fade out with the panel, not instant vanish */
+ .menu.closing .m-sec,.menu.closing .m-socials{
+  animation:mitemout .32s cubic-bezier(.65,0,.35,1) both}
+ .menu.closing .m-sec:nth-child(2){animation-delay:.02s}
+ .menu.closing .m-sec:nth-child(3){animation-delay:.04s}
+ .menu.closing .m-sec:nth-child(4){animation-delay:.06s}
+ .menu.closing .m-sec:nth-child(5){animation-delay:.08s}
+ .menu.closing .m-sec:nth-child(6){animation-delay:.1s}
+ @keyframes mitemout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12px)}}
+ /* accordion: smooth height (JS px), chevron + title colour ease */
+ .m-sec-btn{transition:color .35s ease}
+ .m-sec-btn .m-chev{transition:transform .45s cubic-bezier(.22,1,.36,1),color .35s ease}
+ .m-subs{display:block !important;height:0;overflow:hidden;padding:0 0 0 34px !important;
+  transition:height .45s cubic-bezier(.22,1,.36,1)}
+ .m-subs-in{padding:2px 0 14px}
+ .m-sec.open .m-sub{animation:msub .4s cubic-bezier(.22,1,.36,1) both}
+ .m-sec.open .m-sub:nth-child(2){animation-delay:.04s}
+ .m-sec.open .m-sub:nth-child(3){animation-delay:.08s}
+ .m-sec.open .m-sub:nth-child(4){animation-delay:.12s}
+ .m-sec.open .m-sub:nth-child(5){animation-delay:.16s}
+ .m-sec.open .m-sub:nth-child(6){animation-delay:.2s}
+ .m-sec.open .m-sub:nth-child(7){animation-delay:.24s}
+ .m-sec.open .m-sub:nth-child(8){animation-delay:.28s}
+ @keyframes msub{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(max-width:768px) and (prefers-reduced-motion:reduce){
+ html body .menu .m-sec,html body .menu .m-socials{
+  animation:mitem .5s cubic-bezier(.22,1,.36,1) both !important}
+ html body .menu.closing .m-sec,html body .menu.closing .m-socials{
+  animation:mitemout .32s cubic-bezier(.65,0,.35,1) both !important}
+ html body .m-subs{transition:height .45s cubic-bezier(.22,1,.36,1) !important}
+ html body .m-sec.open .m-sub{animation:msub .4s cubic-bezier(.22,1,.36,1) both !important}
+}
