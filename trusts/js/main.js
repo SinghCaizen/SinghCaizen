@@ -59,9 +59,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         document.documentElement.style.scrollBehavior=''; }
       setTimeout(function(){ menu.hidden=true; menu.classList.remove('closing');
         document.body.classList.remove('menu-open'); document.body.classList.remove('menu-closing');
+        document.body.classList.add('burger-settle');
         document.body.style.overflow='';
         if(hdr&&frozen){ hdr.style.top=frozen.top; hdr.style.left=frozen.left; hdr.style.right=frozen.right;
           hdr.style.height=frozen.height; hdr.style.padding=frozen.padding; } },480); } }
+  burger.addEventListener('pointerleave',function(){document.body.classList.remove('burger-settle');});
   burger.addEventListener('click',function(){set(menu.hidden,true);});
   menu.querySelector('.menu-x').addEventListener('click',function(){set(false,true);});
   menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});

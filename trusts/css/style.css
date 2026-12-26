@@ -2725,3 +2725,86 @@ body.menu-open.menu-closing .hdr .burger i.mid,body.menu-open.menu-closing .hdr 
 body:not(.menu-open):not(.search-open) .hdr.scrolled{
  background:rgba(55,50,50,.62) !important;
  -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+
+/* ===== v79 menu-close line bug (user: one line stays till the very end) =====
+   Three causes fixed together:
+   1. Header rule (.hdr::after) only existed in menu-open state, so it sat
+      fully visible through the whole close, then snapped away at 480ms
+      when JS removed menu-open. Now it exists always at opacity 0 and
+      fades in/out with the menu.
+   2. Middle burger line had opacity 1 at width 0, growing as a visible
+      stub; now it fades with its shrink/grow, same timing as the X arms.
+   3. Morph (.48s) finished exactly when JS removed the classes, then the
+      hover rules started a SECOND animation (middle line shrinking again)
+      after the menu was already gone. Morph is .42s (done before removal)
+      and JS adds .burger-settle until the pointer leaves, so no second
+      line movement after close. */
+.hdr::after{content:"";position:absolute;left:85px;right:90px;bottom:0;height:1px;
+ background:#d9d9d9;pointer-events:none;opacity:0;
+ transition:opacity .42s cubic-bezier(.22,1,.36,1)}
+body.menu-open .hdr::after{opacity:1}
+body.menu-open.menu-closing .hdr::after{opacity:0}
+@media(max-width:1100px) and (min-width:769px){.hdr::after{left:32px;right:32px}}
+@media(max-width:768px){.hdr::after{left:16px;right:16px}}
+.hdr.scrolled::after{left:26px;right:26px}
+.hdr .burger i{transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),left .42s cubic-bezier(.22,1,.36,1),margin-left .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),background-color .3s ease !important}
+body.menu-open .hdr .burger i.mid,body.menu-open .hdr .burger:hover i.mid,
+body.menu-open .hdr .burger:focus-visible i.mid{opacity:0 !important}
+body.menu-open.menu-closing .hdr .burger i.mid,
+body.menu-open.menu-closing .hdr .burger:hover i.mid,
+body.menu-open.menu-closing .hdr .burger:focus-visible i.mid{opacity:1 !important}
+@media(prefers-reduced-motion:reduce){
+ .hdr .burger i{transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),left .42s cubic-bezier(.22,1,.36,1),margin-left .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),background-color .3s ease !important}
+ .hdr::after{transition:opacity .42s cubic-bezier(.22,1,.36,1) !important}}
+/* no second hover animation right after close, until pointer leaves */
+body.burger-settle .hdr .burger:hover i.mid,
+body.burger-settle .hdr .burger:focus-visible i.mid{width:30px !important;margin-left:0 !important}
+body.burger-settle .hdr .burger:hover i:nth-child(1),
+body.burger-settle .hdr .burger:focus-visible i:nth-child(1),
+body.burger-settle .hdr .burger:hover i:nth-child(3),
+body.burger-settle .hdr .burger:focus-visible i:nth-child(3){transform:none !important}
+/* v79b: beat body.menu-open .burger i (.48s, opacity 1) specificity */
+html body.menu-open .hdr .burger i,html body.menu-closing .hdr .burger i{
+ transition:transform .42s cubic-bezier(.22,1,.36,1),width .42s cubic-bezier(.22,1,.36,1),left .42s cubic-bezier(.22,1,.36,1),margin-left .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),background-color .3s ease !important}
+html body.menu-open .hdr .burger i.mid,html body.menu-open .hdr .burger:hover i.mid,
+html body.menu-open .hdr .burger:focus-visible i.mid{opacity:0 !important}
+html body.menu-open.menu-closing .hdr .burger i.mid,
+html body.menu-open.menu-closing .hdr .burger:hover i.mid,
+html body.menu-open.menu-closing .hdr .burger:focus-visible i.mid{opacity:1 !important}
+
+/* ===== v80 search panel Tata dark (user screenshot compare) =====
+   Was light grey, white logo invisible, red+grey double underline,
+   search icon invisible, X lost (position:relative override broke its
+   absolute placement). Now: dark grey top panel, white logo top-left,
+   white X top-right, big white question, single white underline,
+   white search icon right, results white on dark below. */
+.search-sheet{position:fixed !important;top:0;left:0;right:0;z-index:140 !important;
+ height:auto !important;min-height:340px;background:#4b4b4b !important;color:#fff !important;
+ box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.search-logo{position:absolute !important;left:85px;top:28px;color:#fff !important;z-index:2}
+.search-logo .logo-txt{color:#fff !important}
+.search-x{position:absolute !important;top:18px;right:70px;width:48px;height:48px;
+ color:#fff !important;font-size:30px;line-height:1;z-index:2;opacity:1 !important;visibility:visible !important}
+.search-in{max-width:900px;margin:0 auto;padding:104px 32px 36px}
+.search-q{font-size:44px;font-weight:300;color:#fff !important;border-bottom:0 !important;margin-bottom:34px}
+.search-form{display:flex;align-items:center;gap:14px;position:relative;
+ border-bottom:1.5px solid rgba(255,255,255,.85) !important;padding-bottom:12px}
+.search-form::after{display:none !important}
+.search-input{flex:1;background:transparent !important;border:0 !important;outline:0;
+ color:#fff !important;font-size:20px;min-width:0}
+.search-input::placeholder{color:rgba(255,255,255,.55) !important}
+.search-form button{width:44px;height:44px;color:#fff !important;flex:none;display:grid;place-items:center}
+.search-form button svg{width:24px;height:24px}
+.search-results{background:transparent !important;max-height:calc(100dvh - 360px)}
+.search-results a{color:#fff !important;border-bottom:1px solid rgba(255,255,255,.18)}
+.search-results a:hover{color:#ffb3c0 !important}
+.search-results small{color:rgba(255,255,255,.6) !important}
+@media(max-width:768px){
+ .search-sheet{min-height:300px}
+ .search-logo{left:20px;top:22px}
+ .search-x{right:12px;top:12px}
+ .search-in{padding:84px 20px 28px}
+ .search-q{font-size:30px;margin-bottom:24px}
+ .search-input{font-size:17px}
+ .search-results{max-height:calc(100dvh - 310px)}}
+.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
