@@ -2301,3 +2301,70 @@ body.hdr-on-dark:not(.menu-open):not(.search-open) .hdr.scrolled{
  .notch-prev{left:2px !important;clip-path:path('M0,0 Q27,22 30,44 Q27,66 0,88 Z')}
  .notch-next{right:2px !important;clip-path:path('M30,0 Q3,22 0,44 Q3,66 30,88 Z')}
  .notch:hover,.notch:focus-visible{width:30px !important}}
+
+/* ===== v65 thinner pill (Tata height) =====
+   User screenshot: pill too thick/tall (70px). Tata pill ~56px desktop.
+   Pill 56px, logo/icons scaled to fit (buttons 44, glyphs ~22, disc 42,
+   dividers 28). Menu opened from pill keeps EXACT same geometry, so
+   logo/icons/X do not jump. Phone pill 52px. */
+.hdr.scrolled{top:12px;height:56px;padding:0 28px}
+.hdr.scrolled .logo-txt{font-size:20px}
+.hdr.scrolled .hdr-icon,.hdr.scrolled .hdr-socials a,.hdr.scrolled .burger,
+.hdr.scrolled .person-link{width:44px;height:44px}
+.hdr.scrolled .hdr-icon svg{width:23px;height:23px}
+.hdr.scrolled .share-btn svg{width:22px;height:22px}
+.hdr.scrolled .person-link svg{width:23px;height:23px}
+.hdr.scrolled .hdr-socials{gap:2px}
+.hdr.scrolled .hdr-socials a[aria-label*="Instagram"] svg{width:20px;height:22.5px}
+.hdr.scrolled .hdr-socials a[aria-label*="Facebook"] svg{width:14.5px;height:23px}
+.hdr.scrolled .hdr-socials a[aria-label*="LinkedIn"] svg{width:21px;height:24px}
+.hdr.scrolled .hdr-socials a[aria-label*="on X"] svg{width:20.5px;height:20.5px}
+.hdr.scrolled .hdr-socials a[aria-label*="YouTube"] svg{width:26px;height:23px}
+.hdr.scrolled .hdr-socials a[aria-label*="Threads"] svg{width:22.5px;height:22.5px}
+.hdr.scrolled .hdr-div{height:28px;margin:0 14px}
+.hdr.scrolled .hdr-icon::before,.hdr.scrolled .hdr-socials a::before,
+.hdr.scrolled .burger::before,.hdr.scrolled .person-link::before{
+ width:42px;height:42px;margin:-21px 0 0 -21px}
+/* burger centred in 44px button, same thin 30x2 lines */
+.hdr.scrolled .burger i{left:7px}
+.hdr.scrolled .burger i:nth-child(1){top:15px}
+.hdr.scrolled .burger i.mid{top:22px}
+.hdr.scrolled .burger i:nth-child(3){top:29px}
+body.menu-open .hdr.scrolled .burger i:nth-child(1),
+body.menu-open .hdr.scrolled .burger:hover i:nth-child(1),
+body.menu-open .hdr.scrolled .burger:focus-visible i:nth-child(1){
+ left:5px;width:34px;transform:translateY(7px) rotate(45deg)}
+body.menu-open .hdr.scrolled .burger i.mid,
+body.menu-open .hdr.scrolled .burger:hover i.mid,
+body.menu-open .hdr.scrolled .burger:focus-visible i.mid{
+ left:7px;width:0;margin-left:15px;transform:none}
+body.menu-open .hdr.scrolled .burger i:nth-child(3),
+body.menu-open .hdr.scrolled .burger:hover i:nth-child(3),
+body.menu-open .hdr.scrolled .burger:focus-visible i:nth-child(3){
+ left:5px;width:34px;transform:translateY(-7px) rotate(-45deg)}
+body.menu-closing .hdr.scrolled .burger i:nth-child(1),
+body.menu-closing .hdr.scrolled .burger i:nth-child(3){left:7px;width:30px;transform:none}
+body.menu-closing .hdr.scrolled .burger i.mid{left:7px;width:30px;margin-left:0;transform:none}
+/* menu open from pill: identical geometry, no jump */
+body.menu-open .hdr.scrolled{top:12px;left:70px;right:70px;height:56px;padding:0 28px}
+body.menu-open .hdr.scrolled::after{left:28px;right:28px}
+@media(max-width:1100px) and (min-width:769px){
+ body.menu-open .hdr.scrolled{left:28px;right:28px;padding:0 28px}}
+@media(max-width:768px){
+ .hdr.scrolled{top:10px;left:14px;right:14px;height:52px;padding:0 14px}
+ .hdr.scrolled .logo-txt{font-size:16.5px}
+ body.menu-open .hdr.scrolled{top:10px;left:14px;right:14px;height:52px;padding:0 14px}
+ body.menu-open .hdr.scrolled::after{left:14px;right:14px}}
+/* v65b: menu-open divider margin (18) widened right cluster, search
+   shifted 32px on open. Keep pill divider/gap geometry in menu too. */
+body.menu-open .hdr.scrolled .hdr-div{height:28px;margin:0 14px}
+body.menu-open .hdr.scrolled .hdr-socials{gap:2px}
+@media(max-width:768px){
+ /* phone buttons keep 48px tap target inside 52px pill; recentre lines */
+ .hdr.scrolled .burger i{left:9px}
+ .hdr.scrolled .burger i:nth-child(1){top:17px}
+ .hdr.scrolled .burger i.mid{top:24px}
+ .hdr.scrolled .burger i:nth-child(3){top:31px}
+ body.menu-open .hdr.scrolled .burger i:nth-child(1),
+ body.menu-open .hdr.scrolled .burger i:nth-child(3){left:7px}
+ body.menu-open .hdr.scrolled .burger i.mid{left:9px}}
