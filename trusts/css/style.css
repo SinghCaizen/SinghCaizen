@@ -2690,3 +2690,38 @@ body.menu-open .hdr.scrolled .hdr-div,body.search-open .hdr.scrolled .hdr-div{
     as empty lines or push the burger off-screen; same in menu-open */
  .hdr.scrolled .hdr-div,body.menu-open .hdr.scrolled .hdr-div,
  body.search-open .hdr.scrolled .hdr-div{display:none !important}}
+
+/* ===== v78 pill Tata crop: bigger bolder icons, longer burger, translucent =====
+   User crop compare: Tata glyphs ~24-26px, burger lines longer with wider
+   gap, pill translucent grey with photo blur showing through. Ours was
+   ~21px glyphs, 26px lines close together, pill too dark/solid .80.
+   Same sizes in top/pill/menu-open states = no jump on menu open. */
+.hdr .hdr-icon svg{width:25px !important;height:25px !important;stroke-width:2.2 !important}
+.hdr .share-btn svg{width:24px !important;height:24px !important}
+.hdr .person-link svg{width:25px !important;height:25px !important}
+.hdr .hdr-socials a[aria-label*="Instagram"] svg{width:23px !important;height:25.5px !important}
+.hdr .hdr-socials a[aria-label*="Facebook"] svg{width:16px !important;height:25px !important}
+.hdr .hdr-socials a[aria-label*="LinkedIn"] svg{width:23px !important;height:26px !important}
+.hdr .hdr-socials a[aria-label*="on X"] svg{width:23px !important;height:23px !important}
+.hdr .hdr-socials a[aria-label*="YouTube"] svg{width:28px !important;height:25px !important}
+.hdr .hdr-socials a[aria-label*="Threads"] svg{width:25px !important;height:25px !important}
+.hdr .hdr-icon::before,.hdr .hdr-socials a::before,.hdr .burger::before,.hdr .person-link::before{width:42px !important;height:42px !important;margin:-21px 0 0 -21px !important}
+/* burger: 30px thin lines, 9px rhythm (7px clear gap), centred in 44px btn */
+.hdr .burger i{left:7px !important;width:30px !important;height:2px !important}
+.hdr .burger i:nth-child(1){top:13px !important}
+.hdr .burger i.mid{top:22px !important}
+.hdr .burger i:nth-child(3){top:31px !important}
+.hdr .burger:hover i.mid,.hdr .burger:focus-visible i.mid{width:19px !important;margin-left:11px !important}
+/* X morph from the wider-spaced lines, same 2px weight, no disappear */
+body.menu-open .hdr .burger i:nth-child(1),body.menu-open .hdr .burger:hover i:nth-child(1),body.menu-open .hdr .burger:focus-visible i:nth-child(1){left:6px !important;width:32px !important;transform:translateY(9px) rotate(45deg) !important}
+body.menu-open .hdr .burger i.mid,body.menu-open .hdr .burger:hover i.mid,body.menu-open .hdr .burger:focus-visible i.mid{left:7px !important;width:0 !important;margin-left:15px !important;transform:none !important}
+body.menu-open .hdr .burger i:nth-child(3),body.menu-open .hdr .burger:hover i:nth-child(3),body.menu-open .hdr .burger:focus-visible i:nth-child(3){left:6px !important;width:32px !important;transform:translateY(-9px) rotate(-45deg) !important}
+body.menu-closing .hdr .burger i:nth-child(1),body.menu-closing .hdr .burger i:nth-child(3),
+body.menu-open.menu-closing .hdr .burger i:nth-child(1),body.menu-open.menu-closing .hdr .burger:hover i:nth-child(1),body.menu-open.menu-closing .hdr .burger:focus-visible i:nth-child(1),
+body.menu-open.menu-closing .hdr .burger i:nth-child(3),body.menu-open.menu-closing .hdr .burger:hover i:nth-child(3),body.menu-open.menu-closing .hdr .burger:focus-visible i:nth-child(3){left:7px !important;width:30px !important;transform:none !important}
+body.menu-closing .hdr .burger i.mid,
+body.menu-open.menu-closing .hdr .burger i.mid,body.menu-open.menu-closing .hdr .burger:hover i.mid,body.menu-open.menu-closing .hdr .burger:focus-visible i.mid{left:7px !important;width:30px !important;margin-left:0 !important;transform:none !important}
+/* pill: translucent grey, photo blur shows through like Tata */
+body:not(.menu-open):not(.search-open) .hdr.scrolled{
+ background:rgba(55,50,50,.62) !important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
