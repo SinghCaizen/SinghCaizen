@@ -1887,3 +1887,70 @@ html.js .rv.on{opacity:1;transform:none}
 @media(max-width:640px){.foot-grid{grid-template-columns:1fr}.foot-tiles{grid-template-columns:1fr}}
 
 .voice.prev,.voice.next{display:none !important}
+
+/* ===== v57 balanced bubble (Tata screenshot correction) =====
+   Old ellipse(150% 150%) on a tall card: ry in px was ~2x rx, so fill
+   raced vertically and half the card coloured in a jump, unbalanced.
+   Now JS sets --br = px distance to farthest corner; ellipse radii are
+   EQUAL in px (percentage ratio = card aspect ~2:1), so growth is a
+   balanced circle from the mouse point, slower: in 640ms / out 600ms
+   with a gentle ease (no front-loaded half-fill). */
+html body .feat::before,html body .story::before,html body .report::before,html body .pub-card::before,html body .pg-card::before,html body .prin::before,html body .cat-tile::before,html body .prio-card::before,html body .quick-card::before,html body .gov-card::before,html body .foot-tile::before,html body .voice::before,html body .callout::before,html body .pullquote::before{
+ clip-path:ellipse(0px 0px at var(--bx,50%) var(--by,50%)) !important;
+ transition:clip-path .6s cubic-bezier(.5,0,.3,1) !important}
+html body .feat:hover::before,html body .feat:focus-visible::before,html body .story:hover::before,html body .story:focus-visible::before,html body .report:hover::before,html body .pub-card:hover::before,html body .pg-card:hover::before,html body .prin:hover::before,html body .cat-tile:hover::before,html body .prio-card:hover::before,html body .quick-card:hover::before,html body .gov-card:hover::before,html body .foot-tile:hover::before,html body .voice.act:hover::before,html body .callout:hover::before,html body .pullquote:hover::before,html body .feat.bubble-on::before,html body .story.bubble-on::before,html body .pg-card.bubble-on::before,html body .quick-card.bubble-on::before{
+ clip-path:ellipse(var(--br,220%) var(--br,220%) at var(--bx,50%) var(--by,50%)) !important;
+ transition:clip-path .64s cubic-bezier(.4,.15,.3,1) !important}
+/* text crossfades WITH the bubble, same duration, tiny delay only:
+   mid-fill text is mid-tone, readable on white and on colour, never
+   black-on-red stuck like the Tata screenshot moment */
+html body .feat h3,html body .feat p,html body .feat .eyebrow,html body .feat .feat-arr,html body .story h3,html body .story p,html body .story .eyebrow,html body .story .red-link,html body .prio-card h3,html body .prio-card p,html body .report h3,html body .report p,html body .pub-card h3,html body .pub-card p,html body .pg-card h3,html body .pg-card p{
+ transition:color .55s ease .1s,transform var(--t-hover) var(--ease) !important}
+html body .feat:hover h3,html body .feat:hover p,html body .feat:hover .eyebrow,html body .feat:hover .feat-arr,html body .feat:focus-visible h3,html body .feat:focus-visible p,html body .feat:focus-visible .eyebrow,html body .story:hover h3,html body .story:hover p,html body .story:hover .eyebrow,html body .story:hover .red-link,html body .prio-card:hover h3,html body .prio-card:hover p{
+ transition:color .55s ease .05s,transform var(--t-hover) var(--ease) !important}
+@media(prefers-reduced-motion:reduce){
+ /* core bubble still runs on her Windows-animation-off PC, same timing */
+ html body .feat::before,html body .story::before,html body .report::before,html body .pub-card::before,html body .pg-card::before,html body .prin::before,html body .cat-tile::before,html body .prio-card::before,html body .quick-card::before,html body .gov-card::before,html body .foot-tile::before,html body .voice::before,html body .callout::before,html body .pullquote::before{
+  transition:clip-path .6s cubic-bezier(.5,0,.3,1) !important}
+ html body .feat:hover::before,html body .story:hover::before,html body .report:hover::before,html body .pub-card:hover::before,html body .pg-card:hover::before,html body .prin:hover::before,html body .cat-tile:hover::before,html body .prio-card:hover::before,html body .quick-card:hover::before,html body .gov-card:hover::before,html body .foot-tile:hover::before,html body .voice.act:hover::before,html body .callout:hover::before,html body .pullquote:hover::before{
+  transition:clip-path .64s cubic-bezier(.4,.15,.3,1) !important}
+}
+
+/* ===== v57 header pill + Footprint ghost (user Tata screenshot) =====
+   Pill: wide frosted, inset ~70px sides, height ~70, dark translucent
+   blur; logo left; search | socials | share | person | 3-line menu. */
+.hdr.scrolled{top:14px;left:70px;right:70px;height:70px;padding:0 34px;border-radius:999px;
+ background:rgba(32,32,32,.52) !important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
+ box-shadow:0 18px 44px rgba(0,0,0,.18)}
+.hdr.scrolled .hdr-div{height:32px;margin:0 16px;background:rgba(255,255,255,.38) !important}
+.hdr.scrolled .hdr-socials{gap:2px}
+.hdr.scrolled .hdr-icon,.hdr.scrolled .hdr-socials a,.hdr.scrolled .burger{width:48px;height:48px}
+/* person: same red-disc hover state as Tata screenshot */
+.person-link{position:relative;width:48px;height:48px;isolation:isolate;justify-content:center}
+.person-link::before{content:"";position:absolute;left:50%;top:50%;width:47px;height:47px;
+ margin:-23.5px 0 0 -23.5px;border-radius:50%;background:var(--red);z-index:-1;
+ transform:scale(.55);opacity:0;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .28s cubic-bezier(.22,1,.36,1)}
+.person-link:hover::before,.person-link:focus-visible::before{transform:scale(1);opacity:1}
+.person-link:hover,.person-link:focus-visible{color:#fff !important}
+@media(max-width:1100px){.hdr.scrolled{left:28px;right:28px}}
+@media(max-width:768px){.hdr.scrolled{left:16px;right:16px;top:12px;height:60px;padding:0 16px}}
+/* Footprint: black heading over light ghost duplicate, offset up-left,
+   ghost larger + very light outline (Tata), heading solid black */
+.stats-sec .ghost-wrap{margin-top:72px}
+.stats-sec .ghost{left:-6px;top:-58px;font-size:clamp(64px,8vw,110px);line-height:1;
+ color:transparent !important;-webkit-text-stroke:1px rgba(17,17,17,.13);opacity:1 !important}
+.stats-sec .ghost-title{color:#111;font-size:clamp(34px,4vw,52px);line-height:1.08}
+@media(max-width:700px){.stats-sec .ghost{top:-40px;font-size:56px;left:-3px}.stats-sec .ghost-wrap{margin-top:52px}}
+
+/* ===== v57 hamburger -> X morph (Tata) =====
+   3 lines: top/bottom translate to centre + rotate +-45, middle fades
+   and shrinks; 400ms smooth, reverse on close; red disc on hover. */
+.burger i{transition:transform .4s cubic-bezier(.4,.15,.3,1),opacity .3s ease,width .3s cubic-bezier(.4,.15,.3,1),margin-left .3s cubic-bezier(.4,.15,.3,1),background .25s ease !important;transform-origin:center}
+body.menu-open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .burger i.mid{opacity:0 !important;width:0;margin-left:10px}
+body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+body.menu-open .burger{color:#111}
+body.menu-open .burger i{background:#111}
+body.menu-open .burger:hover i,body.menu-open .burger:focus-visible i{background:#fff}
+@media(prefers-reduced-motion:reduce){.burger i{transition:transform .4s cubic-bezier(.4,.15,.3,1),opacity .3s ease,width .3s ease,margin-left .3s ease !important}}

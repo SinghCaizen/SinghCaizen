@@ -484,11 +484,16 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   var SEL='.feat,.story,.report,.pub-card,.pg-card,.prin,.cat-tile,.prio-card,.quick-card,.gov-card,.foot-tile,.voice,.callout,.pullquote';
   document.querySelectorAll(SEL).forEach(function(card){
     function set(e){ var r=card.getBoundingClientRect();
-      card.style.setProperty('--bx',Math.round(e.clientX-r.left)+'px');
-      card.style.setProperty('--by',Math.round(e.clientY-r.top)+'px'); }
+      var x=e.clientX-r.left, y=e.clientY-r.top;
+      card.style.setProperty('--bx',Math.round(x)+'px');
+      card.style.setProperty('--by',Math.round(y)+'px');
+      /* balanced bubble: radius = px to farthest corner, equal x/y */
+      var dx=Math.max(x,r.width-x), dy=Math.max(y,r.height-y);
+      card.style.setProperty('--br',Math.ceil(Math.hypot(dx,dy))+'px'); }
     card.addEventListener('pointerenter',set);
     card.addEventListener('pointerleave',set);
-    card.addEventListener('focusin',function(){
-      card.style.setProperty('--bx','50%'); card.style.setProperty('--by','50%'); });
+    card.addEventListener('focusin',function(){ var r=card.getBoundingClientRect();
+      card.style.setProperty('--bx','50%'); card.style.setProperty('--by','50%');
+      card.style.setProperty('--br',Math.ceil(Math.hypot(r.width/2,r.height/2))+'px'); });
   });
 })();
