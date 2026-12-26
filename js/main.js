@@ -260,7 +260,7 @@ document.querySelectorAll('form.subscribe[data-newsletter]').forEach(f=>{
    if(!NEWSLETTER_FORM_URL){ note.textContent='Newsletter is being connected — please check back shortly.'; return; }
    const fd=new FormData(); fd.append('EMAIL', email); fd.append('locale','en'); fd.append('email_address_check','');
    try{ await fetch(NEWSLETTER_FORM_URL,{method:'POST',body:fd,mode:'no-cors'});
-     if(window.__scRegAdd)window.__scRegAdd(email); f.reset(); note.textContent='\u2713 Thank you for subscribing to the Singh Caizen newsletter.';
+     f.reset(); note.textContent='Your subscription request has been submitted. Please check your email to confirm.';
    }catch(err){ note.textContent='Could not subscribe right now. Please try again.'; }
  });
 });
@@ -275,7 +275,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
    if(window.__scFormsAllowed&&!window.__scFormsAllowed()){ if(note){ note.textContent='Forms are off in your cookie settings \u2014 turn on Forms in Cookie Preferences (cookie icon at the bottom, or footer) to subscribe.'; note.hidden=false; } if(window.__openPrefs)window.__openPrefs(); return; }
    const fd=new FormData(); fd.append('EMAIL', email); fd.append('locale','en'); fd.append('email_address_check','');
    try{ await fetch(NEWSLETTER_FORM_URL,{method:'POST',body:fd,mode:'no-cors'});
-     if(window.__scRegAdd)window.__scRegAdd(email); f.reset(); if(note){ note.textContent='Thank you for subscribing to Singh Caizen updates.'; note.hidden=false; }
+     f.reset(); if(note){ note.textContent='Your subscription request has been submitted. Please check your email to confirm.'; note.hidden=false; }
    }catch(err){ if(note){ note.textContent='Could not subscribe right now. Please try again.'; note.hidden=false; } }
  });
 });
@@ -493,9 +493,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     if(regHas(email)){ nt.textContent='This email is already subscribed.'; nt.className='teaser-note ok'; return; }
     var fd=new FormData(); fd.append('EMAIL',email); fd.append('locale','en'); fd.append('email_address_check','');
     try{ await fetch(NEWSLETTER_FORM_URL,{method:'POST',body:fd,mode:'no-cors'});
-      regAdd(email);
-      try{ localStorage.setItem('sc-reveal-reg',String(Date.now())); }catch(err){}
-      showDone('Subscribed','Your subscription request has been submitted.', true);
+      showDone('Request submitted','Your subscription request has been submitted. Please check your email to confirm.', true);
     }catch(err){ nt.textContent='Could not subscribe right now. Please try again.'; }
   });
   // Entry popup: appears ONLY when the page is refreshed (reload) — not on fresh opens or navigation

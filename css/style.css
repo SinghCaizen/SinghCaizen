@@ -24,6 +24,7 @@ html[data-theme="light"]{
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .4s,color .4s}
 img{max-width:100%;display:block}
 a{color:var(--blue);text-decoration:none}
