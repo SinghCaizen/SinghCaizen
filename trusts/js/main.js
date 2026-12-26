@@ -603,9 +603,9 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   });
   var socials=document.createElement('div'); socials.className='m-socials';
   var share=document.querySelector('.menu-cluster .share-btn');
-  if(share){ var sb=share.cloneNode(true); sb.classList.remove('share-btn');
+  if(share){ var sb=share.cloneNode(true); sb.classList.remove('share-btn'); sb.classList.remove('hdr-icon');
     sb.setAttribute('aria-label','Share this page');
-    sb.addEventListener('click',function(){ share.click(); });
+    sb.addEventListener('click',function(){ share.click(); sb.blur(); });
     socials.appendChild(sb); }
   menu.querySelectorAll('.menu-cluster .hdr-socials a').forEach(function(a){
     socials.appendChild(a.cloneNode(true)); });

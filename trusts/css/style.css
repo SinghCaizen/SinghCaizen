@@ -3136,3 +3136,20 @@ html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(3){
 @media(prefers-reduced-motion:reduce){
  html body .hdr .burger i{
   transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .22s ease !important}}
+
+/* ===== v84 share icon never disappears (LILA 21:27) =====
+   Root cause: menu share button is a clone keeping .hdr-icon, whose
+   :hover/:focus-visible rules turn colour #fff + red disc. On phone the
+   tap leaves it focused, so white icon sat on white square = empty box.
+   Fix: m-socials items black on white in EVERY state, no disc. */
+html body .m-socials a,html body .m-socials button,
+html body .m-socials a:hover,html body .m-socials button:hover,
+html body .m-socials a:focus,html body .m-socials button:focus,
+html body .m-socials a:focus-visible,html body .m-socials button:focus-visible,
+html body .m-socials a:active,html body .m-socials button:active,
+html body .m-socials a:visited{
+ color:#111 !important;background:#fff !important;opacity:1 !important}
+html body .m-socials a::before,html body .m-socials button::before{
+ display:none !important;content:none !important}
+html body .m-socials svg{opacity:1 !important;visibility:visible !important}
+html body .m-socials button svg{fill:none !important;stroke:#111 !important}
