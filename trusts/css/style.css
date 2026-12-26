@@ -2397,3 +2397,28 @@ body.menu-open .hdr.scrolled .hdr-socials{gap:2px}
  .notch-next{right:14px !important}
  .notch:hover,.notch:focus-visible{width:30px !important}
  .notch svg:not(.leaf-shape){width:13px;height:13px}}
+
+/* ===== v67 hero leaf Tata-measured: 48x150 smooth teardrop =====
+   Tata screenshot measured: leaf ~42x135 at 1917w, flat edge on frame
+   line, S-curve scooped near frame to a ROUNDED cusp at middle (not
+   sharp diamond), chevron small/thin near the flat outer edge,
+   prev higher (~24%) than next (~56%). White at rest; hover stays
+   white, chevron turns red (no full-red leaf). */
+.notch{width:48px !important;height:150px !important}
+.notch-prev{top:24% !important}
+.notch-next{top:56% !important}
+.notch svg:not(.leaf-shape){width:15px !important;height:15px !important}
+.notch-prev svg:not(.leaf-shape){transform:translateX(-13px) !important}
+.notch-next svg:not(.leaf-shape){transform:translateX(13px) !important}
+.notch:hover,.notch:focus-visible{width:48px !important;color:var(--red) !important}
+.notch:hover .leaf-shape path,.notch:focus-visible .leaf-shape path{fill:#fff !important}
+.notch-prev:hover,.notch-prev:focus-visible{transform:translateY(-50%) translateX(2px) !important}
+.notch-next:hover,.notch-next:focus-visible{transform:translateY(-50%) translateX(-2px) !important}
+.notch-prev:hover svg:not(.leaf-shape),.notch-prev:focus-visible svg:not(.leaf-shape){transform:translateX(-15px) !important}
+.notch-next:hover svg:not(.leaf-shape),.notch-next:focus-visible svg:not(.leaf-shape){transform:translateX(15px) !important}
+@media(max-width:700px){
+ .notch{width:36px !important;height:112px !important}
+ .notch:hover,.notch:focus-visible{width:36px !important}
+ .notch svg:not(.leaf-shape){width:12px !important;height:12px !important}
+ .notch-prev svg:not(.leaf-shape){transform:translateX(-9px) !important}
+ .notch-next svg:not(.leaf-shape){transform:translateX(9px) !important}}
