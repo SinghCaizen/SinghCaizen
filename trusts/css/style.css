@@ -2579,3 +2579,9 @@ body.menu-open.menu-closing .hdr .burger i:nth-child(3),body.menu-open.menu-clos
 @media(max-width:700px){.hero-home .notch{width:32px !important;height:92px !important}.hero-home .notch:hover,.hero-home .notch:focus-visible{width:32px !important}.hero-home .notch .leaf-shape{width:32px !important;height:92px !important}.hero-home .notch svg.notch-chev{width:8px !important;height:16px !important}.hero-home .notch-prev svg.notch-chev,.hero-home .notch-prev:hover svg.notch-chev{transform:translateX(-4.5px) !important}.hero-home .notch-next svg.notch-chev,.hero-home .notch-next:hover svg.notch-chev{transform:translateX(4.5px) !important}}
 
 body.menu-closing .hdr .burger:hover i,body.menu-closing .hdr .burger:focus-visible i{background:#fff !important}
+
+/* v74 traced Tata leaf contour 41x132 */
+.hero-home .notch{width:41px !important;height:132px !important}
+.hero-home .notch:hover,.hero-home .notch:focus-visible{width:41px !important}
+.hero-home .notch .leaf-shape{width:41px !important;height:132px !important}
+@media(max-width:700px){.hero-home .notch{width:32px !important;height:103px !important}.hero-home .notch:hover,.hero-home .notch:focus-visible{width:32px !important}.hero-home .notch .leaf-shape{width:32px !important;height:103px !important}}
