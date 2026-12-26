@@ -3153,3 +3153,46 @@ html body .m-socials a::before,html body .m-socials button::before{
  display:none !important;content:none !important}
 html body .m-socials svg{opacity:1 !important;visibility:visible !important}
 html body .m-socials button svg{fill:none !important;stroke:#111 !important}
+
+/* ===== v85 no cookie icon + Tata cookie card + Tata burger (LILA 21:34) =====
+   1. Floating cookie icon REMOVED (JS no longer creates it; CSS kills any
+      leftover). Settings live in footer "Cookie Preferences" link.
+   2. Cookie popup = Tata dark rounded card, all widths.
+   3. Burger middle line SHORTER, right-aligned (Tata screenshot),
+      reversing v81 equal-lines. X arms unchanged symmetric. */
+html body .cookie-fab{display:none !important}
+html body .cookie-bar{left:14px !important;right:14px !important;bottom:14px !important;
+ width:auto !important;max-width:560px;margin:0 auto;background:#211b18 !important;
+ border-radius:24px !important;padding:30px 28px 28px !important;color:#fff !important;
+ box-shadow:0 24px 60px rgba(0,0,0,.35) !important;z-index:130 !important}
+html body .cookie-art{display:none !important}
+html body .cookie-txt p{color:rgba(255,255,255,.9) !important;font-size:16px !important;line-height:1.55 !important;margin:0 !important}
+html body .cookie-txt b{display:block;color:#fff !important;font-size:27px !important;
+ font-weight:700 !important;line-height:1.2;margin:0 0 12px !important;padding-right:36px}
+html body .cookie-pol{color:#fff !important;text-decoration:underline !important;
+ font-style:italic !important;font-weight:500 !important}
+html body .cookie-x{position:absolute !important;top:18px !important;right:18px !important;
+ width:36px !important;height:36px !important;font-size:26px !important;line-height:1 !important;
+ color:#fff !important;background:none !important;border:0 !important;cursor:pointer;z-index:2}
+html body .cookie-pref-btn{display:none !important}
+html body .cookie-btns{display:flex !important;flex-direction:column !important;
+ gap:14px !important;margin-top:26px !important}
+html body .cookie-btns .cookie-no{order:1;width:100% !important;background:transparent !important;
+ color:#fff !important;border:1.5px solid rgba(255,255,255,.65) !important;border-radius:999px !important;
+ padding:15px 22px !important;font-size:16px !important;font-weight:600 !important;cursor:pointer}
+html body .cookie-btns .cookie-no:hover{border-color:#fff !important;color:#fff !important}
+html body .cookie-btns .cookie-ok-btn{order:2;width:100% !important;
+ background:linear-gradient(90deg,#e01a2b,#a12b6d 60%,#7b3a8c) !important;color:#fff !important;
+ border:0 !important;border-radius:999px !important;padding:16px 22px !important;
+ font-size:16px !important;font-weight:700 !important;cursor:pointer}
+html body .cookie-btns .cookie-no::before,html body .cookie-btns .cookie-ok-btn::before{display:none !important;content:none !important}
+@media(min-width:769px){html body .cookie-bar{left:auto !important;right:26px !important;bottom:26px !important;width:430px !important;margin:0}}
+/* burger: middle line shorter, right edge aligned with top/bottom */
+html body .hdr .burger i.mid,html body .hdr .burger:hover i.mid,
+html body .hdr .burger:focus-visible i.mid{left:20px !important;width:18px !important}
+@media(max-width:768px){
+ html body .hdr .burger i.mid,html body .hdr .burger:hover i.mid,
+ html body .hdr .burger:focus-visible i.mid{left:18px !important;width:17px !important}
+ html body .cookie-bar{padding:26px 22px 24px !important}
+ html body .cookie-txt b{font-size:21.5px !important;white-space:nowrap}
+}

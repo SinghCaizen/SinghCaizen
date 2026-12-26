@@ -307,7 +307,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         subject=f.querySelector('[name=subject]').value,
         msg=f.querySelector('[name=message]').value.trim();
     if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !msg){ st.className='fstatus err shake'; st.style.display='block'; st.textContent='Please fill your name, a valid email and your message.'; return; }
-    if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.className='fstatus err'; st.style.display='block'; st.textContent='Forms are off in your cookie settings. Turn on Forms in Cookie Preferences (cookie icon at the bottom), or write to us directly by email.'; if(window.__openPrefs)window.__openPrefs(); return; }
+    if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.className='fstatus err'; st.style.display='block'; st.textContent='Forms are off in your cookie settings. Turn on Forms in Cookie Preferences (footer link), or write to us directly by email.'; if(window.__openPrefs)window.__openPrefs(); return; }
     if(f.querySelector('[name=website]').value){ f.reset(); st.className='fstatus ok'; st.style.display='block'; st.textContent='Thank you — your message has been sent. We will reply as soon as we can.'; return; }
     st.className='fstatus'; st.style.display='block'; st.textContent='Sending…';
     if(btn){ btn.disabled=true; btn.style.opacity='.6'; btn.style.pointerEvents='none'; }
@@ -333,7 +333,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     var em=(input.value||'').trim().toLowerCase();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ st.textContent='Please enter a valid email address.'; return; }
     if(reg().indexOf(em)>-1){ st.textContent='This email is already on the list — you are already registered.'; return; }
-    if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.textContent='Forms are off in your cookie settings — turn on Forms in Cookie Preferences (cookie icon at the bottom) to subscribe.'; if(window.__openPrefs)window.__openPrefs(); return; }
+    if(window.__scFormsAllowed && !window.__scFormsAllowed()){ st.textContent='Forms are off in your cookie settings — turn on Forms in Cookie Preferences (footer link) to subscribe.'; if(window.__openPrefs)window.__openPrefs(); return; }
     st.textContent='Joining…';
     var fd=new FormData(); fd.append('EMAIL', em); fd.append('locale','en'); fd.append('email_address_check','');
     // Brevo is called with mode:'no-cors', so the actual response can never be read back.
@@ -380,11 +380,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   function closePrefs(){ if(!pov.classList.contains('show'))return; pov.classList.remove('show');
     document.body.style.overflow=''; document.body.style.paddingRight='';
     window.scrollTo(0,savedY); if(bar)bar.classList.remove('bar-hide');
-    ckIcon.blur(); }
+ }
   pov.addEventListener('click',function(e){ if(e.target===pov)closePrefs(); });
   pov.querySelector('.pref-x').addEventListener('click',closePrefs);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape')closePrefs(); });
-  function savePrefs(choice){ var fab=document.querySelector('.cookie-fab'); if(fab)fab.style.display=''; try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
+  function savePrefs(choice){ try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
   function prefStatus(){ var el=pov.querySelector('.pref-status'); if(!el)return; var ch=null; try{ ch=localStorage.getItem('sc-cookie-choice'); }catch(e){} el.textContent=ch?('Your saved choice: '+(ch==='accepted'?'Accept all (Forms on)':ch==='rejected'?'Reject all (Forms off)':'Custom settings')+'. You can change it below — it takes effect immediately.'):'You have not saved a choice yet. Forms stay off until you accept.'; }
   var _openPrefs=openPrefs; openPrefs=function(){ _openPrefs(); prefStatus(); }; window.__openPrefs=openPrefs;
   pov.querySelector('.pref-reject').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); closePrefs(); hideBar(); renderCats(); renderPane(); });
@@ -394,12 +394,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 
   var bar=null;
   function hideBar(){ if(bar){ bar.classList.remove('show'); var b=bar; setTimeout(function(){ b.remove(); },650); bar=null; } }
-  var COOKIE_SVG='<svg viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="ck-bite-t"><rect width="48" height="48" fill="#fff"/><circle cx="40" cy="9" r="9" fill="#000"/><circle cx="33" cy="5" r="6" fill="#000"/></mask></defs><g mask="url(#ck-bite-t)"><circle cx="23" cy="25" r="18" fill="#c8102e"/><circle cx="16" cy="19" r="2.6" fill="#ffe3e8"/><circle cx="27" cy="15" r="2.2" fill="#ffe3e8"/><circle cx="31" cy="27" r="2.8" fill="#ffe3e8"/><circle cx="19" cy="31" r="2.4" fill="#ffe3e8"/><circle cx="24" cy="23" r="1.9" fill="#ffe3e8"/><circle cx="13" cy="27" r="1.7" fill="#ffe3e8"/></g></svg>';
-  var ckIcon=document.createElement('button');
-  ckIcon.type='button'; ckIcon.className='cookie-fab'; ckIcon.title='Cookie Preferences';
-  ckIcon.setAttribute('aria-label','Cookie Preferences'); ckIcon.innerHTML=COOKIE_SVG;
-  ckIcon.addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
-  document.body.appendChild(ckIcon);
+  (function(){ var pl=document.querySelector('footer a[href="privacy.html"], footer a[href$="/privacy.html"]');
+    if(pl&&pl.parentNode){ var sep=document.createTextNode(' · '); var cl=document.createElement('a');
+      cl.href='#'; cl.textContent='Cookie Preferences'; cl.className='foot-cookie-link';
+      cl.addEventListener('click',function(e){ e.preventDefault(); openPrefs(); });
+      pl.parentNode.insertBefore(cl,pl.nextSibling); pl.parentNode.insertBefore(sep,cl); } })();
   var ckForce=location.search.indexOf('ckbar')>-1;
   try{ if(ckForce||!localStorage.getItem('sc-cookie-choice')){
     bar=document.createElement('div'); bar.className='cookie-bar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie notice');
@@ -409,7 +408,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     bar.querySelector('.cookie-ok').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); hideBar(); });
     bar.querySelector('.cookie-rej').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
     bar.querySelector('.cookie-pref').addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
-    bar.querySelector('.cookie-x').addEventListener('click',function(){ hideBar(); });
+    bar.querySelector('.cookie-x').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
   } }catch(e){}
 })();
 
