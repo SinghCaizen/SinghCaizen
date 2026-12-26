@@ -2509,3 +2509,32 @@ body.menu-open .hdr.scrolled .hdr-socials{gap:2px}
 .hero-home .hero-sub{width:100%!important;flex:0 0 100%!important}
 .hero-home .hero-sub{max-width:none!important;box-sizing:border-box;padding-right:calc(100% - 560px)}
 @media(max-width:700px){.hero-home .hero-sub{padding-right:0}}
+
+/* ===== v71 header Tata scale (user screenshot: icons/logo too big) =====
+   Same size in top / pill / menu-open so nothing jumps. */
+@media(min-width:769px){.hdr .logo-txt{font-size:20px !important}}
+.hdr .hdr-icon,.hdr .hdr-socials a,.hdr .burger,.hdr .person-link{width:44px !important;height:44px !important}
+.hdr .hdr-icon svg{width:20px !important;height:20px !important;stroke-width:2.1 !important}
+.hdr .share-btn svg{width:19px !important;height:19px !important}
+.hdr .person-link svg{width:20px !important;height:20px !important}
+.hdr .hdr-socials{gap:2px !important}
+.hdr .hdr-socials a[aria-label*="Instagram"] svg{width:18px !important;height:20.5px !important}
+.hdr .hdr-socials a[aria-label*="Facebook"] svg{width:12.5px !important;height:20px !important}
+.hdr .hdr-socials a[aria-label*="LinkedIn"] svg{width:18.5px !important;height:21px !important}
+.hdr .hdr-socials a[aria-label*="on X"] svg{width:18px !important;height:18px !important}
+.hdr .hdr-socials a[aria-label*="YouTube"] svg{width:23px !important;height:20.5px !important}
+.hdr .hdr-socials a[aria-label*="Threads"] svg{width:20px !important;height:20px !important}
+.hdr .hdr-div{height:24px !important;margin:0 12px !important}
+body.menu-open .hdr .hdr-div,body.search-open .hdr .hdr-div{height:24px !important;margin:0 12px !important}
+.hdr .hdr-icon::before,.hdr .hdr-socials a::before,.hdr .burger::before,.hdr .person-link::before{width:40px !important;height:40px !important;margin:-20px 0 0 -20px !important}
+.hdr .burger i{left:9px !important;width:26px !important;height:2px !important;border-radius:2px !important}
+.hdr .burger i:nth-child(1){top:16px !important}
+.hdr .burger i.mid{top:21px !important}
+.hdr .burger i:nth-child(3){top:26px !important}
+.hdr .burger:hover i.mid,.hdr .burger:focus-visible i.mid{width:16px !important;margin-left:10px !important}
+body.menu-open .hdr .burger i:nth-child(1),body.menu-open .hdr .burger:hover i:nth-child(1),body.menu-open .hdr .burger:focus-visible i:nth-child(1){left:6px !important;width:32px !important;transform:translateY(5px) rotate(45deg) !important}
+body.menu-open .hdr .burger i.mid,body.menu-open .hdr .burger:hover i.mid,body.menu-open .hdr .burger:focus-visible i.mid{left:9px !important;width:0 !important;margin-left:13px !important;transform:none !important}
+body.menu-open .hdr .burger i:nth-child(3),body.menu-open .hdr .burger:hover i:nth-child(3),body.menu-open .hdr .burger:focus-visible i:nth-child(3){left:6px !important;width:32px !important;transform:translateY(-5px) rotate(-45deg) !important}
+body.menu-closing .hdr .burger i:nth-child(1),body.menu-closing .hdr .burger i:nth-child(3){left:9px !important;width:26px !important;transform:none !important}
+body.menu-closing .hdr .burger i.mid{left:9px !important;width:26px !important;margin-left:0 !important;transform:none !important}
+@media(max-width:768px){.hdr .logo-txt{font-size:16.5px !important}.hdr .burger i{left:9px !important}}
