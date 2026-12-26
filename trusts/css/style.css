@@ -1985,3 +1985,44 @@ body.menu-open .burger:hover i,body.menu-open .burger:focus-visible i{background
 @media(prefers-reduced-motion:reduce){
  .hdr-icon::before,.hdr-socials a::before,.burger::before,.menu-x::before,.search-x::before{
   transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease}}
+
+/* ===== v59 adaptive header (Tata: colour follows section) ===== */
+.hdr{transition:transform .42s cubic-bezier(.22,1,.36,1),color .45s ease,background-color .45s ease !important}
+.hdr .logo,.hdr-icon,.hdr-socials a,.burger{transition:color .45s ease}
+.hdr-div{transition:background-color .45s ease,opacity .3s ease}
+body.hdr-on-light .hdr:not(.scrolled){color:#111}
+body.hdr-on-light .hdr:not(.scrolled) .hdr-div{background:rgba(17,17,17,.28) !important}
+body.hdr-on-light .hdr:not(.scrolled)::before{opacity:0}
+body.hdr-on-dark .hdr:not(.scrolled){color:#fff}
+body.hdr-on-light .hdr.scrolled{background:rgba(242,242,242,.58) !important;color:#111;
+ -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+body.hdr-on-light .hdr.scrolled .hdr-div{background:rgba(17,17,17,.25) !important}
+body.hdr-on-dark .hdr.scrolled{background:rgba(32,32,32,.52) !important;color:#fff}
+body.hdr-on-dark .hdr.scrolled .hdr-div{background:rgba(255,255,255,.38) !important}
+body.menu-open .hdr,body.search-open .hdr{color:#111}
+/* ===== v59 hero side leaf/teardrop notches (Tata), bottom circles gone ===== */
+.notch{top:50% !important;bottom:auto !important;width:36px !important;height:92px !important;
+ background:#fff !important;color:#111 !important;transform:translateY(-50%) !important;
+ display:flex;align-items:center;justify-content:center;z-index:5;
+ transition:width .35s cubic-bezier(.22,1,.36,1),background-color .3s ease,color .3s ease !important}
+.notch-prev{left:60px !important;right:auto !important;border-radius:0 36px 36px 0/0 46px 46px 0 !important}
+.notch-next{right:60px !important;left:auto !important;border-radius:36px 0 0 36px/46px 0 0 46px !important}
+.notch svg{width:17px;height:17px;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.notch:hover,.notch:focus-visible{width:47px !important;background:var(--red) !important;color:#fff !important}
+.notch-prev:hover svg,.notch-prev:focus-visible svg{transform:translateX(-3px)}
+.notch-next:hover svg,.notch-next:focus-visible svg{transform:translateX(3px)}
+@media(max-width:700px){
+ .notch{width:32px !important;height:78px !important}
+ .notch-prev{left:14px !important}.notch-next{right:14px !important}
+ .notch:hover,.notch:focus-visible{width:40px !important}
+}
+@media(prefers-reduced-motion:reduce){.notch{transition:width .35s ease,background-color .3s ease,color .3s ease !important}}
+body.hdr-on-light .hdr.scrolled .logo,body.hdr-on-light .hdr.scrolled .hdr-icon,
+body.hdr-on-light .hdr.scrolled .hdr-socials a,body.hdr-on-light .hdr.scrolled .burger{color:#111}
+body.hdr-on-light .hdr:not(.scrolled) .logo,body.hdr-on-light .hdr:not(.scrolled) .hdr-icon,
+body.hdr-on-light .hdr:not(.scrolled) .hdr-socials a,body.hdr-on-light .hdr:not(.scrolled) .burger{color:#111}
+body.hdr-on-dark .hdr .logo,body.hdr-on-dark .hdr .hdr-icon,
+body.hdr-on-dark .hdr .hdr-socials a,body.hdr-on-dark .hdr .burger{color:#fff}
+body.hdr-on-light .burger i{background:#111}
+body.hdr-on-dark .burger i{background:#fff}
+body.menu-open .burger i{background:#111}
