@@ -50,7 +50,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     burger.setAttribute('aria-expanded',open?'true':'false');
     if(open){ menu.classList.remove('closing'); menu.hidden=false;
       document.body.classList.add('menu-open'); document.body.style.overflow='hidden';
-      var act=menu.querySelector('.menu-top.act')||tops[0]; show(act.getAttribute('data-panel'));
+      show(tops[0].getAttribute('data-panel'));
       menu.focus({preventScroll:true}); paused=false; startCycle(); }
     else { stopCycle(); burger.blur();
       if(menu.hidden){ menu.hidden=true; document.body.classList.remove('menu-open'); document.body.style.overflow=''; return; }
@@ -343,7 +343,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   pov.addEventListener('click',function(e){ if(e.target===pov)closePrefs(); });
   pov.querySelector('.pref-x').addEventListener('click',closePrefs);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape')closePrefs(); });
-  function savePrefs(choice){ try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
+  function savePrefs(choice){ var fab=document.querySelector('.cookie-fab'); if(fab)fab.style.display='none'; try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
   function prefStatus(){ var el=pov.querySelector('.pref-status'); if(!el)return; var ch=null; try{ ch=localStorage.getItem('sc-cookie-choice'); }catch(e){} el.textContent=ch?('Your saved choice: '+(ch==='accepted'?'Accept all (Forms on)':ch==='rejected'?'Reject all (Forms off)':'Custom settings')+'. You can change it below — it takes effect immediately.'):'You have not saved a choice yet. Forms stay off until you accept.'; }
   var _openPrefs=openPrefs; openPrefs=function(){ _openPrefs(); prefStatus(); }; window.__openPrefs=openPrefs;
   pov.querySelector('.pref-reject').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); closePrefs(); hideBar(); renderCats(); renderPane(); });
@@ -358,7 +358,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   ckIcon.type='button'; ckIcon.className='cookie-fab'; ckIcon.title='Cookie Preferences';
   ckIcon.setAttribute('aria-label','Cookie Preferences'); ckIcon.innerHTML=COOKIE_SVG;
   ckIcon.addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
-  document.body.appendChild(ckIcon);
+  document.body.appendChild(ckIcon); try{ if(localStorage.getItem('sc-cookie-choice')) ckIcon.style.display='none'; }catch(e){}
   var ckForce=location.search.indexOf('ckbar')>-1;
   try{ if(ckForce||!localStorage.getItem('sc-cookie-choice')){
     bar=document.createElement('div'); bar.className='cookie-bar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie notice');

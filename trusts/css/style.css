@@ -1613,3 +1613,86 @@ body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
  html body .slide .hero-content{transition:opacity .4s ease,transform .4s ease !important}
  html body .menu-card .slot-menu{transition:transform .45s ease !important}
 }
+
+/* ===== v53 section-by-section audit fixes ===== */
+/* menu: no dead delay, visible close, soft stagger */
+@keyframes menudown{from{clip-path:inset(0 0 72% 0);transform:translateY(-8px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes menuup{from{clip-path:inset(0 0 0 0);opacity:1}to{clip-path:inset(0 0 88% 0);opacity:.35}}
+@keyframes cardrow{from{clip-path:inset(0 0 62% 0);opacity:.35}to{clip-path:inset(0 0 0 0);opacity:1}}
+.menu-panel:not([hidden]) .menu-card:nth-child(2){animation-delay:.04s}
+.menu-panel:not([hidden]) .menu-card:nth-child(3){animation-delay:.08s}
+.menu-panel:not([hidden]) .menu-card:nth-child(4){animation-delay:.12s}
+.menu-panel:not([hidden]) .menu-card:nth-child(5){animation-delay:.16s}
+/* 1 header */
+.logo-txt b{font-weight:800}
+.burger i{height:2px !important;width:26px}
+.burger{gap:6px}
+.person-link{background:none !important;border:0 !important;padding:0 !important;border-radius:50%}
+/* 2 hero */
+.hero::after{content:none !important}
+.hero-dots{display:none !important}
+.hero-content{display:flex;flex-direction:column;align-items:flex-start}
+.hero-content .hero-h{order:1}.hero-content .hero-arrow{order:2;margin:22px 0 4px}
+.hero-content .hero-sub{order:3}
+@media(min-width:1100px){.hero-home .hero-content{padding-left:215px}}
+.notch{width:34px;height:88px;background:#fff}
+.notch-prev{left:38px;border-radius:0 44px 44px 0}
+.notch-next{right:38px;border-radius:44px 0 0 44px}
+@media(max-width:700px){.notch-prev{left:14px}.notch-next{right:14px}.notch{width:30px;height:72px}}
+/* 3 menu */
+.menu-top .t{font-size:34px;line-height:1.08}
+.menu-top .s{white-space:normal;max-width:190px}
+.menu-rule{height:2px;background:#111}
+.menu-rule i{height:5px;background:#111;top:-1.5px}
+.slot-menu{aspect-ratio:16/10;height:auto}
+.menu-x{background:#c8102e !important;color:#fff !important;border-radius:50%;width:48px;height:48px}
+@media(max-width:700px){.menu-top .t{font-size:22px}}
+/* 4 search */
+.search-sheet{background:#f2f2f2 !important;color:#111}
+.search-x{color:#111 !important;opacity:1 !important;visibility:visible !important}
+.search-input{border-bottom:1px solid #bdbdbd !important;background:transparent !important;color:#111 !important}
+.search-input::placeholder{color:#8a8a8a}
+/* 5 featured */
+.feat .eyebrow{color:#8a8a8a}
+.feat-arr{color:#c8102e !important}
+.feat h3{font-size:26px}
+.feat::before,.story::before{z-index:2}
+.feat>*,.story>*{z-index:3}
+.feat>.slot-feat,.story>.slot-story{z-index:1}
+.feat:hover .eyebrow,.story:hover .eyebrow{color:#fff}
+/* 6 banner */
+.slot-banner .slot-tag{left:24px;bottom:20px;white-space:nowrap}
+.banner-band .pill-btn,.banner-in .pill-btn{background:#c8102e;color:#fff}
+.banner-in{display:flex;flex-direction:column;align-items:flex-start}
+/* 7 stories */
+.story{border:1px solid #e6e6e6;padding:26px}
+.story:hover{padding:26px}
+.ghost-wrap{position:relative}
+.ghost{z-index:0}
+.ghost-title{position:relative;z-index:1}
+/* 8 footprint */
+.stats-panel .stat b{color:#c8102e}
+.stat-ic{color:#c8102e}
+.footprint .sec-head::after,.stats-sec .sec-head::after{display:none}
+/* 9 voices */
+.voices{background:linear-gradient(100deg,#f7e3ea,#e9e4f5)}
+.voice-tabs button.act{border-bottom:3px solid #111}
+.voice-prev,.voice-next{display:none !important}
+.voice .v-name,.voice b{color:#c8102e}
+/* 10 footer */
+.foot-brand .logo-txt{font-size:26px}
+.foot-brand hr{border-top:2px solid #111;width:100%}
+.foot-tiles .foot-tile{min-height:150px}
+/* 11 cookie/backtop */
+.backtop{border:2px solid #9a9a9a;color:#111;background:#fff}
+/* 12 inner */
+.hero-inner{min-height:440px}
+.crumb-cur{background:#111;color:#fff;padding:4px 12px;border-right:4px solid #c8102e;text-transform:uppercase;letter-spacing:.06em}
+.crumb a{text-transform:none}
+@media(max-width:700px){.hero-inner{min-height:400px}.feat h3{font-size:24px}.story{padding:20px}.story:hover{padding:20px}}
+/* v53 screenshot round 2 */
+.notch-prev{left:58px}.notch-next{right:58px}
+@media(max-width:700px){.notch-prev{left:14px}.notch-next{right:14px}}
+.slot-banner .slot-tag{left:auto;right:24px;top:20px;bottom:auto;color:rgba(255,255,255,.75)}
+.voice-tabs button::after{display:none !important}
+.section:has(.stats-panel) .ghost-wrap::after{display:none}
