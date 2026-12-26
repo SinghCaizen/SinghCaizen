@@ -3310,3 +3310,71 @@ body.menu-leaving .menu .m-socials{animation:none !important}
  html body .menu.closing .m-sec,html body .menu.closing .m-socials{
   animation:mitemout .38s cubic-bezier(.65,0,.35,1) both !important}
 }
+
+/* ===== v89 burger geometry + hidden top-jump (LILA 22:24) =====
+   Root cause distorted burger: old hover rule margin-left:10px on
+   .mid survived; v85 moved mid left:18, tap-hover added margin ->
+   mid started at 28, ended past button edge. Fix: margin-left:0 and
+   fixed left/width in EVERY state incl hover/focus/active/tap.
+   Phone btn44: lines left9 w26 (right35), mid left18 w17 (right35),
+   tops 14/21/28 even 7px rhythm, 2px thin. Desktop btn48: left10
+   w28 (right38), mid left20 w18 (right38), tops 17/23/29.
+   Transitions: transform/opacity/background ONLY (no width/left/
+   margin animation ever). X symmetric about button centre. */
+html body .hdr .burger i,html body .hdr .burger:hover i,
+html body .hdr .burger:focus i,html body .hdr .burger:focus-visible i,
+html body .hdr .burger:active i,html body.menu-open .hdr .burger i,
+html body.menu-open .hdr .burger:hover i,html body.menu-closing .hdr .burger i,
+html body.burger-settle .hdr .burger i,html body.burger-settle .hdr .burger:hover i{
+ left:10px !important;width:28px !important;height:2px !important;
+ margin:0 !important;transform-origin:50% 50% !important;
+ transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .22s ease,background .25s ease !important}
+html body .hdr .burger i.mid,html body .hdr .burger:hover i.mid,
+html body .hdr .burger:focus i.mid,html body .hdr .burger:focus-visible i.mid,
+html body .hdr .burger:active i.mid,html body.menu-closing .hdr .burger i.mid,
+html body.burger-settle .hdr .burger i.mid,html body.burger-settle .hdr .burger:hover i.mid{
+ left:20px !important;width:18px !important;margin:0 !important}
+html body .hdr .burger i:nth-child(1){top:17px !important}
+html body .hdr .burger i.mid{top:23px !important}
+html body .hdr .burger i:nth-child(3){top:29px !important}
+html body:not(.menu-open) .hdr .burger i:nth-child(1),
+html body.menu-closing .hdr .burger i:nth-child(1){transform:none !important;opacity:1 !important}
+html body:not(.menu-open) .hdr .burger i.mid,
+html body.menu-closing .hdr .burger i.mid{transform:none !important;opacity:1 !important}
+html body:not(.menu-open) .hdr .burger i:nth-child(3),
+html body.menu-closing .hdr .burger i:nth-child(3){transform:none !important;opacity:1 !important}
+html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(1){
+ left:10px !important;width:28px !important;transform:translateY(6px) rotate(45deg) !important;opacity:1 !important}
+html body.menu-open:not(.menu-closing) .hdr .burger i.mid{
+ left:20px !important;width:18px !important;transform:scaleX(0) !important;opacity:0 !important}
+html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(3){
+ left:10px !important;width:28px !important;transform:translateY(-6px) rotate(-45deg) !important;opacity:1 !important}
+@media(max-width:768px){
+ html body .hdr .burger i,html body .hdr .burger:hover i,
+ html body .hdr .burger:focus i,html body .hdr .burger:focus-visible i,
+ html body .hdr .burger:active i,html body.menu-open .hdr .burger i,
+ html body.menu-open .hdr .burger:hover i,
+ html body.menu-closing .hdr .burger i,html body.burger-settle .hdr .burger i,
+ html body.burger-settle .hdr .burger:hover i{
+  left:9px !important;width:26px !important;margin:0 !important}
+ html body .hdr .burger i.mid,html body .hdr .burger:hover i.mid,
+ html body .hdr .burger:focus i.mid,html body .hdr .burger:focus-visible i.mid,
+ html body .hdr .burger:active i.mid,html body.menu-closing .hdr .burger i.mid,
+ html body.burger-settle .hdr .burger i.mid,
+ html body.burger-settle .hdr .burger:hover i.mid{
+  left:18px !important;width:17px !important;margin:0 !important}
+ html body .hdr .burger i:nth-child(1){top:14px !important}
+ html body .hdr .burger i.mid{top:21px !important}
+ html body .hdr .burger i:nth-child(3){top:28px !important}
+ html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(1){
+  left:9px !important;width:26px !important;transform:translateY(7px) rotate(45deg) !important}
+ html body.menu-open:not(.menu-closing) .hdr .burger i.mid{
+  left:18px !important;width:17px !important}
+ html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(3){
+  left:9px !important;width:26px !important;transform:translateY(-7px) rotate(-45deg) !important}
+}
+/* menu close: NO clip travel revealing page. Panel stays fully opaque
+   covering screen while JS jumps to top, then fades out in place. */
+html body .menu.closing{animation:menufadeout .45s cubic-bezier(.65,0,.35,1) forwards !important}
+@keyframes menufadeout{from{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+ to{opacity:0;clip-path:inset(0 0 0 0);transform:none}}

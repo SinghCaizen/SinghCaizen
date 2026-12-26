@@ -59,16 +59,23 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         frozen={top:hdr.style.top,left:hdr.style.left,right:hdr.style.right,height:hdr.style.height,padding:hdr.style.padding};
         hdr.style.top=cs.top; hdr.style.left=cs.left; hdr.style.right=cs.right;
         hdr.style.height=cs.height; hdr.style.padding=cs.padding; }
-      menu.classList.add('closing'); document.body.classList.add('menu-closing');
+      // v89: jump to top FIRST while panel still fully covers screen,
+      // wait two frames so jump paints hidden, THEN fade panel out.
+      // Zero visible page travel (Tata behaviour).
       if(toTop){ document.documentElement.style.scrollBehavior='auto';
+        document.body.style.overflow='';
         try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }
-        catch(e){ window.scrollTo(0,0); } }
+        catch(e){ window.scrollTo(0,0); }
+        document.body.style.overflow='hidden'; }
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      menu.classList.add('closing'); document.body.classList.add('menu-closing');
       setTimeout(function(){ menu.hidden=true; menu.classList.remove('closing');
         document.body.classList.remove('menu-open'); document.body.classList.remove('menu-closing');
         document.body.classList.add('burger-settle');
         document.body.style.overflow='';
         if(hdr&&frozen){ hdr.style.top=frozen.top; hdr.style.left=frozen.left; hdr.style.right=frozen.right;
-          hdr.style.height=frozen.height; hdr.style.padding=frozen.padding; } },480); } }
+          hdr.style.height=frozen.height; hdr.style.padding=frozen.padding; } },480);
+      }); }); } }
   burger.addEventListener('pointerleave',function(){document.body.classList.remove('burger-settle');});
   burger.addEventListener('click',function(){set(menu.hidden,true);});
   menu.querySelector('.menu-x').addEventListener('click',function(){set(false,true);});
