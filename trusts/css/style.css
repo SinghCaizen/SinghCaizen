@@ -3378,3 +3378,21 @@ html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(3){
 html body .menu.closing{animation:menufadeout .45s cubic-bezier(.65,0,.35,1) forwards !important}
 @keyframes menufadeout{from{opacity:1;clip-path:inset(0 0 0 0);transform:none}
  to{opacity:0;clip-path:inset(0 0 0 0);transform:none}}
+
+/* ===== v90 Tata menu panel form (LILA 22:26) =====
+   Tata phone menu: small gap below header where page peeks through,
+   panel does NOT cover full height (ends after socials), text
+   smaller/lighter. Ours was full-page white, bigger/bolder text. */
+@media(max-width:768px){
+ html body .menu{top:70px !important;bottom:auto !important;
+  height:auto !important;max-height:calc(100dvh - 82px) !important;
+  left:0 !important;right:0 !important;padding-top:0 !important;
+  border-radius:0 0 22px 22px !important;
+  box-shadow:0 30px 60px rgba(0,0,0,.18) !important;overflow-y:auto !important}
+ html body .m-acc{padding:18px 26px 30px !important}
+ html body .m-sec-btn{padding:21px 2px !important;font-size:20px !important;
+  font-weight:400 !important;letter-spacing:0 !important}
+ html body .m-sec:first-child .m-sec-btn{padding-top:21px !important}
+ html body .m-sub{padding:14px 2px !important;font-size:16.5px !important;font-weight:400 !important}
+ html body .m-socials{padding:28px 0 4px !important}
+}
