@@ -146,6 +146,17 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   var prev=document.querySelector('.notch-prev'), next=document.querySelector('.notch-next');
   if(prev) prev.addEventListener('click',function(){ go(i-1); restart(); });
   if(next) next.addEventListener('click',function(){ go(i+1); restart(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+    var t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
+    if(overlayOpen()) return;
+    go(i+(e.key==='ArrowRight'?1:-1)); restart();
+  });
+  if(hero){ var touchX=null,touchY=null;
+    hero.addEventListener('touchstart',function(e){ var t=e.changedTouches[0]; touchX=t.clientX; touchY=t.clientY; },{passive:true});
+    hero.addEventListener('touchend',function(e){ if(touchX===null) return; var t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY; touchX=touchY=null;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ go(i+(dx<0?1:-1)); restart(); } },{passive:true});
+  }
   if(hero){ hero.addEventListener('mouseenter',function(){setPaused(true);});
     hero.addEventListener('mouseleave',function(){setPaused(false); restart();});
     hero.addEventListener('focusin',function(){setPaused(true);});

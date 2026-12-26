@@ -2585,3 +2585,28 @@ body.menu-closing .hdr .burger:hover i,body.menu-closing .hdr .burger:focus-visi
 .hero-home .notch:hover,.hero-home .notch:focus-visible{width:41px !important}
 .hero-home .notch .leaf-shape{width:41px !important;height:132px !important}
 @media(max-width:700px){.hero-home .notch{width:32px !important;height:103px !important}.hero-home .notch:hover,.hero-home .notch:focus-visible{width:32px !important}.hero-home .notch .leaf-shape{width:32px !important;height:103px !important}}
+
+/* ===== v75 exact hero arrow tabs (user spec) ===== */
+.hero-home{--frame-x:75px;--frame-top:128px;--frame-bottom:72px}
+.hero-home .hero-frame{left:var(--frame-x)!important;right:var(--frame-x)!important;top:var(--frame-top)!important;bottom:var(--frame-bottom)!important;border:1px solid rgba(255,255,255,.4)!important;border-radius:40px!important;-webkit-mask-image:none!important;mask-image:none!important}
+.hero-home .notch{width:42px!important;height:140px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;clip-path:none!important;overflow:visible!important;transform:translateY(-50%)!important;transition:none!important}
+.hero-home .notch:hover,.hero-home .notch:focus-visible{width:42px!important;background:transparent!important;color:#000!important;transform:translateY(-50%)!important}
+.hero-home .notch-prev{left:var(--frame-x)!important;right:auto!important;top:calc(var(--frame-top) + (100% - var(--frame-top) - var(--frame-bottom)) * .23)!important}
+.hero-home .notch-next{right:var(--frame-x)!important;left:auto!important;top:calc(var(--frame-top) + (100% - var(--frame-top) - var(--frame-bottom)) * .66)!important}
+.hero-home .notch .leaf-shape{position:absolute!important;left:0!important;top:0!important;width:42px!important;height:140px!important;transform:none!important}
+.hero-home .notch-next .leaf-shape{transform:scaleX(-1)!important}
+.hero-home .notch svg.notch-chev{position:relative!important;z-index:1;width:10px!important;height:18px!important;transition:transform 250ms ease!important}
+.hero-home .notch-prev svg.notch-chev{transform:translateX(-5px)!important}
+.hero-home .notch-next svg.notch-chev{transform:translateX(5px)!important}
+.hero-home .notch-prev:hover svg.notch-chev,.hero-home .notch-prev:focus-visible svg.notch-chev{transform:translateX(-8px)!important}
+.hero-home .notch-next:hover svg.notch-chev,.hero-home .notch-next:focus-visible svg.notch-chev{transform:translateX(8px)!important}
+@media(max-width:767px){
+ .hero-home{--frame-x:16px;--frame-top:92px;--frame-bottom:54px}
+ .hero-home .hero-frame{border-radius:40px!important}
+ .hero-home .notch,.hero-home .notch:hover,.hero-home .notch:focus-visible{width:30px!important;height:100px!important}
+ .hero-home .notch .leaf-shape{width:30px!important;height:100px!important}
+ .hero-home .notch-prev svg.notch-chev{transform:translateX(1px)!important}
+ .hero-home .notch-next svg.notch-chev{transform:translateX(-1px)!important}
+ .hero-home .notch-prev:hover svg.notch-chev,.hero-home .notch-prev:focus-visible svg.notch-chev{transform:translateX(-2px)!important}
+ .hero-home .notch-next:hover svg.notch-chev,.hero-home .notch-next:focus-visible svg.notch-chev{transform:translateX(2px)!important}
+}
