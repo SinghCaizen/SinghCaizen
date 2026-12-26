@@ -2538,3 +2538,14 @@ body.menu-open .hdr .burger i:nth-child(3),body.menu-open .hdr .burger:hover i:n
 body.menu-closing .hdr .burger i:nth-child(1),body.menu-closing .hdr .burger i:nth-child(3){left:9px !important;width:26px !important;transform:none !important}
 body.menu-closing .hdr .burger i.mid{left:9px !important;width:26px !important;margin-left:0 !important;transform:none !important}
 @media(max-width:768px){.hdr .logo-txt{font-size:16.5px !important}.hdr .burger i{left:9px !important}}
+
+/* ===== v72 pill Tata: thinner, uniform grey, no dividers in pill ===== */
+.hdr.scrolled{top:12px !important;left:70px !important;right:70px !important;height:54px !important;padding:0 26px !important}
+body:not(.menu-open):not(.search-open) .hdr.scrolled{background:rgba(96,96,96,.52) !important;-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1)}
+.hdr.scrolled .hdr-div{display:none !important}
+body.menu-open .hdr.scrolled{top:12px !important;left:70px !important;right:70px !important;height:54px !important;padding:0 26px !important}
+body.menu-open .hdr.scrolled .hdr-div{display:none !important}
+body.menu-open .hdr.scrolled::after{left:26px !important;right:26px !important}
+.hdr.scrolled .logo-txt{font-size:19.5px !important}
+@media(max-width:1100px) and (min-width:769px){.hdr.scrolled,body.menu-open .hdr.scrolled{left:28px !important;right:28px !important}}
+@media(max-width:768px){.hdr.scrolled,body.menu-open .hdr.scrolled{top:10px !important;left:14px !important;right:14px !important;height:50px !important;padding:0 14px !important}.hdr.scrolled .logo-txt{font-size:16px !important}}
