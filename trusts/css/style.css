@@ -2241,3 +2241,63 @@ body.menu-open .hdr.scrolled::after{left:34px;right:34px;bottom:0}
 /* v63b: Threads was hidden in menu-open header, shifting every icon
    left of it by ~50px on open. Keep it visible so no icon moves. */
 body.menu-open .hdr .hdr-socials a[aria-label*="Threads"]{display:grid}
+
+/* ===== v64 thin elegant burger + light grey pill (Tata) =====
+   User screenshots: Tata hamburger lines thin/elegant, ours still thick;
+   Tata pill light grey, ours dark brown/black heavy. Burger 30x2px,
+   7px rhythm (Tata lines read longer+thinner, not short+fat); hover
+   middle shortens right-aligned; X morph same 2px weight. Pill light
+   grey frosted rgba(128,128,128,.58) blur, white text/icons, visible
+   over white, pink and dark sections alike. */
+.burger i{left:9px;width:30px;height:2px !important;border-radius:2px}
+.burger i:nth-child(1){top:16px}
+.burger i.mid{top:23px}
+.burger i:nth-child(3){top:30px}
+.burger:hover i.mid,.burger:focus-visible i.mid{width:18px;margin-left:12px}
+body.menu-open .burger i:nth-child(1),
+body.menu-open .burger:hover i:nth-child(1),
+body.menu-open .burger:focus-visible i:nth-child(1){
+ left:7px;width:34px;transform:translateY(7px) rotate(45deg)}
+body.menu-open .burger i.mid,
+body.menu-open .burger:hover i.mid,
+body.menu-open .burger:focus-visible i.mid{
+ left:9px;width:0;margin-left:15px;transform:none}
+body.menu-open .burger i:nth-child(3),
+body.menu-open .burger:hover i:nth-child(3),
+body.menu-open .burger:focus-visible i:nth-child(3){
+ left:7px;width:34px;transform:translateY(-7px) rotate(-45deg)}
+body.menu-closing .burger i:nth-child(1),
+body.menu-closing .burger:hover i:nth-child(1),
+body.menu-closing .burger i:nth-child(3),
+body.menu-closing .burger:hover i:nth-child(3){
+ left:9px;width:30px;transform:none}
+body.menu-closing .burger i.mid,body.menu-closing .burger:hover i.mid{
+ left:9px;width:30px;margin-left:0;transform:none}
+body:not(.menu-open):not(.search-open) .hdr.scrolled,
+body.hdr-on-light:not(.menu-open):not(.search-open) .hdr.scrolled,
+body.hdr-on-dark:not(.menu-open):not(.search-open) .hdr.scrolled{
+ background:rgba(128,128,128,.58) !important;color:#fff;
+ -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
+
+/* v64b hero leaf notch same-to-same Tata: tall 36x110 white leaf
+   straddling the frame border (frame line crosses the leaf), sharp
+   cusp pointing inward, chevron near the outer edge. Mirrored. */
+.notch{width:36px !important;height:110px !important;top:50% !important;bottom:auto !important;
+ background:#fff !important;color:#111 !important;border-radius:0 !important;padding:0 !important}
+.notch-prev{left:42px !important;right:auto !important;
+ clip-path:path('M0,0 Q33,28 36,55 Q33,82 0,110 Z')}
+.notch-next{right:42px !important;left:auto !important;
+ clip-path:path('M36,0 Q3,28 0,55 Q3,82 36,110 Z')}
+.notch svg{width:14px;height:14px}
+.notch-prev svg{transform:translateX(-8px)}
+.notch-next svg{transform:translateX(8px)}
+.notch:hover,.notch:focus-visible{width:36px !important;background:var(--red) !important;color:#fff !important}
+.notch-prev:hover,.notch-prev:focus-visible{transform:translateY(-50%) translateX(3px) !important}
+.notch-next:hover,.notch-next:focus-visible{transform:translateY(-50%) translateX(-3px) !important}
+.notch-prev:hover svg,.notch-prev:focus-visible svg{transform:translateX(-11px)}
+.notch-next:hover svg,.notch-next:focus-visible svg{transform:translateX(11px)}
+@media(max-width:700px){
+ .notch{width:30px !important;height:88px !important}
+ .notch-prev{left:2px !important;clip-path:path('M0,0 Q27,22 30,44 Q27,66 0,88 Z')}
+ .notch-next{right:2px !important;clip-path:path('M30,0 Q3,22 0,44 Q3,66 30,88 Z')}
+ .notch:hover,.notch:focus-visible{width:30px !important}}
