@@ -384,7 +384,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   pov.addEventListener('click',function(e){ if(e.target===pov)closePrefs(); });
   pov.querySelector('.pref-x').addEventListener('click',closePrefs);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape')closePrefs(); });
-  function savePrefs(choice){ var fab=document.querySelector('.cookie-fab'); if(fab)fab.style.display='none'; try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
+  function savePrefs(choice){ var fab=document.querySelector('.cookie-fab'); if(fab)fab.style.display=''; try{ localStorage.setItem('sc-cookie-prefs',JSON.stringify(prefs)); localStorage.setItem('sc-cookie-choice',choice); }catch(e){} }
   function prefStatus(){ var el=pov.querySelector('.pref-status'); if(!el)return; var ch=null; try{ ch=localStorage.getItem('sc-cookie-choice'); }catch(e){} el.textContent=ch?('Your saved choice: '+(ch==='accepted'?'Accept all (Forms on)':ch==='rejected'?'Reject all (Forms off)':'Custom settings')+'. You can change it below — it takes effect immediately.'):'You have not saved a choice yet. Forms stay off until you accept.'; }
   var _openPrefs=openPrefs; openPrefs=function(){ _openPrefs(); prefStatus(); }; window.__openPrefs=openPrefs;
   pov.querySelector('.pref-reject').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); closePrefs(); hideBar(); renderCats(); renderPane(); });
@@ -399,16 +399,17 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   ckIcon.type='button'; ckIcon.className='cookie-fab'; ckIcon.title='Cookie Preferences';
   ckIcon.setAttribute('aria-label','Cookie Preferences'); ckIcon.innerHTML=COOKIE_SVG;
   ckIcon.addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
-  document.body.appendChild(ckIcon); try{ if(localStorage.getItem('sc-cookie-choice')) ckIcon.style.display='none'; }catch(e){}
+  document.body.appendChild(ckIcon);
   var ckForce=location.search.indexOf('ckbar')>-1;
   try{ if(ckForce||!localStorage.getItem('sc-cookie-choice')){
     bar=document.createElement('div'); bar.className='cookie-bar'; bar.setAttribute('role','dialog'); bar.setAttribute('aria-label','Cookie notice');
-    bar.innerHTML='<div class="cookie-art" aria-hidden="true"><svg viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="30" cy="38" r="19"/><circle cx="23" cy="32" r="1.7" fill="currentColor" stroke="none"/><circle cx="35" cy="29" r="1.7" fill="currentColor" stroke="none"/><circle cx="38" cy="43" r="1.7" fill="currentColor" stroke="none"/><circle cx="25" cy="47" r="1.7" fill="currentColor" stroke="none"/><path d="M24 38h.01M33 38h.01"/><path d="M25 43c2 2 6 2 8 0"/><circle cx="63" cy="26" r="15"/><circle cx="57" cy="21" r="1.5" fill="currentColor" stroke="none"/><circle cx="68" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="70" cy="31" r="1.5" fill="currentColor" stroke="none"/><circle cx="59" cy="33" r="1.5" fill="currentColor" stroke="none"/><circle cx="80" cy="46" r="11"/><circle cx="76" cy="42" r="1.3" fill="currentColor" stroke="none"/><circle cx="84" cy="45" r="1.3" fill="currentColor" stroke="none"/><circle cx="78" cy="51" r="1.3" fill="currentColor" stroke="none"/></svg></div><div class="cookie-txt"><p><b>We use cookies</b>to give you a better experience. We store only your theme and the cookie choice you make here — no advertising or tracking cookies. By using our website you agree to <a class="cookie-pol" href="contact.html">our policies</a>.</p><button type="button" class="cookie-pref-btn cookie-pref"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4v6M5 14v6M12 4v3M12 11v9M19 4v9M19 17v3"/><circle cx="5" cy="12" r="2.2" fill="#fff"/><circle cx="12" cy="9" r="2.2" fill="#fff"/><circle cx="19" cy="15" r="2.2" fill="#fff"/></svg>Cookie settings</button></div><div class="cookie-btns"><button type="button" class="cookie-ok-btn cookie-ok">Accept all</button><button type="button" class="cookie-no cookie-rej">Reject</button></div>';
+    bar.innerHTML='<button type="button" class="cookie-x" aria-label="Close cookie notice">×</button><div class="cookie-art" aria-hidden="true"><svg viewBox="0 0 96 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="30" cy="38" r="19"/><circle cx="23" cy="32" r="1.7" fill="currentColor" stroke="none"/><circle cx="35" cy="29" r="1.7" fill="currentColor" stroke="none"/><circle cx="38" cy="43" r="1.7" fill="currentColor" stroke="none"/><circle cx="25" cy="47" r="1.7" fill="currentColor" stroke="none"/><path d="M24 38h.01M33 38h.01"/><path d="M25 43c2 2 6 2 8 0"/><circle cx="63" cy="26" r="15"/><circle cx="57" cy="21" r="1.5" fill="currentColor" stroke="none"/><circle cx="68" cy="19" r="1.5" fill="currentColor" stroke="none"/><circle cx="70" cy="31" r="1.5" fill="currentColor" stroke="none"/><circle cx="59" cy="33" r="1.5" fill="currentColor" stroke="none"/><circle cx="80" cy="46" r="11"/><circle cx="76" cy="42" r="1.3" fill="currentColor" stroke="none"/><circle cx="84" cy="45" r="1.3" fill="currentColor" stroke="none"/><circle cx="78" cy="51" r="1.3" fill="currentColor" stroke="none"/></svg></div><div class="cookie-txt"><p><b>This website uses cookies</b>We use cookies to improve your browsing experience. We store only your theme and the cookie choice you make here — no advertising or tracking cookies. For more information, please refer to our <a class="cookie-pol" href="privacy.html">Privacy Policy</a>.</p><button type="button" class="cookie-pref-btn cookie-pref"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 4v6M5 14v6M12 4v3M12 11v9M19 4v9M19 17v3"/><circle cx="5" cy="12" r="2.2" fill="#fff"/><circle cx="12" cy="9" r="2.2" fill="#fff"/><circle cx="19" cy="15" r="2.2" fill="#fff"/></svg>Cookie settings</button></div><div class="cookie-btns"><button type="button" class="cookie-no cookie-rej">Decline</button><button type="button" class="cookie-ok-btn cookie-ok">Accept</button></div>';
     document.body.appendChild(bar);
     setTimeout(function(){ if(bar)bar.classList.add('show'); },900);
     bar.querySelector('.cookie-ok').addEventListener('click',function(){ CATS.forEach(function(ct){ prefs[ct.id]=true; }); savePrefs('accepted'); hideBar(); });
     bar.querySelector('.cookie-rej').addEventListener('click',function(){ CATS.forEach(function(ct){ if(!ct.always)prefs[ct.id]=false; }); savePrefs('rejected'); hideBar(); });
     bar.querySelector('.cookie-pref').addEventListener('click',function(){ openPrefs(); if(bar)bar.classList.add('bar-hide'); });
+    bar.querySelector('.cookie-x').addEventListener('click',function(){ hideBar(); });
   } }catch(e){}
 })();
 
@@ -538,4 +539,68 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
       card.style.setProperty('--bx','50%'); card.style.setProperty('--by','50%');
       card.style.setProperty('--br',Math.ceil(Math.hypot(r.width/2,r.height/2))+'px'); });
   });
+})();
+
+// v80 phone menu: Tata-style accordion built from the existing menu DOM.
+// Desktop menu untouched; CSS shows .m-acc only at phone width.
+(function(){
+  var menu=document.getElementById('menu'); if(!menu||menu.querySelector('.m-acc')) return;
+  var tops=[].slice.call(menu.querySelectorAll('.menu-top'));
+  var panels=[].slice.call(menu.querySelectorAll('.menu-panel'));
+  if(!tops.length) return;
+  var acc=document.createElement('div'); acc.className='m-acc';
+  var CHEV='<svg class="m-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+  tops.forEach(function(t){
+    var key=t.getAttribute('data-panel');
+    var name=t.querySelector('.t').innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+    var sec=document.createElement('div'); sec.className='m-sec';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='m-sec-btn';
+    btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span></span>'+CHEV; btn.querySelector('span').textContent=name;
+    var subs=document.createElement('div'); subs.className='m-subs';
+    var panel=panels.filter(function(p){return p.getAttribute('data-panel')===key;})[0];
+    var seen={};
+    if(panel) panel.querySelectorAll('.menu-card').forEach(function(card){
+      var main=card.querySelector('.menu-card-t');
+      var subLinks=[].slice.call(card.querySelectorAll('.menu-sub'));
+      if(main&&!seen[main.getAttribute('href')+main.textContent]){
+        seen[main.getAttribute('href')+main.textContent]=1;
+        var a=document.createElement('a'); a.className='m-sub'; a.href=main.getAttribute('href');
+        a.innerHTML='<span></span>'+(subLinks.length?'<span class="m-plus" aria-hidden="true">+</span>':'');
+        a.querySelector('span').textContent=main.textContent.trim();
+        subs.appendChild(a);
+      }
+      subLinks.forEach(function(sl){
+        if(sl.tagName!=='A') return;
+        var txt=sl.textContent.replace(/^-\s*/,'').trim();
+        if(seen[sl.getAttribute('href')+txt]) return;
+        seen[sl.getAttribute('href')+txt]=1;
+        var a2=document.createElement('a'); a2.className='m-sub'; a2.href=sl.getAttribute('href');
+        a2.innerHTML='<span></span>'; a2.querySelector('span').textContent=txt;
+        subs.appendChild(a2);
+      });
+    });
+    btn.addEventListener('click',function(){
+      var open=sec.classList.contains('open');
+      acc.querySelectorAll('.m-sec.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.m-sec-btn').setAttribute('aria-expanded','false'); });
+      if(!open){ sec.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    });
+    sec.appendChild(btn); sec.appendChild(subs); acc.appendChild(sec);
+  });
+  var socials=document.createElement('div'); socials.className='m-socials';
+  var share=document.querySelector('.menu-cluster .share-btn');
+  if(share){ var sb=share.cloneNode(true); sb.classList.remove('share-btn');
+    sb.setAttribute('aria-label','Share this page');
+    sb.addEventListener('click',function(){ share.click(); });
+    socials.appendChild(sb); }
+  menu.querySelectorAll('.menu-cluster .hdr-socials a').forEach(function(a){
+    socials.appendChild(a.cloneNode(true)); });
+  acc.appendChild(socials);
+  menu.appendChild(acc);
+  acc.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      var x=menu.querySelector('.menu-x'); if(x&&a.getAttribute('href').indexOf('http')!==0) x.click();
+    }); });
 })();
