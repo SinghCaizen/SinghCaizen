@@ -1180,7 +1180,7 @@ details[open]>*:not(summary){animation:rise .45s var(--ease) both}
 .cform select{cursor:pointer}
 .fstatus{transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .fstatus.shake{animation:shake .45s var(--ease)}
-@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}45%{transform:translateX(4px)}70%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
 .contact-side a svg{transition:transform .25s var(--ease)}
 .contact-h{animation:rise .85s var(--ease) both}
 .fnews-form input{transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
@@ -1963,12 +1963,12 @@ body.menu-open .burger:hover i,body.menu-open .burger:focus-visible i{background
 .hdr-icon,.hdr-socials a,.burger,.menu-x,.search-x{width:48px;height:48px;flex:none;display:grid;place-items:center}
 .hdr-icon svg{width:20px;height:20px;stroke-width:2.2}
 .hdr-socials svg{fill:currentColor;display:block}
-.hdr-socials a[aria-label*="Instagram"] svg{width:18px;height:18px}
+.hdr-socials a[aria-label*="Instagram"] svg{width:24px;height:24px}
 .hdr-socials a[aria-label*="Facebook"] svg{width:12px;height:19px}
-.hdr-socials a[aria-label*="LinkedIn"] svg{width:18px;height:18px}
+.hdr-socials a[aria-label*="LinkedIn"] svg{width:24px;height:24px}
 .hdr-socials a[aria-label*="on X"] svg{width:16.5px;height:16.5px}
 .hdr-socials a[aria-label*="YouTube"] svg{width:21px;height:18.7px}
-.hdr-socials a[aria-label*="Threads"] svg{width:18px;height:18px}
+.hdr-socials a[aria-label*="Threads"] svg{width:24px;height:24px}
 .menu-x,.search-x{font-size:19px;line-height:1;transform:none !important}
 .menu-x:hover,.search-x:hover,.pref-x:hover{transform:none !important}
 .hdr-icon::before,.hdr-socials a::before,.burger::before,.menu-x::before,.search-x::before,.person-link::before{
@@ -2368,3 +2368,32 @@ body.menu-open .hdr.scrolled .hdr-socials{gap:2px}
  body.menu-open .hdr.scrolled .burger i:nth-child(1),
  body.menu-open .hdr.scrolled .burger i:nth-child(3){left:7px}
  body.menu-open .hdr.scrolled .burger i.mid{left:9px}}
+
+/* ===== v66 hero leaf arrow exact Tata shape =====
+   Measured from user Tata screenshot: leaf 41x125, flat edge ON the
+   frame line, S-curves (scooped near frame, bulging to a rounded
+   cusp at middle pointing inward). Real inline SVG path, no
+   border-radius/clip blob. Chevron centred in the leaf like Tata. */
+.notch{width:40px !important;height:124px !important;top:50% !important;
+ background:transparent !important;clip-path:none !important;
+ border-radius:0 !important;padding:0 !important;color:#111 !important;
+ display:flex !important;align-items:center;justify-content:center;border:0 !important;outline:none !important;box-shadow:none !important}
+.notch-prev{left:60px !important;right:auto !important;clip-path:none !important}
+.notch-next{right:60px !important;left:auto !important;clip-path:none !important}
+.notch .leaf-shape{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.notch .leaf-shape path{fill:#fff;transition:fill .3s ease}
+.notch svg:not(.leaf-shape){position:relative;z-index:1;width:24px;height:24px}
+.notch-prev svg:not(.leaf-shape){transform:translateX(-1px)}
+.notch-next svg:not(.leaf-shape){transform:translateX(1px)}
+.notch:hover,.notch:focus-visible{width:40px !important;background:transparent !important;color:#fff !important}
+.notch:hover .leaf-shape path,.notch:focus-visible .leaf-shape path{fill:var(--red)}
+.notch-prev:hover,.notch-prev:focus-visible{transform:translateY(-50%) translateX(3px) !important}
+.notch-next:hover,.notch-next:focus-visible{transform:translateY(-50%) translateX(-3px) !important}
+.notch-prev:hover svg:not(.leaf-shape),.notch-prev:focus-visible svg:not(.leaf-shape){transform:translateX(-4px)}
+.notch-next:hover svg:not(.leaf-shape),.notch-next:focus-visible svg:not(.leaf-shape){transform:translateX(4px)}
+@media(max-width:700px){
+ .notch{width:30px !important;height:92px !important}
+ .notch-prev{left:14px !important}
+ .notch-next{right:14px !important}
+ .notch:hover,.notch:focus-visible{width:30px !important}
+ .notch svg:not(.leaf-shape){width:13px;height:13px}}
