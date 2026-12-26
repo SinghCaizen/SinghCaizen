@@ -2041,3 +2041,95 @@ body.menu-open .burger i{background:#111}
 .feat>.slot-feat{z-index:1}
 @media(max-width:900px){.feat{height:520px}.feat>.slot-feat{height:210px}}
 @media(max-width:700px){.feat{height:500px;padding:26px 22px 0}.feat>.slot-feat{margin:auto -22px 0;height:200px}.feat h3{font-size:26px}}
+
+/* ===== v61 header/menu icons Tata optical size + continuous X morph =====
+   User screenshots: ours small/thin, X tiny, morph seemed to disappear;
+   Tata glyphs large/bold, visible dividers, filled person, X ~28px.
+   Buttons stay 48px; glyphs grow to 24-26px optical size. Burger lines
+   28x3; on open they lengthen to 38 while rotating so the finished X is
+   ~27px across, same 3px weight, never fading out. Middle line only
+   shrinks to the centre (opacity stays 1). Reverse on close. */
+@media(min-width:769px){.logo-txt{font-size:23px}}
+.hdr-icon,.hdr-socials a,.burger,.menu-x,.search-x{width:48px;height:48px;flex:none}
+.hdr-icon svg{width:26px;height:26px;stroke-width:2.5}
+.share-btn svg{width:25px;height:25px;stroke-width:2.4}
+.person-link svg{width:26px;height:26px;fill:currentColor;stroke:none}
+.hdr-socials{gap:4px}
+.hdr-socials a[aria-label*="Instagram"] svg{width:22px;height:25px}
+.hdr-socials a[aria-label*="Facebook"] svg{width:16px;height:25.5px}
+.hdr-socials a[aria-label*="LinkedIn"] svg{width:23.5px;height:26.8px}
+.hdr-socials a[aria-label*="on X"] svg{width:23px;height:23px}
+.hdr-socials a[aria-label*="YouTube"] svg{width:29px;height:25.8px}
+.hdr-socials a[aria-label*="Threads"] svg{width:25px;height:25px}
+.hdr-div{width:1.5px;height:36px;margin:0 18px;flex:none}
+body.menu-open .hdr .hdr-div,body.search-open .hdr .hdr-div,.menu-cluster .hdr-div{
+ background:rgba(17,17,17,.34) !important;height:36px;margin:0 18px}
+.hdr.scrolled .hdr-div{height:36px;margin:0 18px}
+.menu-x,.search-x{font-size:28px;font-weight:400;line-height:1}
+.burger{position:relative}
+.burger i{position:absolute;left:10px;width:28px;height:3px !important;border-radius:3px;
+ opacity:1 !important;margin-left:0;transform-origin:center;
+ transition:transform .48s cubic-bezier(.4,.15,.3,1),width .48s cubic-bezier(.4,.15,.3,1),
+ left .48s cubic-bezier(.4,.15,.3,1),margin-left .48s cubic-bezier(.4,.15,.3,1),
+ background .25s ease !important}
+.burger i:nth-child(1){top:15px}
+.burger i.mid{top:22.5px}
+.burger i:nth-child(3){top:30px}
+.burger:hover i.mid,.burger:focus-visible i.mid{width:17px;margin-left:11px;opacity:1 !important}
+body.menu-open .burger i:nth-child(1),
+body.menu-open .burger:hover i:nth-child(1),
+body.menu-open .burger:focus-visible i:nth-child(1){
+ left:5px;width:38px;opacity:1 !important;transform:translateY(7.5px) rotate(45deg)}
+body.menu-open .burger i.mid,
+body.menu-open .burger:hover i.mid,
+body.menu-open .burger:focus-visible i.mid{
+ left:10px;width:0;margin-left:14px;opacity:1 !important;transform:none}
+body.menu-open .burger i:nth-child(3),
+body.menu-open .burger:hover i:nth-child(3),
+body.menu-open .burger:focus-visible i:nth-child(3){
+ left:5px;width:38px;opacity:1 !important;transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:1100px) and (min-width:769px){
+ .hdr{padding:0 32px}.hdr-div{margin:0 10px}
+ body.menu-open .hdr .hdr-div,.menu-cluster .hdr-div{margin:0 10px}
+ .hdr-socials{gap:0}.logo-txt{font-size:20px}}
+@media(prefers-reduced-motion:reduce){
+ .burger i{transition:transform .48s cubic-bezier(.4,.15,.3,1),width .48s cubic-bezier(.4,.15,.3,1),
+ left .48s cubic-bezier(.4,.15,.3,1),margin-left .48s cubic-bezier(.4,.15,.3,1),
+ background .25s ease !important}}
+
+/* v61 root cause: .menu z110 sat above .hdr z90, so the morphing burger
+   was hidden under the menu and a separate tiny menu-x showed instead.
+   Tata keeps the same header above the menu. Same header, same button. */
+body.menu-open .hdr{z-index:130;top:0;left:0;right:0;height:70px;
+ padding:0 90px 0 85px;border-radius:0;background:transparent !important;
+ -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:#111}
+body.menu-open .hdr::before{opacity:0 !important}
+body.menu-open .hdr::after{content:"";position:absolute;left:85px;right:90px;bottom:0;
+ height:1px;background:#d9d9d9;pointer-events:none}
+body.menu-open .menu-head{visibility:hidden}
+body.menu-open .hdr .logo,body.menu-open .hdr .hdr-icon,
+body.menu-open .hdr .hdr-socials a,body.menu-open .hdr .burger{color:#111}
+body.menu-closing .burger i:nth-child(1),
+body.menu-closing .burger:hover i:nth-child(1){
+ left:10px;width:28px;transform:none;opacity:1 !important}
+body.menu-closing .burger i.mid,body.menu-closing .burger:hover i.mid{
+ left:10px;width:28px;margin-left:0;transform:none;opacity:1 !important}
+body.menu-closing .burger i:nth-child(3),
+body.menu-closing .burger:hover i:nth-child(3){
+ left:10px;width:28px;transform:none;opacity:1 !important}
+@media(max-width:1100px) and (min-width:769px){
+ body.menu-open .hdr{padding:0 32px}
+ body.menu-open .hdr::after{left:32px;right:32px}}
+@media(max-width:768px){
+ body.menu-open .hdr{height:64px;padding:0 16px}
+ body.menu-open .hdr::after{left:16px;right:16px}}
+
+/* menu-open header colour flips instantly (white-on-white fade looked
+   like icons disappearing); only the burger lines keep morphing */
+body.menu-open .hdr,body.menu-open .hdr .logo,body.menu-open .hdr .hdr-icon,
+body.menu-open .hdr .hdr-socials a,body.menu-open .hdr .burger{
+ transition:transform .42s cubic-bezier(.22,1,.36,1),color 0s,background-color 0s !important}
+body.menu-open .burger i{
+ transition:transform .48s cubic-bezier(.4,.15,.3,1),width .48s cubic-bezier(.4,.15,.3,1),
+ left .48s cubic-bezier(.4,.15,.3,1),margin-left .48s cubic-bezier(.4,.15,.3,1),
+ background 0s !important}
