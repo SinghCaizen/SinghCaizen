@@ -2133,3 +2133,65 @@ body.menu-open .burger i{
  transition:transform .48s cubic-bezier(.4,.15,.3,1),width .48s cubic-bezier(.4,.15,.3,1),
  left .48s cubic-bezier(.4,.15,.3,1),margin-left .48s cubic-bezier(.4,.15,.3,1),
  background 0s !important}
+
+/* ===== v62 pill ALWAYS grey frosted (Tata), burger lines thinner =====
+   User screenshots: over pink/white sections our pill turned white with
+   black text (v59 adaptive light pill) and vanished into the page; Tata
+   pill stays grey frosted translucent with white logo/icons over white,
+   cards, anything. Adaptive light pill removed: scrolled pill is always
+   dark-grey frosted, white text/icons/dividers, whatever section is
+   behind it. Transparent header at top over hero stays white. Menu /
+   search open stays black on white. Burger lines back to Tata weight:
+   26px long, 2.5px thick (v61 28x3 read fat); X morph keeps the same
+   2.5px weight, ~25px across, never fat. */
+body:not(.menu-open):not(.search-open) .hdr{color:#fff}
+body:not(.menu-open):not(.search-open) .hdr .logo,
+body:not(.menu-open):not(.search-open) .hdr .hdr-icon,
+body:not(.menu-open):not(.search-open) .hdr .hdr-socials a,
+body:not(.menu-open):not(.search-open) .hdr .burger{color:#fff}
+body:not(.menu-open):not(.search-open) .hdr.scrolled,
+body.hdr-on-light:not(.menu-open):not(.search-open) .hdr.scrolled,
+body.hdr-on-dark:not(.menu-open):not(.search-open) .hdr.scrolled{
+ background:rgba(56,56,56,.55) !important;color:#fff;
+ -webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25)}
+body:not(.menu-open):not(.search-open) .hdr .hdr-div,
+body:not(.menu-open):not(.search-open) .hdr.scrolled .hdr-div{
+ background:rgba(255,255,255,.42) !important}
+body:not(.menu-open):not(.search-open) .burger i{background:#fff}
+body:not(.menu-open):not(.search-open) .burger:hover i,
+body:not(.menu-open):not(.search-open) .burger:focus-visible i{background:#fff}
+/* menu / search open: black on white, no grey pill */
+body.menu-open .hdr,body.search-open .hdr{color:#111}
+body.search-open .hdr.scrolled{background:transparent !important;color:#111;
+ -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+body.search-open .hdr .logo,body.search-open .hdr .hdr-icon,
+body.search-open .hdr .hdr-socials a,body.search-open .hdr .burger{color:#111}
+body.search-open .hdr .hdr-div{background:rgba(17,17,17,.3) !important}
+body.menu-open .burger i,body.search-open .burger i{background:#111}
+body.menu-open .burger:hover i,body.menu-open .burger:focus-visible i,
+body.search-open .burger:hover i,body.search-open .burger:focus-visible i{background:#fff}
+/* burger: Tata weight 26 x 2.5, X same weight ~25 across */
+.burger i{left:11px;width:26px;height:2.5px !important;border-radius:2.5px}
+.burger i:nth-child(1){top:16px}
+.burger i.mid{top:22.75px}
+.burger i:nth-child(3){top:29.5px}
+.burger:hover i.mid,.burger:focus-visible i.mid{width:16px;margin-left:10px}
+body.menu-open .burger i:nth-child(1),
+body.menu-open .burger:hover i:nth-child(1),
+body.menu-open .burger:focus-visible i:nth-child(1){
+ left:6px;width:36px;transform:translateY(6.75px) rotate(45deg)}
+body.menu-open .burger i.mid,
+body.menu-open .burger:hover i.mid,
+body.menu-open .burger:focus-visible i.mid{
+ left:11px;width:0;margin-left:13px;transform:none}
+body.menu-open .burger i:nth-child(3),
+body.menu-open .burger:hover i:nth-child(3),
+body.menu-open .burger:focus-visible i:nth-child(3){
+ left:6px;width:36px;transform:translateY(-6.75px) rotate(-45deg)}
+body.menu-closing .burger i:nth-child(1),
+body.menu-closing .burger:hover i:nth-child(1),
+body.menu-closing .burger i:nth-child(3),
+body.menu-closing .burger:hover i:nth-child(3){
+ left:11px;width:26px;transform:none}
+body.menu-closing .burger i.mid,body.menu-closing .burger:hover i.mid{
+ left:11px;width:26px;margin-left:0;transform:none}

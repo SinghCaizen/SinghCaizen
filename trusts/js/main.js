@@ -499,23 +499,3 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
       card.style.setProperty('--br',Math.ceil(Math.hypot(r.width/2,r.height/2))+'px'); });
   });
 })();
-
-// Adaptive header: colour follows section under header (Tata)
-(function(){
-  var DARK='.hero,.hero-inner,.banner-band,footer,.foot,.slot-banner';
-  var ticking=false;
-  function check(){
-    ticking=false;
-    var y=42, dark=false;
-    document.querySelectorAll(DARK).forEach(function(el){
-      var r=el.getBoundingClientRect();
-      if(r.top<=y && r.bottom>y) dark=true;
-    });
-    document.body.classList.toggle('hdr-on-dark',dark);
-    document.body.classList.toggle('hdr-on-light',!dark);
-  }
-  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(check); } }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  check();
-})();
