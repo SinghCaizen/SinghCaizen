@@ -2485,3 +2485,27 @@ body.menu-open .hdr.scrolled .hdr-socials{gap:2px}
 .hero-home .slide{position:absolute;inset:0}
 .hero-home .hero-content{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;box-sizing:border-box!important;grid-template-columns:minmax(0,440px) 54px!important;justify-content:start!important}
 @media(max-width:700px){.hero-home .hero-content{grid-template-columns:minmax(0,1fr) 40px!important}}
+
+/* ===== v70 leaf inside frame + arrow beside headline ===== */
+.hero-home{--frame-x:75px}
+.hero-home .hero-frame{left:var(--frame-x)!important;right:var(--frame-x)!important}
+.hero-home .notch{width:34px!important;height:100px!important;padding:0!important;background:transparent!important;border:0!important;overflow:visible!important;transform:translateY(-50%)!important}
+.hero-home .notch-prev{left:var(--frame-x)!important;right:auto!important}
+.hero-home .notch-next{right:var(--frame-x)!important;left:auto!important}
+.hero-home .notch .leaf-shape{position:absolute!important;left:0!important;top:0!important;width:34px!important;height:100px!important}
+.hero-home .notch svg.notch-chev{width:8px!important;height:16px!important}
+.hero-home .notch-prev svg.notch-chev{transform:translateX(-4.5px)!important}
+.hero-home .notch-next svg.notch-chev{transform:translateX(4.5px)!important}
+.hero-home .hero-content{grid-template-columns:max-content 44px!important;column-gap:24px!important}
+.hero-home .hero-h{width:max-content!important;max-width:none!important}
+.hero-home .hero-arrow{margin-top:6px!important}
+@media(max-width:700px){.hero-home{--frame-x:16px}.hero-home .notch{width:26px!important;height:76px!important}.hero-home .notch .leaf-shape{width:26px!important;height:76px!important}.hero-home .hero-content{grid-template-columns:max-content 36px!important;column-gap:14px!important}.hero-home .hero-h{max-width:calc(100vw - 150px)!important;white-space:normal}}
+.hero-home .hero-content{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-content:flex-end!important;align-items:flex-start!important;column-gap:24px!important}
+.hero-home .hero-h{order:1;flex:0 1 auto}
+.hero-home .hero-arrow{order:2;flex:0 0 44px;margin-top:6px!important}
+.hero-home .hero-sub{order:3;flex:0 0 100%}
+@media(max-width:700px){.hero-home .hero-content{column-gap:14px!important}.hero-home .hero-arrow{flex-basis:36px}}
+.hero-home .notch .leaf-shape{transform:none!important;margin:0!important}
+.hero-home .hero-sub{width:100%!important;flex:0 0 100%!important}
+.hero-home .hero-sub{max-width:none!important;box-sizing:border-box;padding-right:calc(100% - 560px)}
+@media(max-width:700px){.hero-home .hero-sub{padding-right:0}}
