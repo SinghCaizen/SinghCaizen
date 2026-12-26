@@ -1954,3 +1954,34 @@ body.menu-open .burger{color:#111}
 body.menu-open .burger i{background:#111}
 body.menu-open .burger:hover i,body.menu-open .burger:focus-visible i{background:#fff}
 @media(prefers-reduced-motion:reduce){.burger i{transition:transform .4s cubic-bezier(.4,.15,.3,1),opacity .3s ease,width .3s ease,margin-left .3s ease !important}}
+
+/* ===== v58 icon audit: same optical size/weight/baseline, centred disc =====
+   Social glyphs have different viewBox aspects; fixed 17x17 made Facebook
+   thin/narrow and YouTube wide. Per-glyph optical sizing below. Stroke
+   icons (search/share/person) one weight. X buttons: no rotate-on-hover
+   (looked slanted), disc grows centred like every other icon. */
+.hdr-icon,.hdr-socials a,.burger,.menu-x,.search-x{width:48px;height:48px;flex:none;display:grid;place-items:center}
+.hdr-icon svg{width:20px;height:20px;stroke-width:2.2}
+.hdr-socials svg{fill:currentColor;display:block}
+.hdr-socials a[aria-label*="Instagram"] svg{width:18px;height:18px}
+.hdr-socials a[aria-label*="Facebook"] svg{width:12px;height:19px}
+.hdr-socials a[aria-label*="LinkedIn"] svg{width:18px;height:18px}
+.hdr-socials a[aria-label*="on X"] svg{width:16.5px;height:16.5px}
+.hdr-socials a[aria-label*="YouTube"] svg{width:21px;height:18.7px}
+.hdr-socials a[aria-label*="Threads"] svg{width:18px;height:18px}
+.menu-x,.search-x{font-size:19px;line-height:1;transform:none !important}
+.menu-x:hover,.search-x:hover,.pref-x:hover{transform:none !important}
+.hdr-icon::before,.hdr-socials a::before,.burger::before,.menu-x::before,.search-x::before,.person-link::before{
+ content:"";position:absolute;left:50%;top:50%;width:47px;height:47px;margin:-23.5px 0 0 -23.5px;
+ border-radius:50%;background:var(--red);z-index:-1;transform:scale(.55);opacity:0;
+ transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)}
+.hdr-icon:hover::before,.hdr-icon:focus-visible::before,.hdr-socials a:hover::before,.hdr-socials a:focus-visible::before,
+.burger:hover::before,.burger:focus-visible::before,.menu-x:hover::before,.menu-x:focus-visible::before,
+.search-x:hover::before,.search-x:focus-visible::before,.person-link:hover::before,.person-link:focus-visible::before{
+ transform:scale(1);opacity:1}
+.hdr-icon:hover,.hdr-socials a:hover,.burger:hover,.menu-x:hover,.search-x:hover,.person-link:hover{color:#fff !important;background:transparent !important}
+.hdr-icon svg,.hdr-socials svg,.burger i{transform:none}
+.burger:hover i,.burger:focus-visible i{background:#fff}
+@media(prefers-reduced-motion:reduce){
+ .hdr-icon::before,.hdr-socials a::before,.burger::before,.menu-x::before,.search-x::before{
+  transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .3s ease}}
