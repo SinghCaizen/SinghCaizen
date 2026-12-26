@@ -3196,3 +3196,46 @@ html body .hdr .burger:focus-visible i.mid{left:20px !important;width:18px !impo
  html body .cookie-bar{padding:26px 22px 24px !important}
  html body .cookie-txt b{font-size:21.5px !important;white-space:nowrap}
 }
+
+/* v86 Tata-style footer */
+html body footer.tfoot{background:#f2f2f2!important;color:#333;padding:0!important;margin-top:0}
+.tfoot-main{padding-top:56px;padding-bottom:44px}
+.tfoot-word{display:flex;align-items:center;gap:28px}
+.tfoot-word a{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,5.2vw,54px);letter-spacing:.01em;color:#111;line-height:1.05;white-space:nowrap}
+.tfoot-rule{flex:1;height:1.5px;background:#111;min-width:40px}
+.tfoot-offices{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:40px;max-width:900px}
+.tfoot-office h3{font-size:19px;font-weight:700;color:#444;margin-bottom:10px}
+.tfoot-office p{font-size:17px;color:#555;line-height:1.55}
+.tfoot-dim{color:#888}
+.tfoot .tba-q{color:#999}
+.tfoot-contact{display:flex;align-items:center;gap:18px;border-top:1.5px solid #c9c9c9;margin-top:38px;padding-top:22px;font-size:19px;font-weight:700;color:#444}
+.tfoot-contact a{color:#444}.tfoot-contact a:hover{color:var(--red)}
+.tfoot-contact span{color:#bbb;font-weight:400}
+.tfoot-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px;max-width:900px}
+.tfoot-card{position:relative;display:block;border-radius:18px;overflow:hidden}
+.tfoot-card .slot-tile{width:100%;height:150px;border-radius:18px}
+.tfoot-card-t{position:absolute;left:18px;bottom:14px;z-index:3;color:#fff;font-weight:600;font-size:17px;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.tfoot-card-t b{font-size:20px;font-weight:800}
+.tfoot-card:hover .tfoot-card-t b{color:#ffb3bc}
+.tfoot-legal{background:#d9d9d9;color:#333;font-size:14.5px}
+.tfoot-legal .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:14px;padding-bottom:14px}
+.tfoot-legal a{color:#333}.tfoot-legal a:hover{color:var(--red)}
+.tfoot-legal span{color:#999}
+.tfoot-map{background:#e6e6e6;text-align:center;font-size:17px}
+.tfoot-map .wrap{padding-top:20px;padding-bottom:20px}
+.tfoot-map a{color:#333}.tfoot-map a:hover{color:var(--red)}
+.tfoot-copy{background:#e6e6e6;color:#444;font-size:14.5px;border-top:1px solid #d5d5d5}
+.tfoot-copy .wrap{padding-top:16px;padding-bottom:26px}
+/* back-to-top: Tata grey ring circle */
+html body .backtop{width:64px;height:64px;border:4px solid #6f6f6f;background:transparent;color:#555;box-shadow:none}
+html body .backtop:hover{background:#555;color:#fff}
+html body .backtop .ring{stroke:#333}
+@media(max-width:768px){
+ .tfoot-main{padding-top:40px;padding-bottom:34px}
+ .tfoot-word{gap:16px}.tfoot-word a{white-space:normal;font-size:34px}
+ .tfoot-offices{grid-template-columns:1fr;gap:26px;margin-top:30px}
+ .tfoot-cards{gap:14px}.tfoot-card .slot-tile{height:104px}
+ .tfoot-card-t{font-size:14.5px;left:12px;bottom:10px}
+ html body .backtop{width:56px;height:56px;right:16px;bottom:16px}
+ .tfoot-copy .wrap{padding-bottom:88px}
+}
