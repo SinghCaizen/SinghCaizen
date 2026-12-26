@@ -1522,3 +1522,65 @@ html,body{overflow-x:clip}
 }
 @media(max-width:360px){.logo-txt{font-size:14px}.hdr{padding:0 12px}}
 @media(max-width:700px){.voice-stage{height:auto !important;padding:18px 14px}.voice{height:auto}}
+
+/* ===== v51 measured Tata bubble/scroll/menu spec ===== */
+/* BUBBLE: ellipse from mouse point, in 320ms, out 480ms to exit point */
+.feat::before,.story::before,.report::before,.pub-card::before,.pg-card::before,.prin::before,.cat-tile::before,.prio-card::before,.quick-card::before,.gov-card::before,.foot-tile::before,.voice::before,.callout::before,.pullquote::before{
+ clip-path:ellipse(0% 0% at var(--bx,50%) var(--by,50%));
+ transition:clip-path .48s cubic-bezier(.65,0,.35,1)}
+.feat:hover::before,.feat:focus-visible::before,.story:hover::before,.story:focus-visible::before,
+.report:hover::before,.pub-card:hover::before,.pg-card:hover::before,.pg-card:focus-visible::before,
+.prin:hover::before,.cat-tile:hover::before,.prio-card:hover::before,.quick-card:hover::before,
+.gov-card:hover::before,.foot-tile:hover::before,.voice.act:hover::before,.callout:hover::before,.pullquote:hover::before,
+.feat:active::before,.story:active::before,.pg-card:active::before,.quick-card:active::before,
+.feat.bubble-on::before,.story.bubble-on::before,.pg-card.bubble-on::before,.quick-card.bubble-on::before{
+ clip-path:ellipse(150% 150% at var(--bx,50%) var(--by,50%));
+ transition:clip-path .32s cubic-bezier(.22,1,.36,1)}
+/* menu cards: NO bubble, subtle image scale only */
+.menu-card::before{display:none !important;content:none}
+.menu-card .slot-menu{transition:transform .45s var(--ease)}
+.menu-card:hover .slot-menu{transform:scale(1.04)}
+/* text crossfade, never instant */
+.feat h3,.feat p,.feat .eyebrow,.story h3,.story p,.story .eyebrow,.prio-card h3,.prio-card p,.feat-arr{
+ transition:color .3s var(--ease) .1s,transform var(--t-hover) var(--ease)}
+.feat:hover h3,.feat:hover p,.feat:hover .eyebrow,.story:hover h3,.story:hover p,.story:hover .eyebrow,
+.prio-card:hover h3,.prio-card:hover p{transition:color .35s var(--ease) .05s,transform var(--t-hover) var(--ease)}
+/* featured/story: no image zoom, no lift */
+.feat:hover,.story:hover,.feat:focus-visible,.story:focus-visible{transform:none}
+.feat:hover .slot-feat,.story:hover .slot-story,.feat:hover .slot img,.story:hover .slot img{transform:none}
+/* SCROLL: rise 64px, 800ms, stagger 140 (JS) */
+html.js .rv{transform:translateY(64px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+html.js .rv.on{transform:none}
+/* ghost permanent light duplicate, parallax scrub only */
+.ghost{opacity:.5 !important}
+/* hero fade/slide */
+.slide .hero-content{opacity:0;transform:translateX(18px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.slide.act .hero-content{opacity:1;transform:none}
+/* MENU: panel clip/slide down 550, close 450 reverse */
+.menu{animation:menudown .55s cubic-bezier(.65,0,.35,1)}
+@keyframes menudown{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0);transform:none}}
+.menu.closing{animation:menuup .45s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes menuup{from{clip-path:inset(0 0 0 0);opacity:1;transform:none}to{clip-path:inset(0 0 100% 0);opacity:.6;transform:translateY(-14px)}}
+.menu.closing .menu-card{animation:none}
+/* hamburger morphs to X */
+body.menu-open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .burger i.mid{opacity:0}
+body.menu-open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.burger i{transition:transform .35s var(--ease),opacity .25s var(--ease),background .25s var(--ease)}
+/* headings crossfade, subtitle swap, segment slide 400, no extra underline */
+.menu-top{transition:color .35s var(--ease)}
+.menu-top .t::after{display:none !important}
+.menu-top .s{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.menu-rule i{transition:left .4s cubic-bezier(.65,0,.35,1),width .4s cubic-bezier(.65,0,.35,1)}
+/* card row clip-height top->bottom 450 stagger 60 */
+.menu-panel:not([hidden]) .menu-card{animation:cardrow .45s cubic-bezier(.65,0,.35,1) both}
+@keyframes cardrow{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.menu-panel:not([hidden]) .menu-card:nth-child(2){animation-delay:.06s}
+.menu-panel:not([hidden]) .menu-card:nth-child(3){animation-delay:.12s}
+.menu-panel:not([hidden]) .menu-card:nth-child(4){animation-delay:.18s}
+.menu-panel:not([hidden]) .menu-card:nth-child(5){animation-delay:.24s}
+@media(prefers-reduced-motion:reduce){
+ .menu,.menu.closing,.menu-panel:not([hidden]) .menu-card{animation:none}
+ html.js .rv{transform:none;transition:opacity .15s linear}
+ .slide .hero-content{transform:none}
+}
