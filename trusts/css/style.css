@@ -2422,3 +2422,39 @@ body.menu-open .hdr.scrolled .hdr-socials{gap:2px}
  .notch svg:not(.leaf-shape){width:12px !important;height:12px !important}
  .notch-prev svg:not(.leaf-shape){transform:translateX(-9px) !important}
  .notch-next svg:not(.leaf-shape){transform:translateX(9px) !important}}
+
+
+/* ===== v68 hero notch browser-measured Tata exact =====
+   34x100, flat edge on frame x60, prev top 24.5%, next top 56.4%,
+   chevron 8x16 centred 12.5px from frame, hover: no change. */
+.notch{width:34px !important;height:100px !important;background:transparent !important;color:#111 !important;transition:none !important}
+.notch-prev{left:60px !important;right:auto !important;top:24.5% !important;transform:translateY(-50%) !important}
+.notch-next{right:60px !important;left:auto !important;top:56.4% !important;transform:translateY(-50%) !important}
+.notch .leaf-shape{position:absolute;inset:0;width:100%;height:100%}
+.notch .leaf-shape path{fill:#fff !important;transition:none !important}
+.notch svg.notch-chev{position:relative;z-index:1;width:8px !important;height:16px !important;transition:none !important}
+.notch-prev svg.notch-chev{transform:translateX(-4.5px) !important}
+.notch-next svg.notch-chev{transform:translateX(4.5px) !important}
+.notch:hover{width:34px !important;background:transparent !important;color:#111 !important}
+.notch:hover .leaf-shape path{fill:#fff !important}
+.notch-prev:hover{transform:translateY(-50%) !important}
+.notch-next:hover{transform:translateY(-50%) !important}
+.notch-prev:hover svg.notch-chev{transform:translateX(-4.5px) !important}
+.notch-next:hover svg.notch-chev{transform:translateX(4.5px) !important}
+@media(max-width:700px){
+ .notch{width:26px !important;height:76px !important}
+ .notch:hover{width:26px !important}
+ .notch-prev{left:14px !important;top:24.5% !important}
+ .notch-next{right:14px !important;top:56.4% !important}
+ .notch svg.notch-chev{width:6px !important;height:12px !important}
+ .notch-prev svg.notch-chev,.notch-prev:hover svg.notch-chev{transform:translateX(-3.5px) !important}
+ .notch-next svg.notch-chev,.notch-next:hover svg.notch-chev{transform:translateX(3.5px) !important}}
+.notch:focus-visible{width:34px !important;background:transparent !important;color:#111 !important}
+.notch:focus-visible .leaf-shape path{fill:#fff !important}
+.notch-prev:focus-visible{transform:translateY(-50%) !important}
+.notch-next:focus-visible{transform:translateY(-50%) !important}
+.notch-prev:focus-visible svg.notch-chev{transform:translateX(-4.5px) !important}
+.notch-next:focus-visible svg.notch-chev{transform:translateX(4.5px) !important}
+@media(max-width:700px){.notch:focus-visible{width:26px !important}
+ .notch-prev:focus-visible svg.notch-chev{transform:translateX(-3.5px) !important}
+ .notch-next:focus-visible svg.notch-chev{transform:translateX(3.5px) !important}}
