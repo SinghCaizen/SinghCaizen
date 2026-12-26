@@ -3073,3 +3073,66 @@ body.menu-open .hdr .burger:focus-visible i:nth-child(3){
  html body .m-subs{transition:height .45s cubic-bezier(.22,1,.36,1) !important}
  html body .m-sec.open .m-sub{animation:msub .4s cubic-bezier(.22,1,.36,1) both !important}
 }
+
+/* ===== v83 X geometry perfect + animation polish (LILA 21:23) =====
+   Root cause of lopsided X: v80-v82 changed line width/left DURING the
+   morph (28->24px, left 5->7) with width/left transitions, so arms
+   shrank unevenly mid-flight and settled off-centre vs the button.
+   Fix: width/left NEVER change in any state. Both diagonals are the
+   same element size, rotate about exact centre, cross at button centre.
+   Desktop: button 48, lines 28 wide left 10 (centre 24), tops 17/23/29
+   (centres 18/24/30), X = translateY(-/+6) rotate(-/+45), box 19.8px.
+   Phone: button 44, lines 26 wide left 9 (centre 22), tops 14/21/28
+   (centres 15/22/29), X = translateY(-/+7) rotate(-/+45), box 18.4px. */
+html body .hdr .burger i,html body .hdr .burger:hover i,
+html body .hdr .burger:focus-visible i,html body.menu-open .hdr .burger i,
+html body.menu-open .hdr .burger:hover i,html body.menu-closing .hdr .burger i,
+html body.burger-settle .hdr .burger:hover i{
+ left:10px !important;width:28px !important;height:2px !important;
+ margin-left:0 !important;transform-origin:50% 50% !important;
+ transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .22s ease,background .25s ease !important}
+html body .hdr .burger i:nth-child(1){top:17px !important;transform:none !important;opacity:1 !important}
+html body .hdr .burger i.mid{top:23px !important;transform:none !important;opacity:1 !important}
+html body .hdr .burger i:nth-child(3){top:29px !important;transform:none !important;opacity:1 !important}
+html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(1){
+ transform:translateY(6px) rotate(45deg) !important;opacity:1 !important}
+html body.menu-open:not(.menu-closing) .hdr .burger i.mid{
+ transform:scaleX(0) !important;opacity:0 !important}
+html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(3){
+ transform:translateY(-6px) rotate(-45deg) !important;opacity:1 !important}
+@media(max-width:768px){
+ html body .hdr .burger i,html body .hdr .burger:hover i,
+ html body .hdr .burger:focus-visible i,html body.menu-open .hdr .burger i,
+ html body.menu-open .hdr .burger:hover i,html body.menu-closing .hdr .burger i,
+ html body.burger-settle .hdr .burger:hover i{
+  left:9px !important;width:26px !important}
+ html body .hdr .burger i:nth-child(1){top:14px !important}
+ html body .hdr .burger i.mid{top:21px !important}
+ html body .hdr .burger i:nth-child(3){top:28px !important}
+ html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(1){
+  transform:translateY(7px) rotate(45deg) !important}
+ html body.menu-open:not(.menu-closing) .hdr .burger i:nth-child(3){
+  transform:translateY(-7px) rotate(-45deg) !important}
+ /* animation polish: one easing family, gentler stagger, no overshoot */
+ .menu .m-sec{animation:mitem .55s cubic-bezier(.22,1,.36,1) both}
+ .menu .m-sec:nth-child(2){animation-delay:.04s}
+ .menu .m-sec:nth-child(3){animation-delay:.08s}
+ .menu .m-sec:nth-child(4){animation-delay:.12s}
+ .menu .m-sec:nth-child(5){animation-delay:.16s}
+ .menu .m-sec:nth-child(6){animation-delay:.2s}
+ .menu .m-socials{animation:mitem .55s cubic-bezier(.22,1,.36,1) .24s both}
+ @keyframes mitem{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .menu.closing .m-sec,.menu.closing .m-socials{
+  animation:mitemout .3s cubic-bezier(.55,0,.35,1) both}
+ @keyframes mitemout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
+ .m-subs{transition:height .5s cubic-bezier(.22,1,.36,1)}
+ .m-sec-btn .m-chev{transition:transform .5s cubic-bezier(.22,1,.36,1),color .3s ease}
+ .m-sec.open .m-sub{animation:msub .45s cubic-bezier(.22,1,.36,1) both}
+ @keyframes msub{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+ /* search placeholder must fit phone width, never cut */
+ .search-input{font-size:16px !important}
+ .search-in{padding-left:20px !important;padding-right:20px !important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .hdr .burger i{
+  transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .22s ease !important}}
