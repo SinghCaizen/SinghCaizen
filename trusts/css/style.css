@@ -2014,7 +2014,7 @@ body.menu-open .hdr,body.search-open .hdr{color:#111}
 @media(max-width:700px){
  .notch{width:32px !important;height:78px !important}
  .notch-prev{left:14px !important}.notch-next{right:14px !important}
- .notch:hover,.notch:focus-visible{width:40px !important}
+ .notch:hover,.notch:focus-visible{width:44px !important}
 }
 @media(prefers-reduced-motion:reduce){.notch{transition:width .35s ease,background-color .3s ease,color .3s ease !important}}
 body.hdr-on-light .hdr.scrolled .logo,body.hdr-on-light .hdr.scrolled .hdr-icon,
@@ -2195,3 +2195,49 @@ body.menu-closing .burger:hover i:nth-child(3){
  left:11px;width:26px;transform:none}
 body.menu-closing .burger i.mid,body.menu-closing .burger:hover i.mid{
  left:11px;width:26px;margin-left:0;transform:none}
+
+/* ===== v63 no-jump menu open + pointed leaf hero notches =====
+   User: after scrolling, clicking the 3 lines opened the menu but the X
+   jumped up. Measured before: pill burger at y25 x1433, menu burger at
+   y11 x1447, logo x104 -> x85 (pill top14/inset70/pad34 vs menu header
+   top0/full-width/pad90). Fix: when the menu opens from the scrolled
+   pill, the header keeps the pill's exact geometry (top/left/right/
+   height/padding) and only loses the grey fill + turns black, so logo,
+   icons and the morphing button stay on identical coordinates. Opening
+   from the transparent top header keeps that geometry instead. */
+body.menu-open .hdr.scrolled{top:14px;left:70px;right:70px;height:70px;
+ padding:0 34px;border-radius:999px}
+body.menu-open .hdr.scrolled::after{left:34px;right:34px;bottom:0}
+@media(max-width:1100px) and (min-width:769px){
+ body.menu-open .hdr.scrolled{left:28px;right:28px;padding:0 34px}}
+@media(max-width:768px){
+ body.menu-open .hdr.scrolled{top:12px;left:16px;right:16px;height:60px;padding:0 16px}
+ body.menu-open .hdr.scrolled::after{left:16px;right:16px}}
+/* Hero notches: pointed leaf/teardrop cusp pointing inward (Tata), not a
+   half-oval blob. Flat side sits on the frame edge, curved sides meet in
+   a cusp at the inner middle. Mirrored both sides, arrow centred in the
+   leaf body, hover fills red and nudges inward. */
+.notch{width:44px !important;height:96px !important;border-radius:0 !important;
+ background:#fff !important;color:#111 !important;
+ transition:background-color .3s ease,color .3s ease,transform .35s cubic-bezier(.22,1,.36,1) !important}
+.notch-prev{clip-path:path('M0,2 C30,14 42,32 44,48 C42,64 30,82 0,94 Z')}
+.notch-next{clip-path:path('M44,2 C14,14 2,32 0,48 C2,64 14,82 44,94 Z')}
+.notch svg{width:16px;height:16px}
+.notch-prev svg{transform:translateX(-5px)}
+.notch-next svg{transform:translateX(5px)}
+.notch:hover,.notch:focus-visible{width:44px !important;background:var(--red) !important;color:#fff !important}
+.notch-prev:hover,.notch-prev:focus-visible{transform:translateY(-50%) translateX(4px) !important}
+.notch-next:hover,.notch-next:focus-visible{transform:translateY(-50%) translateX(-4px) !important}
+.notch-prev:hover svg,.notch-prev:focus-visible svg{transform:translateX(-8px)}
+.notch-next:hover svg,.notch-next:focus-visible svg{transform:translateX(8px)}
+@media(max-width:700px){
+ .notch{width:32px !important;height:78px !important}
+ .notch-prev{clip-path:path('M0,0 C18,3 29,20 32,39 C29,58 18,75 0,78 Z')}
+ .notch-next{clip-path:path('M32,0 C14,3 3,20 0,39 C3,58 14,75 32,78 Z')}
+ .notch:hover,.notch:focus-visible{width:32px !important}}
+@media(prefers-reduced-motion:reduce){
+ .notch{transition:background-color .3s ease,color .3s ease,transform .35s ease !important}}
+
+/* v63b: Threads was hidden in menu-open header, shifting every icon
+   left of it by ~50px on open. Keep it visible so no icon moves. */
+body.menu-open .hdr .hdr-socials a[aria-label*="Threads"]{display:grid}
