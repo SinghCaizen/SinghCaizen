@@ -2026,3 +2026,18 @@ body.hdr-on-dark .hdr .hdr-socials a,body.hdr-on-dark .hdr .burger{color:#fff}
 body.hdr-on-light .burger i{background:#111}
 body.hdr-on-dark .burger i{background:#fff}
 body.menu-open .burger i{background:#111}
+
+/* ===== v60 featured cards Tata order: text top, image bottom ===== */
+.feat{display:flex;flex-direction:column;height:560px;padding:30px 28px 0;border:1px solid #e6e2de;border-radius:18px;background:#fff}
+.feat .eyebrow{order:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin:0 44px 14px 0}
+.feat h3{order:2;font-size:29px;line-height:1.22;font-weight:600;margin:0 0 12px}
+.feat p{order:3;font-size:15.5px;line-height:1.5;color:#555;margin:0}
+.feat>.slot-feat{order:4;margin:auto -28px 0;height:238px;flex:none;border-radius:0 0 18px 18px;border-top:0}
+.feat-arr{position:absolute;top:24px;right:24px;width:34px;height:34px;color:var(--red);z-index:4}
+.feat-arr svg{width:34px;height:34px;stroke-width:3.2}
+.feat:hover .feat-arr,.feat:focus-visible .feat-arr{color:#fff;transform:translate(3px,-3px)}
+.feat::before{z-index:2}
+.feat>*{z-index:3}
+.feat>.slot-feat{z-index:1}
+@media(max-width:900px){.feat{height:520px}.feat>.slot-feat{height:210px}}
+@media(max-width:700px){.feat{height:500px;padding:26px 22px 0}.feat>.slot-feat{margin:auto -22px 0;height:200px}.feat h3{font-size:26px}}
