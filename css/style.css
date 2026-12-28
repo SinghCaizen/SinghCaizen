@@ -1590,3 +1590,10 @@ header,header.scrolled,header.hdr-dark,header.hdr-light{
  transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
 header:has(.has-drop:hover),header:has(.mega:hover),header:has(.has-drop:focus-within){
  background:var(--mega-bg) !important}
+
+/* Pehle page ke baad header me kaali patti, Tata jaisi (LILA 2026-12-29) */
+body.past-hero header{background:#000 !important}
+body.past-hero header{--header-text:#ffffff}
+body.past-hero header .logo-w{display:block !important}
+body.past-hero header .logo-d{display:none !important}
+body.past-hero header .mega{background:#050505;--text:#f4f4f5;--muted:#b9bbc0;--line:#2c2d31;--header-text:#ffffff}

@@ -664,3 +664,16 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     else if(e.deltaY<-8 && scrollY>40 && scrollY<end+60){ e.preventDefault(); glideTo(0); }
   },{passive:false});
 })();
+
+/* Pehla screen paar hote hi header me patti (LILA 2026-12-29) */
+(function(){
+  var hero=document.querySelector('section.hero,section.lead-hero,.page-hero,main>section:first-of-type,body>section:first-of-type');
+  if(!hero) return;
+  function check(){
+    var end=hero.offsetTop+hero.offsetHeight-80;
+    document.body.classList.toggle('past-hero',scrollY>end);
+  }
+  addEventListener('scroll',check,{passive:true});
+  addEventListener('resize',check);
+  check();
+})();
