@@ -1579,3 +1579,14 @@ header,header.scrolled,html[data-theme] header{border-bottom:none !important;box
 
 /* page badalte time buffering/logo screen nahi (LILA 2026-12-28) */
 #preloader{display:none !important}
+
+/* Tata header: scroll par gayab, wapas aaye to bina rang (LILA 2026-12-29)
+   Header ka apna background colour kabhi nahi; sirf text/logo ka rang
+   peeche wale section ke hisaab se badalta hai. Dropdown khulne par
+   hi panel ko rang milta hai taaki text padha ja sake. */
+header,header.scrolled,header.hdr-dark,header.hdr-light{
+ background:transparent !important;backdrop-filter:none !important;
+ border-bottom:none !important;box-shadow:none !important;
+ transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
+header:has(.has-drop:hover),header:has(.mega:hover),header:has(.has-drop:focus-within){
+ background:var(--mega-bg) !important}
