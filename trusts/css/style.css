@@ -3561,3 +3561,14 @@ html body .tfoot-word a{font-weight:700}
  html body h2{font-size:62px;line-height:1.1;font-weight:400}
  html body .hero h1,html body .hero-title{font-size:74px;line-height:1.1;font-weight:550}
 }
+
+/* ===== v101 social icon Tata jaise patle (LILA screenshot 2026-12-28) =====
+   Tata ke icon patli outline wale, chhote aur shaant hain; apne
+   mote bhare hue bade the. Ab size chhota, halki safedi, beech ka
+   faasla Tata jitna. Search/share/person bhi utne hi patle. */
+@media(min-width:769px){
+ html body .hdr-socials a{width:38px !important;height:38px !important}
+ html body .hdr-socials svg{width:17px !important;height:17px !important;opacity:.92}
+ html body .hdr-icon{width:38px !important;height:38px !important}
+ html body .hdr-icon svg{width:19px !important;height:19px !important;stroke-width:1.7 !important;opacity:.95}
+}
