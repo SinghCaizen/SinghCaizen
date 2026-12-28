@@ -3671,3 +3671,6 @@ html body .menu-rule i{height:7px !important;top:-2.5px !important;border-radius
 
 /* v111 chalti line Tata jitni moti (LILA) */
 html body .menu-rule i{height:10px !important;top:-4px !important;border-radius:5px}
+
+/* page badalte time buffering/logo screen nahi (LILA 2026-12-28) */
+#preloader,.preloader{display:none !important}
