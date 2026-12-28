@@ -3471,3 +3471,12 @@ body.menu-open .backtop,body.menu-open .cookie-bar,body.menu-open .cookie-fab{
   box-shadow:none !important;padding-top:0 !important;background:#fff !important}
  html body .m-acc{padding:18px 26px 40px !important}
 }
+
+/* ===== v96 menu khula ho to peeche ka page band (LILA 2026-12-28) =====
+   Sirf body par overflow:hidden tha, Samsung browser me page html
+   se scroll ho raha tha — menu ke peeche Status wala hissa upar
+   aa gaya. Ab html bhi band, aur menu ke andar scroll khatm hone
+   par bhi peeche nahi jayega (overscroll band). Tata jaisa. */
+html:has(body.menu-open),html:has(body.search-open){overflow:hidden !important}
+body.menu-open,body.search-open{overflow:hidden !important;overscroll-behavior:none}
+.menu{overscroll-behavior:contain}
