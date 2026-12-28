@@ -31,8 +31,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     tops.forEach(function(t){ var on=t.getAttribute('data-panel')===key; t.classList.toggle('act',on); t.setAttribute('aria-expanded',on?'true':'false');
       /* v110 hover par neeche wala text animation se aaye-jaaye (LILA) */
       var s=t.querySelector('.s');
-      if(s&&s.animate){ if(on) s.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
-        else s.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'}); }
+      if(s&&s.animate){ s.getAnimations().forEach(function(a){a.cancel();});
+        if(on){ s.style.opacity='1'; s.style.visibility='visible';
+          s.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.22,1,.36,1)'}); }
+        else { var out=s.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-14px)'}],{duration:350,easing:'ease-in'});
+          out.onfinish=function(){ if(!t.classList.contains('act')){ s.style.opacity='0'; } }; } }
       if(on&&rule){ var rr=rule.parentNode.getBoundingClientRect(), tr=t.getBoundingClientRect();
         var place=function(){ var rr2=rule.parentNode.getBoundingClientRect(), tr2=t.getBoundingClientRect();
           var w=Math.min(258,rr2.width), l=Math.max(0,Math.min(tr2.left-rr2.left,rr2.width-w));

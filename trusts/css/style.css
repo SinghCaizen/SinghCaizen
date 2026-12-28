@@ -3668,3 +3668,6 @@ html body.menu-open:not(.menu-closing) .menu-rule{
 
 /* v110 chalti hui kaali line halki moti (LILA) */
 html body .menu-rule i{height:7px !important;top:-2.5px !important;border-radius:4px}
+
+/* v111 chalti line Tata jitni moti (LILA) */
+html body .menu-rule i{height:10px !important;top:-4px !important;border-radius:5px}
