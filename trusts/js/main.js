@@ -480,6 +480,9 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   function update(){ ticking=false; var vh=innerHeight;
     if(heroBg){ var y=Math.min(window.scrollY||0,600);
       heroBg.style.setProperty('--py',Math.round(y*.12)+'px'); }
+    ghosts.forEach(function(g){ var gr=g.getBoundingClientRect();
+      if(gr.bottom>-120&&gr.top<vh+120){ var gp=(vh-gr.top)/(vh+gr.height);
+        g.style.transform='translateX('+Math.round((gp-.5)*90)+'px)'; } });
     if(banner){ var br=banner.getBoundingClientRect();
       if(br.bottom>-80&&br.top<vh+80){ var bp=(vh-br.top)/(vh+br.height);
         banner.style.transform='translateY('+Math.round((bp-.5)*-22)+'px) scale(1.04)'; } }

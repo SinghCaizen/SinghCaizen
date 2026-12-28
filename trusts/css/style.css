@@ -3600,3 +3600,15 @@ html body:not(.menu-open):not(.search-open) .hdr:not(.scrolled){
  background:transparent !important;box-shadow:none !important;outline:none !important}
 html body .hdr:focus,html body .hdr:focus-visible,
 html body .burger:focus,html body .burger:focus-visible{outline:none !important}
+
+/* ===== v104 ghost text Tata wali jagah + scroll par hilna =====
+   Tata me halka bada shabd heading ke peeche chipka hota hai,
+   uska neeche wala hissa heading ke neeche tak aata hai, aur
+   scroll karne par side me sarakta hai. Apna bahut upar tha. */
+html body .ghost{top:-16px !important;left:14px !important;animation:none !important;
+ will-change:transform}
+html body .ghost-title{padding-top:26px !important}
+@media(max-width:768px){
+ html body .ghost{top:-10px !important;left:8px !important}
+ html body .ghost-title{padding-top:16px !important}
+}
