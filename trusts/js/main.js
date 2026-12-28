@@ -74,7 +74,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
         document.body.classList.add('burger-settle');
         document.body.style.overflow='';
         if(hdr&&frozen){ hdr.style.top=frozen.top; hdr.style.left=frozen.left; hdr.style.right=frozen.right;
-          hdr.style.height=frozen.height; hdr.style.padding=frozen.padding; } },480);
+          hdr.style.height=frozen.height; hdr.style.padding=frozen.padding; } },680);
       }); }); } }
   burger.addEventListener('pointerleave',function(){document.body.classList.remove('burger-settle');});
   burger.addEventListener('click',function(){set(menu.hidden,true);});

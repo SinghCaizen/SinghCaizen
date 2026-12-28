@@ -3396,3 +3396,40 @@ html body .menu.closing{animation:menufadeout .45s cubic-bezier(.65,0,.35,1) for
  html body .m-sub{padding:14px 2px !important;font-size:16.5px !important;font-weight:400 !important}
  html body .m-socials{padding:28px 0 4px !important}
 }
+
+/* ===== v91 menu close animation = open ka ulta (LILA 2026-12-28) =====
+   Problem: open .9s clip-down animation se hota tha, close sirf .45s
+   fade tha aur header ka kaala-on-safed roop aakhir tak ruka rehkar
+   ekdum se pill me badal jata tha. Fix: close me panel wahi clip
+   animation ulta chalata hai (neeche se upar samet-ta hai), items
+   ulta stagger se gayab hote hain, aur header ke rang/pill usi
+   samay me dheere-dheere apne band roop me badalte hain — koi snap
+   nahi, header der tak atka nahi rehta. */
+html body .menu.closing{animation:menucloseup .65s cubic-bezier(.65,0,.35,1) forwards !important}
+@keyframes menucloseup{
+ from{opacity:1;clip-path:inset(0 0 0 0);transform:none}
+ to{opacity:1;clip-path:inset(0 0 100% 0);transform:translateY(-10px)}}
+@media(max-width:768px){
+ html body .menu.closing .m-sec,html body .menu.closing .m-socials{
+  animation:mitemout .4s cubic-bezier(.65,0,.35,1) both !important}
+ html body .menu.closing .m-sec:nth-child(2){animation-delay:.04s !important}
+ html body .menu.closing .m-sec:nth-child(3){animation-delay:.08s !important}
+ html body .menu.closing .m-sec:nth-child(4){animation-delay:.12s !important}
+ html body .menu.closing .m-sec:nth-child(5){animation-delay:.16s !important}
+ html body .menu.closing .m-sec:nth-child(6){animation-delay:.2s !important}
+ html body .menu.closing .m-socials{animation-delay:.24s !important}
+}
+@keyframes mitemout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px)}}
+/* header band hote samay saath-saath badle, aakhir me snap na kare */
+html body .hdr{transition:background-color .55s ease,color .55s ease,box-shadow .55s ease}
+html body .hdr .logo,html body .hdr .hdr-icon,html body .hdr .hdr-socials a,
+html body .hdr .burger{transition:color .55s ease}
+html body.menu-closing .hdr .logo,html body.menu-closing .hdr .hdr-icon,
+html body.menu-closing .hdr .hdr-socials a,html body.menu-closing .hdr .burger{
+ color:#fff !important}
+html body.menu-closing .hdr .burger i{background:#fff !important}
+html body.menu-closing .hdr.scrolled{
+ background:rgba(128,128,128,.58) !important;color:#fff !important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
+html body.menu-closing .hdr:not(.scrolled){background:transparent !important;color:#fff !important}
+html body.menu-closing .hdr::after{opacity:0 !important;transition:opacity .4s ease}
