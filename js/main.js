@@ -647,9 +647,9 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
     lock=true;
     var hdr=document.querySelector('header');
     if(hdr) hdr.classList.add('hdr-hide');
-    var start=scrollY, dist=y-start, t0=performance.now(), dur=950;
+    var start=scrollY, dist=y-start, t0=performance.now(), dur=1700;
     function step(t){
-      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,4);
+      var p=Math.min(1,(t-t0)/dur), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
       scrollTo(0,start+dist*e);
       if(p<1) requestAnimationFrame(step);
       else { lock=false; if(hdr) hdr.classList.remove('hdr-hide'); }
