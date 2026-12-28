@@ -3480,3 +3480,23 @@ body.menu-open .backtop,body.menu-open .cookie-bar,body.menu-open .cookie-fab{
 html:has(body.menu-open),html:has(body.search-open){overflow:hidden !important}
 body.menu-open,body.search-open{overflow:hidden !important;overscroll-behavior:none}
 .menu{overscroll-behavior:contain}
+
+/* ===== v97 footer Tata jaisa (LILA screenshot 2026-12-28) =====
+   Tata: left me office, right me do photo tile ek hi line me;
+   neeche ek hi grey patti — left legal links, beech Site map,
+   right copyright. Apna wala teen patti me banta tha aur right
+   side khaali tha. Ab waisa hi ek-line wala. */
+@media(min-width:769px){
+ .tfoot-main{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+ .tfoot-word{grid-column:1/-1}
+ .tfoot-offices{max-width:none;margin-top:34px}
+ .tfoot-cards{max-width:none;margin-top:34px;align-content:start}
+ .tfoot-contact{grid-column:1;max-width:none}
+ footer.tfoot{position:relative}
+ .tfoot-legal .wrap{padding-top:13px;padding-bottom:13px;padding-right:52%}
+ .tfoot-map{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+  background:transparent;font-size:14.5px}
+ .tfoot-map .wrap{padding:13px 0}
+ .tfoot-copy{position:absolute;right:0;bottom:0;background:transparent;border-top:0}
+ .tfoot-copy .wrap{padding:13px 28px 13px 0}
+}
