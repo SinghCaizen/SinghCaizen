@@ -656,3 +656,41 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
       try{ window.scrollTo({top:0,left:0,behavior:'instant'}); }catch(err){ window.scrollTo(0,0); }
     }); });
 })();
+
+// v95 Tata jaisa aaram se rukne wala scroll (LILA 2026-12-28)
+// Mouse wheel ka ek cut page ko turant jhatke se rok deta tha.
+// Ab wheel ka nishana (target) banta hai aur page naram gati se
+// wahan tak fisal kar rukta hai — Tata wala feel. Sirf desktop
+// mouse wheel; phone touch, keyboard, scrollbar apne asal tareeke
+// se chalte hain. Menu/search/cookie khula ho to band rehta hai.
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  var target=null, raf=null;
+  function maxY(){ return Math.max(0,document.documentElement.scrollHeight-window.innerHeight); }
+  function locked(){ return document.body.classList.contains('menu-open')||
+    document.body.classList.contains('search-open')||
+    !!document.querySelector('.pref-overlay.show')||
+    document.body.style.overflow==='hidden'; }
+  function step(){
+    var cur=window.scrollY, diff=target-cur;
+    if(Math.abs(diff)<0.6){ window.scrollTo(0,target); target=null; raf=null; return; }
+    window.scrollTo(0,cur+diff*0.085);
+    raf=requestAnimationFrame(step);
+  }
+  window.addEventListener('wheel',function(e){
+    if(e.ctrlKey||locked()) return;
+    if(e.target.closest&&e.target.closest('.menu,.search-sheet,.pref-overlay,textarea,select')) return;
+    var d=e.deltaY;
+    if(e.deltaMode===1) d*=33; else if(e.deltaMode===2) d*=window.innerHeight;
+    if(!d) return;
+    e.preventDefault();
+    if(target===null) target=window.scrollY;
+    target=Math.max(0,Math.min(maxY(),target+d*1.05));
+    if(!raf) raf=requestAnimationFrame(step);
+  },{passive:false});
+  // keyboard / scrollbar / anchor se scroll ho to nishana bhool jao
+  window.addEventListener('keydown',function(){ target=null; if(raf){cancelAnimationFrame(raf);raf=null;} });
+  window.addEventListener('mousedown',function(e){
+    if(e.clientX>=document.documentElement.clientWidth-18){ target=null; if(raf){cancelAnimationFrame(raf);raf=null;} }
+  });
+})();
