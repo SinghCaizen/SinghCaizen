@@ -3445,3 +3445,16 @@ html body.menu-closing .hdr::after{opacity:0 !important;transition:opacity .4s e
   padding-top:76px !important;overflow-y:auto !important;background:#fff !important}
  html body .m-acc{padding:10px 26px 40px !important}
 }
+
+/* ===== v93 menu sach me pura page (LILA screenshot 2026-12-28) =====
+   v92 me height:100dvh ne Samsung browser me neeche page ki patti
+   chhod di aur back-to-top button menu ke upar dikh raha tha.
+   Fix: inset:0 + height auto (browser jitni jagah de, utni poori),
+   menu khula ho to back-to-top/cookie chhupe, scrollbar na dikhe. */
+@media(max-width:768px){
+ html body .menu{inset:0 !important;height:auto !important;max-height:none !important;
+  scrollbar-width:none}
+ html body .menu::-webkit-scrollbar{display:none}
+}
+body.menu-open .backtop,body.menu-open .cookie-bar,body.menu-open .cookie-fab{
+ display:none !important}
