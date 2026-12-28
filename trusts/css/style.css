@@ -3433,3 +3433,15 @@ html body.menu-closing .hdr.scrolled{
  -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}
 html body.menu-closing .hdr:not(.scrolled){background:transparent !important;color:#fff !important}
 html body.menu-closing .hdr::after{opacity:0 !important;transition:opacity .4s ease}
+
+/* ===== v92 phone menu = pura page fill, Tata jaisa (LILA 2026-12-28) =====
+   v90 wala gap + aadha panel hata diya. Ab menu upar se neeche tak
+   poori screen safed bharta hai, peeche ka page kahin nahi dikhta,
+   gol kinare/shadow nahi. Header usi safed par baitha hai. */
+@media(max-width:768px){
+ html body .menu{top:0 !important;bottom:0 !important;left:0 !important;right:0 !important;
+  height:100dvh !important;max-height:none !important;
+  border-radius:0 !important;box-shadow:none !important;
+  padding-top:76px !important;overflow-y:auto !important;background:#fff !important}
+ html body .m-acc{padding:10px 26px 40px !important}
+}
