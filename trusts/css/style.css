@@ -3591,3 +3591,12 @@ html body .ghost-title{font-size:62px !important;font-weight:400 !important;line
  html body .ghost-title{font-size:36px !important}
 }
 @media(prefers-reduced-motion:reduce){html body .ghost{animation:none}}
+
+/* ===== v103 header ke peeche kala box hatao (LILA screenshot) =====
+   Upar header ke peeche bada kala dabba dikh raha tha. Header
+   upar wali haalat me bilkul saaf (transparent), koi box, koi
+   outline nahi. Pill sirf scroll par gol patti bankar aayegi. */
+html body:not(.menu-open):not(.search-open) .hdr:not(.scrolled){
+ background:transparent !important;box-shadow:none !important;outline:none !important}
+html body .hdr:focus,html body .hdr:focus-visible,
+html body .burger:focus,html body .burger:focus-visible{outline:none !important}
