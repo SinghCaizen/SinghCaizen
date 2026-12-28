@@ -1573,3 +1573,6 @@ header .nav-actions{animation:fadeIn .6s ease .4s backwards}
  .pref-foot-btns{width:100%}
  .pref-foot-btns button{flex:1 1 130px;min-height:48px}
 }
+
+/* header ke neeche border line nahi (LILA 2026-12-28) */
+header,header.scrolled,html[data-theme] header{border-bottom:none !important;box-shadow:none !important}
