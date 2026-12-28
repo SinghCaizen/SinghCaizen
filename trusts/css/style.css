@@ -3458,3 +3458,16 @@ html body.menu-closing .hdr::after{opacity:0 !important;transition:opacity .4s e
 }
 body.menu-open .backtop,body.menu-open .cookie-bar,body.menu-open .cookie-fab{
  display:none !important}
+
+/* ===== v94 gap bhi, pura page bhi (LILA 2026-12-28) =====
+   Dono baatein ek saath: header ke neeche halka sa gap (peeche ka
+   page patli patti me dikhe, Tata jaisa) AUR menu us gap ke neeche
+   se screen ke bilkul aakhir tak pura bhara ho — neeche page ki
+   patti bilkul nahi. v90 me gap tha par panel aadha tha; v93 me
+   pura tha par gap gayab tha. Ab dono. */
+@media(max-width:768px){
+ html body .menu{top:82px !important;bottom:0 !important;left:0 !important;right:0 !important;
+  height:auto !important;max-height:none !important;border-radius:0 !important;
+  box-shadow:none !important;padding-top:0 !important;background:#fff !important}
+ html body .m-acc{padding:18px 26px 40px !important}
+}
