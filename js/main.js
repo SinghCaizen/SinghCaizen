@@ -659,7 +659,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   addEventListener('wheel',function(e){
     if(lock){ e.preventDefault(); return; }
     if(document.querySelector('nav.main.open,.search-overlay.open,.mega:hover')) return;
-    var end=hero.offsetTop+hero.offsetHeight;
+    var end=Math.min(hero.offsetTop+hero.offsetHeight,innerHeight);
     if(e.deltaY>8 && scrollY<40){ e.preventDefault(); glideTo(end); }
     else if(e.deltaY<-8 && scrollY>40 && scrollY<end+60){ e.preventDefault(); glideTo(0); }
   },{passive:false});
