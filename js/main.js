@@ -633,3 +633,34 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
  auto();
  dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto();});});
 })();
+
+/* Tata pehla screen (LILA 2026-12-29): page ke start par wheel ek baar
+   ghumao to pura pehla screen upar chala jata hai, header gayab hokar
+   pehle jaisa wapas aata hai, uske baad page normal chalta hai.
+   Upar wheel ghumane par pehla screen wapas. */
+(function(){
+  if(innerWidth<=1020) return;
+  var hero=document.querySelector('section.hero,section.lead-hero,.page-hero,main>section:first-of-type,body>section:first-of-type');
+  if(!hero) return;
+  var lock=false;
+  function glideTo(y){
+    lock=true;
+    var hdr=document.querySelector('header');
+    if(hdr) hdr.classList.add('hdr-hide');
+    var start=scrollY, dist=y-start, t0=performance.now(), dur=950;
+    function step(t){
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,4);
+      scrollTo(0,start+dist*e);
+      if(p<1) requestAnimationFrame(step);
+      else { lock=false; if(hdr) hdr.classList.remove('hdr-hide'); }
+    }
+    requestAnimationFrame(step);
+  }
+  addEventListener('wheel',function(e){
+    if(lock){ e.preventDefault(); return; }
+    if(document.querySelector('nav.main.open,.search-overlay.open,.mega:hover')) return;
+    var end=hero.offsetTop+hero.offsetHeight;
+    if(e.deltaY>8 && scrollY<40){ e.preventDefault(); glideTo(end); }
+    else if(e.deltaY<-8 && scrollY>40 && scrollY<end+60){ e.preventDefault(); glideTo(0); }
+  },{passive:false});
+})();
