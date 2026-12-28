@@ -3612,3 +3612,11 @@ html body .ghost-title{padding-top:26px !important}
  html body .ghost{top:-10px !important;left:8px !important}
  html body .ghost-title{padding-top:16px !important}
 }
+
+/* ===== v105 social icon aur chhote, Tata jitne (LILA 2026-12-28) ===== */
+@media(min-width:769px){
+ html body .hdr-socials a{width:34px !important;height:34px !important}
+ html body .hdr-socials svg{width:14px !important;height:14px !important}
+ html body .hdr-icon{width:34px !important;height:34px !important}
+ html body .hdr-icon svg{width:16px !important;height:16px !important;stroke-width:1.6 !important}
+}
