@@ -3665,3 +3665,6 @@ html body.menu-open:not(.menu-closing) .menu-rule{
   animation-duration:1.6s !important;animation-iteration-count:1 !important}
 }
 
+
+/* v110 chalti hui kaali line halki moti (LILA) */
+html body .menu-rule i{height:7px !important;top:-2.5px !important;border-radius:4px}
