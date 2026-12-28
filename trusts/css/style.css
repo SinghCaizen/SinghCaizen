@@ -3620,3 +3620,27 @@ html body .ghost-title{padding-top:26px !important}
  html body .hdr-icon{width:34px !important;height:34px !important}
  html body .hdr-icon svg{width:16px !important;height:16px !important;stroke-width:1.6 !important}
 }
+
+/* ===== v106 menu khulne ki animation Tata jaisi (LILA 2026-12-28) =====
+   Menu khulte hi: upar wale naam ek-ek karke neeche se uthte hain,
+   kaali line left se right banti hai, phir card ek-ek karke
+   neeche se aate hain. Sab shaant, koi jhatka nahi. */
+@keyframes menurise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes menuline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+html body.menu-open:not(.menu-closing) .menu-top{
+ animation:menurise .7s cubic-bezier(.22,1,.36,1) both}
+html body.menu-open:not(.menu-closing) .menu-top:nth-child(1){animation-delay:.05s}
+html body.menu-open:not(.menu-closing) .menu-top:nth-child(2){animation-delay:.13s}
+html body.menu-open:not(.menu-closing) .menu-top:nth-child(3){animation-delay:.21s}
+html body.menu-open:not(.menu-closing) .menu-top:nth-child(4){animation-delay:.29s}
+html body.menu-open:not(.menu-closing) .menu-top:nth-child(5){animation-delay:.37s}
+html body.menu-open:not(.menu-closing) .menu-top:nth-child(6){animation-delay:.45s}
+html body.menu-open:not(.menu-closing) .menu-rule{
+ transform-origin:left center;animation:menuline .9s cubic-bezier(.22,1,.36,1) .25s both}
+html body.menu-open:not(.menu-closing) .menu-panel.act .menu-card{
+ animation:menurise .8s cubic-bezier(.22,1,.36,1) both}
+html body.menu-open:not(.menu-closing) .menu-panel.act .menu-card:nth-child(1){animation-delay:.35s}
+html body.menu-open:not(.menu-closing) .menu-panel.act .menu-card:nth-child(2){animation-delay:.45s}
+html body.menu-open:not(.menu-closing) .menu-panel.act .menu-card:nth-child(3){animation-delay:.55s}
+html body.menu-open:not(.menu-closing) .menu-panel.act .menu-card:nth-child(4){animation-delay:.65s}
+html body.menu-open:not(.menu-closing) .menu-panel.act .menu-card:nth-child(5){animation-delay:.75s}
