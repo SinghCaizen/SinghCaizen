@@ -3572,3 +3572,22 @@ html body .tfoot-word a{font-weight:700}
  html body .hdr-icon{width:38px !important;height:38px !important}
  html body .hdr-icon svg{width:19px !important;height:19px !important;stroke-width:1.7 !important;opacity:.95}
 }
+
+/* ===== v102 ghost heading Tata style + hilti hui (LILA 2026-12-28) =====
+   Tata me bada halka shabd peeche rehta hai aur dheere-dheere
+   side me sarakta hai, aage asli heading saaf khadi rehti hai.
+   Jaha-jaha ghost heading hai, sab par yahi. */
+html body .ghost-wrap{overflow:visible}
+html body .ghost{
+ font-family:"Bricolage Grotesque","Open Sans",sans-serif !important;
+ font-size:110px !important;font-weight:400 !important;letter-spacing:0 !important;
+ color:#f0f0f0 !important;-webkit-text-stroke:0 !important;
+ left:0 !important;top:-46px !important;bottom:auto !important;
+ animation:ghostdrift 14s ease-in-out infinite alternate}
+@keyframes ghostdrift{from{transform:translateX(-24px)}to{transform:translateX(36px)}}
+html body .ghost-title{font-size:62px !important;font-weight:400 !important;line-height:1.1 !important}
+@media(max-width:768px){
+ html body .ghost{font-size:56px !important;top:-24px !important}
+ html body .ghost-title{font-size:36px !important}
+}
+@media(prefers-reduced-motion:reduce){html body .ghost{animation:none}}
