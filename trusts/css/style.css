@@ -3500,3 +3500,10 @@ body.menu-open,body.search-open{overflow:hidden !important;overscroll-behavior:n
  .tfoot-copy{position:absolute;right:0;bottom:0;background:transparent;border-top:0}
  .tfoot-copy .wrap{padding:13px 28px 13px 0}
 }
+
+/* ===== v98 header patti upar, Tata jitni (LILA screenshot 2026-12-28) =====
+   Tata ki patti screen ke upar se chipki si hai, apni zyada neeche
+   latki thi. Desktop par upar ka faasla kam karke Tata ke barabar. */
+@media(min-width:769px){
+ html body .hdr.scrolled{top:14px !important}
+}
