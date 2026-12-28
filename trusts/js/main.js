@@ -50,6 +50,18 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     burger.setAttribute('aria-label',open?'Close menu':'Open menu');
     if(open){ menu.classList.remove('closing'); document.body.classList.remove('menu-closing'); menu.hidden=false;
       document.body.classList.add('menu-open'); document.body.style.overflow='hidden';
+      /* v109 menu text + kaali line animation JS se (LILA: Tata ki tarah chalegi) */
+      try{
+        document.querySelectorAll('.menu-top').forEach(function(el,i){
+          el.animate([{opacity:0,transform:'translateY(34px)'},{opacity:1,transform:'translateY(0)'}],
+            {duration:900,delay:80+i*140,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});});
+        var rule=document.querySelector('.menu-rule');
+        if(rule) rule.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+          {duration:1700,delay:300,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+        document.querySelectorAll('.menu-panel.act .menu-card').forEach(function(el,i){
+          el.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'translateY(0)'}],
+            {duration:900,delay:500+i*130,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});});
+      }catch(e){}
       var act=menu.querySelector('.menu-top.act')||tops[0]; show(act.getAttribute('data-panel'));
       menu.focus({preventScroll:true}); }
     else { burger.blur();
