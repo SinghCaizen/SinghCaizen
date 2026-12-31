@@ -103,6 +103,16 @@ const INDEX=[
 ['Contact Us','contact.html','Enquiries, email & the contact form','contact email enquiry form mail info'],
 ['Newsletter','index.html','Subscribe in the footer for updates','newsletter subscribe updates email list follow'],
 ['Terms of Use','terms.html','Terms of use of this website','terms use legal conditions'],
+['Our Story','our-story.html','Early stage, built in stages','our story approach early stage kahani'],
+['Values & Purpose','values-and-purpose.html','Discipline, trust, quality, ownership','values purpose discipline trust quality respect'],
+['Who We Are','who-we-are.html','Early stage, based in India','who we are founder owned india profile'],
+['Vision & Mission','vision-and-mission.html','Vision and mission in one plain line each','vision mission purpose aim'],
+['Our Journey','our-journey.html','Foundation, website launched 2026','journey foundation history timeline 2026'],
+['Division 01','division-01.html','To be announced','division 01 planned business'],
+['Division 02','division-02.html','To be announced','division 02 planned business'],
+['Division 03','division-03.html','To be announced','division 03 planned business'],
+['Division 04','division-04.html','To be announced','division 04 planned business'],
+['Business Enquiries','business-enquiries.html','Write to info@singhcaizen.com','business enquiry enquiries partnership contact'],
 ['Sitemap','sitemap.html','All pages of this website','sitemap pages list']
 ];
 const ov=document.querySelector('.search-overlay'),sIn=document.querySelector('.search-overlay input'),sRes=document.querySelector('.search-results');
