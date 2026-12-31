@@ -72,14 +72,13 @@ nav.main>a.active,nav.main>.has-drop>a.active{border-color:var(--yellow)}
 html[data-theme="light"] .theme-icon-sun{display:none}
 html[data-theme="light"] .theme-icon-moon{display:block}
 /* Mega panel — full width, like tata.com */
-.mega{position:absolute;left:0;right:0;top:100%;background:var(--mega-bg);border-top:1px solid var(--line);box-shadow:var(--shadow);padding:38px 0 44px;opacity:0;visibility:hidden;transform:translateY(12px);transition:.32s;z-index:190}
-.has-drop:hover .mega,.has-drop:focus-within .mega{opacity:1;visibility:visible;transform:none}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--mega-bg);border-top:1px solid var(--line);box-shadow:var(--shadow);padding:38px 0 44px;opacity:0;visibility:hidden;z-index:190}
 .mega .mega-title{font-size:clamp(24px,3vw,34px);font-weight:600;color:var(--header-text);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .mega .mega-sub{font-weight:700;color:var(--header-text);padding:10px 0 16px;font-size:16px}
 .mega-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 44px}
 .mega-cols h5{font-size:17px;color:var(--header-text);margin:14px 0 10px;font-weight:600}
 .mega a.mlink{display:block;color:var(--muted);font-size:15.5px;padding:6px 0;transition:.2s}
-.mega a.mlink:hover{color:var(--blue-bright);transform:translateX(4px)}
+.mega a.mlink:hover{color:#E2A330}
 @media(max-width:1020px){
   nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--header-bg);flex-direction:column;align-items:stretch;padding:14px 6% 22px;gap:2px;border-bottom:1px solid var(--line);max-height:82vh;overflow:auto}
   nav.main.open{display:flex}
@@ -249,10 +248,6 @@ footer a.fl:hover{color:#fff;transform:translateX(3px)}
 :focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal-left,.reveal-right,.reveal-zoom{opacity:1;transform:none;transition:none}.hero-slide.active{animation:none}.parallax-band{background-attachment:scroll}}
 @media(min-width:981px){.m-wide{grid-column:span 2}}
-/* V4.1: mega panel must be fully opaque (no hero bleed-through) */
-html[data-theme="dark"] .mega{background:#050505}
-html[data-theme="light"] .mega{background:#ffffff}
-.mega{transition:opacity .18s ease,transform .18s ease,visibility .18s}
 
 /* V5 — Real logo (theme-aware) */
 .logo-img{height:48px;width:auto;display:block}
@@ -331,7 +326,7 @@ footer{padding:58px 0 34px}
 
 /* V8 — Smart header: hides on scroll down, returns on scroll up/stop; colour adapts to the section behind it (Tata-style) */
 header{transition:transform .45s cubic-bezier(.22,.8,.24,1),background .35s,box-shadow .35s}
-header.hdr-hide{transform:translateY(-101%)}
+@media(max-width:1020px){header.hdr-hide{transform:translateY(-101%)}}
 header.hdr-dark{--header-text:#ffffff;background:rgba(6,6,7,.92);backdrop-filter:blur(10px)}
 header.hdr-light{--header-text:#141414;background:rgba(255,255,255,.94);backdrop-filter:blur(10px)}
 header.hdr-dark:not(.scrolled),header.hdr-light:not(.scrolled){background:transparent;border-bottom-color:transparent;backdrop-filter:none;box-shadow:none}
@@ -339,8 +334,6 @@ header.hdr-dark .logo-w{display:block!important}
 header.hdr-dark .logo-d{display:none!important}
 header.hdr-light .logo-w{display:none!important}
 header.hdr-light .logo-d{display:block!important}
-header.hdr-dark .mega{background:#050505;--text:#f4f4f5;--muted:#b9bbc0;--line:#2c2d31;--header-text:#ffffff}
-header.hdr-light .mega{background:#ffffff;--text:#191919;--muted:#5a5a5a;--line:#e6e8eb;--header-text:#141414}
 
 /* V9 — Desktop keeps the classic column footer; phone keeps the clean Tata footer */
 .foot-m{display:none}
@@ -700,10 +693,6 @@ a.h-icon{text-decoration:none}
 .cookie-bar .btn:hover{color:#141416}
 
 /* V38 — glitch fixes (2026-10-25): bulletproof solid mega menu, grid-rows accordions (no truncation), cookie tick truth, careers hero inset */
-html[data-theme="dark"] .mega{background:#050505!important}
-html[data-theme="light"] .mega{background:#ffffff!important}
-header.kill-mega .mega{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translateY(10px)!important}
-header:has(.has-drop:hover),header:has(.mega:hover){background:var(--header-bg)}
 .faq-body,.comm-body{display:grid;grid-template-rows:0fr;max-height:none;transition:grid-template-rows .55s cubic-bezier(.2,.8,.25,1),padding .4s ease}
 .faq-item.open .faq-body,.comm.open .comm-body{grid-template-rows:1fr}
 .comm-body{padding-top:0;padding-bottom:0}
@@ -843,18 +832,6 @@ html.theme-anim .logo-img{animation:logoFade .95s ease}
 #preloader.hide .pl-logo-img{transform:translateY(-10px);opacity:0;transition:all .5s ease}
 #preloader.hide .pl-tag{opacity:0;transition:opacity .4s ease}
 
-/* V57 — mega menu colours follow the SITE THEME on desktop (they followed the header's
-   over-section adaptation while the panel background followed the theme = white-on-white in light mode) */
-@media(min-width:1021px){
- [data-theme="light"] .mega{background:#ffffff!important;--text:#191919!important;--muted:#55565c!important;--line:#e4e1d9!important;--header-text:#141414!important}
- [data-theme="light"] .mega .mega-title{color:#141414!important}
- [data-theme="light"] .mega .mega-sub{color:#55565c!important}
- [data-theme="light"] .mega a.mlink{color:#55565c!important}
- [data-theme="light"] .mega a.mlink:hover{color:#c00f2a!important}
- [data-theme="dark"] .mega{background:#070708!important;--text:#f4f4f5!important;--muted:#a7a9ae!important;--line:#2c2d31!important;--header-text:#ffffff!important}
- [data-theme="dark"] .mega .mega-title{color:#ffffff!important}
- [data-theme="dark"] .mega a.mlink:hover{color:#ff5b74!important}
-}
 
 /* V58 — mobile menu panel follows the dark drawer in BOTH themes; popup animation on the compositor only (no backdrop blur, no filter blur, shimmer settles); photo slots get a loading ground */
 @media(max-width:1020px){
@@ -941,18 +918,6 @@ html.theme-anim .logo-img{animation:logoFade .95s ease}
 .mega{top:calc(100% - 1px)}
 .mega::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px}
 
-/* ===== V67 — Header visibility fix (2026-12-05): when the mega menu is open, the header bar
-   must follow the SITE THEME (same as the mega panel), not the section behind it.
-   Bug: on the homepage in light mode, adapt() picks hdr-dark (white text + white logo)
-   over the hero, and the :has hover rule then painted the header background white
-   (theme --header-bg) — white logo, links and icons on white, all invisible.
-   Fix: mega open => header colours + logo variant switch together with the background. ===== */
-html[data-theme="light"] header:has(.has-drop:hover),html[data-theme="light"] header:has(.mega:hover),html[data-theme="light"] header:has(.has-drop:focus-within){background:#ffffff!important;--header-text:#141414!important;border-bottom-color:#e6e8eb}
-html[data-theme="light"] header:has(.has-drop:hover) .logo-w,html[data-theme="light"] header:has(.mega:hover) .logo-w,html[data-theme="light"] header:has(.has-drop:focus-within) .logo-w{display:none!important}
-html[data-theme="light"] header:has(.has-drop:hover) .logo-d,html[data-theme="light"] header:has(.mega:hover) .logo-d,html[data-theme="light"] header:has(.has-drop:focus-within) .logo-d{display:block!important}
-html[data-theme="dark"] header:has(.has-drop:hover),html[data-theme="dark"] header:has(.mega:hover),html[data-theme="dark"] header:has(.has-drop:focus-within){background:#050505!important;--header-text:#ffffff!important;border-bottom-color:#2c2d31}
-html[data-theme="dark"] header:has(.has-drop:hover) .logo-w,html[data-theme="dark"] header:has(.mega:hover) .logo-w,html[data-theme="dark"] header:has(.has-drop:focus-within) .logo-w{display:block!important}
-html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dark"] header:has(.mega:hover) .logo-d,html[data-theme="dark"] header:has(.has-drop:focus-within) .logo-d{display:none!important}
 
 /* === Chunky arrows (owner request 2026-12-06): thin text arrows made thick and bold, site-wide === */
 .lc-arrow{font-weight:900;-webkit-text-stroke:.9px currentColor;font-size:1.08em}
@@ -1025,7 +990,6 @@ html[data-theme="dark"] header:has(.has-drop:hover) .logo-d,html[data-theme="dar
   .mega .mega-sub{padding:7px 0 10px;font-size:15.5px;line-height:1.45}
   .mega-cols{gap:2px 36px}
   .mega a.mlink{font-size:15.5px;line-height:1.45;padding:6px 0}
-  nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:var(--yellow)}
 }
 
 /* ===== V73 — Premium homepage + leadership design/layout/animation (owner spec 2026-12-18).
@@ -1375,35 +1339,18 @@ body.lead-old .lc-arrow{color:var(--yellow)}
 @media(max-width:900px){.home-old .stats{grid-template-columns:1fr}}
 @media(max-width:1020px){.home-old .parallax-band{background-attachment:scroll}}
 
-/* ===== V84 — Header animation only (owner order 2026-12-21): normal homepage
-   stays; on laptop the header slides up while the page scrolls and slides
-   back down when the page rests, and the Business / About Us panel expands
-   downward out of the header and folds back into it, nav underline growing
-   left-to-right. Nothing else changes. ===== */
-@media(min-width:1021px){
-  header{transition:transform .55s cubic-bezier(.22,.61,.36,1),background .35s ease,box-shadow .35s ease}
-  header.hdr-hide{transform:translateY(-101%)}
-  .mega{opacity:0;visibility:hidden;transform:none;clip-path:inset(0 0 100% 0);box-shadow:none;border-bottom:1px solid var(--line);transition:clip-path .48s cubic-bezier(.22,.61,.36,1),opacity .3s ease,visibility 0s linear .48s}
-  .has-drop:hover .mega,.has-drop.mega-open .mega,.has-drop:focus-within .mega{opacity:1;visibility:visible;transform:none;clip-path:inset(0 0 0 0);transition:clip-path .48s cubic-bezier(.22,.61,.36,1),opacity .3s ease,visibility 0s}
-  .mega .container{opacity:0;transform:translateY(-12px);transition:opacity .25s ease,transform .3s cubic-bezier(.22,.61,.36,1)}
-  .has-drop:hover .mega .container,.has-drop.mega-open .mega .container,.has-drop:focus-within .mega .container{opacity:1;transform:none;transition:opacity .35s ease .08s,transform .45s cubic-bezier(.22,.61,.36,1) .05s}
-  header.kill-mega .mega{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:none!important;clip-path:inset(0 0 100% 0)!important}
-  nav.main>a,nav.main>.has-drop>a{position:relative}
-  nav.main>a::after,nav.main>.has-drop>a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
-  nav.main>a:hover::after,nav.main>.has-drop:hover>a::after,nav.main>.has-drop:focus-within>a::after,nav.main>a.active::after,nav.main>.has-drop>a.active::after{transform:scaleX(1)}
-  nav.main>.has-drop:hover>a,nav.main>.has-drop:focus-within>a{border-color:transparent}
-}
-
 /* ===== V85 — Opening animation, Tata-style (owner order 2026-12-21): on
    refresh/open the header slides down into place and the hero text rises in
    one by one. Fill-mode is backwards only, so the scroll hide/show header
    (V84) still owns the transform after the entrance finishes. ===== */
 @keyframes headerIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:1020px){
 header{animation:headerIn .65s cubic-bezier(.22,.61,.36,1) backwards}
 header .logo{animation:fadeIn .6s ease .15s backwards}
 header nav.main{animation:fadeIn .6s ease .28s backwards}
 header .nav-actions{animation:fadeIn .6s ease .4s backwards}
+}
 .home-old .hero-anim{animation:riseIn .9s cubic-bezier(.22,.8,.3,1) .35s both}
 .home-old .hero-anim.d1{animation-delay:.5s}
 .home-old .hero-anim.d2{animation-delay:.65s}
@@ -1589,15 +1536,12 @@ header,header.scrolled,header.hdr-dark,header.hdr-light{
  background:transparent !important;backdrop-filter:none !important;
  border-bottom:none !important;box-shadow:none !important;
  transition:transform .45s cubic-bezier(.22,1,.36,1),background .3s}
-header:has(.has-drop:hover),header:has(.mega:hover),header:has(.has-drop:focus-within){
- background:var(--mega-bg) !important}
 
 /* Pehle page ke baad header me kaali patti, Tata jaisi (LILA 2026-12-29) */
 body.past-hero header{background:#000 !important}
 body.past-hero header{--header-text:#ffffff}
 body.past-hero header .logo-w{display:block !important}
 body.past-hero header .logo-d{display:none !important}
-body.past-hero header .mega{background:#050505;--text:#f4f4f5;--muted:#b9bbc0;--line:#2c2d31;--header-text:#ffffff}
 
 /* ===== 2026-12-31 glitch fixes (LILA laptop report + live audit) ===== */
 @media (min-width:1021px) and (pointer:fine){
@@ -1733,9 +1677,57 @@ html.snap-home section.snap-sec>.container{width:min(1240px,92%) !important;marg
   nav.main>.has-drop{display:block}
   nav.main>a, nav.main>.has-drop>a{display:block;position:relative;padding:0 !important;border:0 !important;line-height:56px;font-family:'Lato',Arial,sans-serif;font-size:16px !important;font-weight:400 !important;letter-spacing:0}
   nav.main>a:hover, nav.main>.has-drop>a:hover{color:var(--header-text)}
-  nav.main>a::after, nav.main>.has-drop>a::after{bottom:9px;height:1px;background:#E2A330;transition:transform .3s ease}
+  nav.main>a::after, nav.main>.has-drop>a::after{bottom:9px;height:1px;background:#E2A330;transition:none}
   .nav-actions{justify-self:end;gap:20px}
   header .h-icon{width:44px;height:44px}
   header .h-icon svg{width:27px;height:27px;stroke-width:1.3}
   header .h-icon[data-open-search] svg{width:24px;height:24px}
+}
+
+/* ===== V111 — Desktop header animations, tata.com behaviour (LILA
+   2026-12-31 exact spec). Desktop only; mobile header unchanged.
+   Sizes/fonts/spacing from the exact sizing block above untouched. */
+@media(min-width:1021px){
+  /* 1. Page open: whole header slides down, nothing else fades */
+  @keyframes hdrSlideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+  header,header.scrolled,header.hdr-dark,header.hdr-light{animation:hdrSlideDown .45s ease-out backwards;
+    transition:transform .45s ease-out,opacity .4s ease,background-color .3s ease}
+  header.hdr-return{animation:hdrSlideDown .45s ease-out}
+  /* 3. Full-screen glide: header fades, never slides */
+  header.hdr-hide{transform:none;opacity:0;pointer-events:none;
+    transition:opacity .25s ease,background-color .3s ease}
+  /* 4. Black bar after first screen fades in .3s (background-color
+     transition above); dropdown open/close uses .45s/.4s below */
+  header.mega-on,header.mega-closing{transition:transform .45s ease-out,opacity .4s ease,background-color .45s ease}
+  header.mega-closing{transition:transform .45s ease-out,opacity .4s ease,background-color .4s ease}
+  /* 5. Dropdown: one shared background panel under the header */
+  .mega-panel{position:absolute;left:0;right:0;top:100%;height:0;opacity:0;
+    visibility:hidden;background:rgba(8,8,7,.96);pointer-events:none;z-index:189;
+    transition:height .45s ease,opacity .45s ease,visibility 0s}
+  header.mega-on .mega-panel{opacity:1;visibility:visible}
+  header.mega-closing .mega-panel{opacity:0;visibility:visible;
+    transition:height .4s ease,opacity .4s ease,visibility 0s linear .4s}
+  header.mega-on{background:rgba(8,8,7,.96)!important;--header-text:#ffffff}
+  header.mega-on .logo-w{display:block!important}
+  header.mega-on .logo-d{display:none!important}
+  header.mega-on nav.main>a,header.mega-on nav.main>.has-drop>a,
+  header.mega-on .h-icon{color:#ffffff;transition:none}
+  .mega{background:transparent;border:0;box-shadow:none;z-index:190;
+    color:#ffffff;--header-text:#ffffff;--text:#ffffff;
+    --muted:rgba(255,255,255,.78);--line:rgba(255,255,255,.18);
+    opacity:0;visibility:hidden;pointer-events:none;transition:none}
+  .has-drop.mega-open .mega{opacity:1;visibility:visible;pointer-events:auto;
+    transition:opacity 1.2s linear .15s}
+  .mega .mega-title,.mega .mega-sub,.mega-cols h5{color:#ffffff}
+  .mega a.mlink{color:#ffffff;transition:none}
+  /* 7. Dropdown link hover: gold instantly, no slide */
+  .mega a.mlink:hover{color:#E2A330!important;transform:none}
+  /* 6. Underline: no animation, only one at a time */
+  nav.main>a::after,nav.main>.has-drop>a::after{content:"";position:absolute;
+    left:0;right:0;transform:scaleX(0);transform-origin:left;transition:none}
+  nav.main>a:hover::after,nav.main>.has-drop:hover>a::after,
+  nav.main>.has-drop.mega-open>a::after,
+  nav.main>a.active::after,nav.main>.has-drop>a.active::after{transform:scaleX(1)}
+  nav.main:hover>a.active:not(:hover)::after,
+  nav.main:hover>.has-drop:not(:hover)>a.active::after{transform:scaleX(0)}
 }

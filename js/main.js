@@ -140,10 +140,11 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
  const sec=b.closest('section'),rail=sec?sec.querySelector('.rail'):document.querySelector('.rail');
  const btns=b.parentElement?[].slice.call(b.parentElement.querySelectorAll('button')):[];
  if(rail)rail.scrollBy({left:(btns.indexOf(b)?1:-1)*400,behavior:'smooth'})}));
-// Smart header: hide on scroll down, show on scroll up or when scrolling stops; adapt colour to section behind
+// Smart header: desktop header stays visible on normal scroll (LILA 2026-12-31);
+// mobile keeps hide-on-scroll-down. adapt() colours it to the section behind.
 (function(){
  const hdr=document.querySelector('header'); if(!hdr)return;
- let lastY=scrollY, ticking=false, restTimer=null;
+ let lastY=scrollY, ticking=false;
  function adapt(){
    let dark=null;
    try{
@@ -167,11 +168,8 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
  function onScroll(){
    const y=scrollY;
    if(innerWidth>1020){
-     /* Header animation (owner order): slides up while the page moves,
-        slides back down once the page rests. Top / open dropdown / search: stays. */
-     clearTimeout(restTimer);
-     if(y<=4 || document.querySelector('nav.main.open,.search-overlay.open,.has-drop:hover')) hdr.classList.remove('hdr-hide');
-     else{ hdr.classList.add('hdr-hide'); restTimer=setTimeout(()=>hdr.classList.remove('hdr-hide'),600); }
+     /* Desktop: normal scroll never hides the header. Only the
+        full-screen glide (glideTo/go) fades it via .hdr-hide. */
    }else{
      if(y>340 && y>lastY+4 && !document.querySelector('nav.main.open')) hdr.classList.add('hdr-hide');
      else if(y<lastY-4 || y<=340) hdr.classList.remove('hdr-hide');
@@ -180,8 +178,6 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
    if(!ticking){ticking=true;requestAnimationFrame(()=>{adapt();ticking=false})}
  }
  addEventListener('scroll',onScroll,{passive:true});
- addEventListener('mousemove',e=>{if(innerWidth>1020&&e.clientY<=6){clearTimeout(restTimer);hdr.classList.remove('hdr-hide');}},{passive:true});
- hdr.addEventListener('mouseenter',()=>clearTimeout(restTimer));
  addEventListener('resize',adapt);
  const mb=document.querySelector('.menu-btn'); if(mb)mb.addEventListener('click',()=>hdr.classList.remove('hdr-hide'));
  const tt=document.querySelector('.theme-toggle'); if(tt)tt.addEventListener('click',()=>setTimeout(adapt,60));
@@ -315,9 +311,15 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   function prevIdx(){ var y=window.scrollY; for(var i=stops.length-1;i>=0;i--){ if(stops[i]<y-6)return i; } return -1; }
   function go(i){ if(i<0||i>=stops.length||animating)return; var from=window.scrollY, to=stops[i];
     if(Math.abs(to-from)<4)return; animating=true; var t0=null;
+    var hdr=document.querySelector('header');
+    if(hdr)hdr.classList.add('hdr-hide'); /* fade out .25s (CSS) */
     function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/DUR), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-      window.scrollTo({top:from+(to-from)*e,behavior:'instant'}); if(p<1)requestAnimationFrame(step); else{animating=false;lockUntil=Date.now()+320;} }
-    requestAnimationFrame(step); }
+      window.scrollTo({top:from+(to-from)*e,behavior:'instant'});
+      if(p<1)requestAnimationFrame(step);
+      else{ animating=false; lockUntil=Date.now()+320;
+        if(hdr){ hdr.classList.remove('hdr-hide');
+          if(window.scrollY===0){ hdr.classList.remove('hdr-return'); void hdr.offsetWidth; hdr.classList.add('hdr-return'); } } } }
+    setTimeout(function(){ requestAnimationFrame(step); },200); /* glide starts 200ms after fade starts */ }
   function overlayOpen(){ return !!document.querySelector('.search-overlay.open,.menu-overlay.open'); }
   window.addEventListener('wheel',function(e){
     if(e.ctrlKey||overlayOpen())return;
@@ -417,16 +419,62 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   } }catch(e){}
 })();
 
-// Mega menu: Escape or scrolling closes it; moving the mouse back re-arms it
+// Mega menu (desktop, tata.com behaviour, LILA 2026-12-31): one shared
+// background panel under the header grows/shrinks in height; dropdown
+// text only fades in. Moving between menus keeps the panel open and
+// changes its height. Close on mouse leave, scroll, Esc, outside click.
+// Mobile drawer (<=1020px) is untouched: handlers below no-op there.
 (function(){ var hdr=document.querySelector('header'); if(!hdr)return;
- function kill(){ hdr.classList.add('kill-mega'); document.querySelectorAll('.has-drop.mega-open').forEach(function(li){li.classList.remove('mega-open');}); var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur(); }
- document.addEventListener('keydown',function(e){ if(e.key==='Escape')kill(); });
- var tick=false; window.addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ tick=false; if(document.querySelector('.has-drop:hover,.has-drop.mega-open'))kill(); }); },{passive:true});
- document.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('header'))kill(); });
+ var desktop=function(){ return window.innerWidth>1020; };
+ var panel=document.createElement('div'); panel.className='mega-panel'; panel.setAttribute('aria-hidden','true');
+ hdr.appendChild(panel);
+ var current=null, closeTimer=null;
+ function megaOf(li){ return li?li.querySelector('.mega'):null; }
+ function open(li){
+   if(!desktop())return;
+   clearTimeout(closeTimer);
+   if(current===li && hdr.classList.contains('mega-on'))return;
+   if(current && current!==li)current.classList.remove('mega-open'); /* old text hides at once */
+   current=li;
+   hdr.classList.remove('mega-closing');
+   hdr.classList.add('mega-on');
+   li.classList.add('mega-open'); /* new text fades in 1.2s linear .15s (CSS) */
+   var m=megaOf(li);
+   panel.style.height=(m?m.offsetHeight:0)+'px'; /* grows / changes height .45s (CSS) */
+ }
+ function close(){
+   if(!current && !hdr.classList.contains('mega-on'))return;
+   if(current)current.classList.remove('mega-open'); /* text disappears at once */
+   current=null;
+   hdr.classList.remove('mega-on');
+   hdr.classList.add('mega-closing'); /* panel shrinks upward + fades .4s (CSS) */
+   panel.style.height='0px';
+   clearTimeout(closeTimer);
+   closeTimer=setTimeout(function(){ hdr.classList.remove('mega-closing'); },420);
+   var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur();
+ }
+ document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&desktop())close(); });
+ var tick=false; window.addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ tick=false; if(desktop()&&current)close(); }); },{passive:true});
+ document.addEventListener('click',function(e){ if(desktop()&&(!e.target.closest||!e.target.closest('header')))close(); });
  document.querySelectorAll('.has-drop').forEach(function(li){
-   var closeTimer=null;
-   li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); li.classList.add('mega-open'); });
-   li.addEventListener('mouseleave',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); closeTimer=setTimeout(function(){li.classList.remove('mega-open');},240); });
+   li.addEventListener('mouseenter',function(){ open(li); });
+   li.addEventListener('mouseleave',function(e){
+     if(!desktop())return;
+     var to=e.relatedTarget;
+     if(to&&to.closest&&to.closest('.has-drop'))return; /* moving to another menu: panel stays */
+     close();
+   });
+   li.addEventListener('focusin',function(){ open(li); });
+   li.addEventListener('focusout',function(e){
+     if(!desktop())return;
+     if(e.relatedTarget&&li.contains(e.relatedTarget))return;
+     if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.has-drop'))return;
+     close();
+   });
+ });
+ window.addEventListener('resize',function(){
+   if(!desktop()){ if(current)close(); return; }
+   if(current){ var m=megaOf(current); panel.style.height=(m?m.offsetHeight:0)+'px'; }
  });
 })();
 
@@ -659,15 +707,18 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   function glideTo(y){
     lock=true;
     var hdr=document.querySelector('header');
-    if(hdr) hdr.classList.add('hdr-hide');
-    var start=scrollY, dist=y-start, t0=performance.now(), dur=1700;
+    if(hdr) hdr.classList.add('hdr-hide'); /* fade out .25s (CSS), no slide */
+    var start=scrollY, dist=y-start, t0=null, dur=1700;
     function step(t){
+      if(!t0)t0=t;
       var p=Math.min(1,(t-t0)/dur), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
       scrollTo(0,start+dist*e);
       if(p<1) requestAnimationFrame(step);
-      else { lock=false; if(hdr) hdr.classList.remove('hdr-hide'); }
+      else { lock=false;
+        if(hdr){ hdr.classList.remove('hdr-hide'); /* fade in .4s (CSS) */
+          if(scrollY===0){ hdr.classList.remove('hdr-return'); void hdr.offsetWidth; hdr.classList.add('hdr-return'); } } }
     }
-    requestAnimationFrame(step);
+    setTimeout(function(){ requestAnimationFrame(step); },200); /* glide starts 200ms after fade starts */
   }
   addEventListener('wheel',function(e){
     if(lock){ e.preventDefault(); return; }
