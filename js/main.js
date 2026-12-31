@@ -19,10 +19,11 @@ if(btn&&nav){
  }));
 }
 // Preloader
-addEventListener('load',()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')});setTimeout(()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')},4200);
+const hidePre=()=>{const p=document.getElementById('preloader');if(p)p.classList.add('hide')};addEventListener('DOMContentLoaded',()=>setTimeout(hidePre,350));addEventListener('load',hidePre);setTimeout(hidePre,1600);
 // Reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom,.img-reveal,.timeline').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.visible),.reveal-left:not(.visible),.reveal-right:not(.visible),.reveal-zoom:not(.visible)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('visible')}),1400);
 // Counters
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
  const end=+e.target.dataset.count,t0=performance.now();
@@ -410,7 +411,8 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
 (function(){ var hdr=document.querySelector('header'); if(!hdr)return;
  function kill(){ hdr.classList.add('kill-mega'); document.querySelectorAll('.has-drop.mega-open').forEach(function(li){li.classList.remove('mega-open');}); var a=document.activeElement; if(a&&a.closest&&a.closest('.has-drop'))a.blur(); }
  document.addEventListener('keydown',function(e){ if(e.key==='Escape')kill(); });
- var tick=false; window.addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ tick=false; if(document.querySelector('.has-drop:hover'))kill(); }); },{passive:true});
+ var tick=false; window.addEventListener('scroll',function(){ if(tick)return; tick=true; requestAnimationFrame(function(){ tick=false; if(document.querySelector('.has-drop:hover,.has-drop.mega-open'))kill(); }); },{passive:true});
+ document.addEventListener('click',function(e){ if(!e.target.closest||!e.target.closest('header'))kill(); });
  document.querySelectorAll('.has-drop').forEach(function(li){
    var closeTimer=null;
    li.addEventListener('mouseenter',function(){ hdr.classList.remove('kill-mega'); clearTimeout(closeTimer); li.classList.add('mega-open'); });
@@ -631,7 +633,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
  }
  function auto(){ if(reduced)return; clearInterval(timer); timer=setInterval(function(){show(cur+1);},6500); }
  auto();
- dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);auto();});});
+ dots.forEach(function(d,i){d.addEventListener('click',function(e){e.preventDefault();var y=window.scrollY;show(i);auto();d.blur();requestAnimationFrame(function(){if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y);});});});
 })();
 
 /* Tata pehla screen (LILA 2026-12-29): page ke start par wheel ek baar
@@ -640,6 +642,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
    Upar wheel ghumane par pehla screen wapas. */
 (function(){
   if(innerWidth<=1020) return;
+  if(document.documentElement.classList.contains('snap-home')) return;
   var hero=document.querySelector('section.hero,section.lead-hero,.page-hero,main>section:first-of-type,body>section:first-of-type');
   if(!hero) return;
   var lock=false;
@@ -677,3 +680,7 @@ document.querySelectorAll('form.t-subscribe').forEach(f=>{
   addEventListener('resize',check);
   check();
 })();
+
+/* Cookie button steps aside at footer so it never covers footer links */
+(function(){ var f=document.querySelector('footer'); if(!f||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(es){es.forEach(function(en){document.body.classList.toggle('fab-hide',en.isIntersecting);});},{threshold:.12}).observe(f); })();

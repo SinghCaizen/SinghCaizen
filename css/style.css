@@ -1616,3 +1616,29 @@ body.past-hero header .mega{background:#050505;--text:#f4f4f5;--muted:#b9bbc0;--
  header .h-icon{width:42px;height:42px}
  header .h-icon svg{width:23px;height:23px}
 }
+
+/* ===== 2026-12-31 glitch fixes (LILA laptop report + live audit) ===== */
+@media (min-width:1021px) and (pointer:fine){
+  html.snap-home section.snap-sec{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  html.snap-home section.hero.snap-sec{justify-content:flex-end}
+  html.snap-home section.snap-sec>.container{width:100%}
+  html.snap-home footer{scroll-snap-align:start}
+}
+@media (max-width:1020px){
+  html.snap-home{scroll-snap-type:none}
+  html.snap-home .snap-sec{scroll-snap-align:none}
+}
+body.fab-hide .cookie-fab{opacity:0;pointer-events:none;transform:translateY(10px)}
+.pref-modal{scroll-padding-bottom:96px}
+.pref-status{padding:0 28px 20px}
+.pref-grid{padding-bottom:18px}
+
+/* Big full-screen page hero (Tata pattern, LILA 2026-12-31) */
+.big-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background-size:cover;background-position:center;color:#fff;overflow:hidden}
+.big-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 30%,rgba(0,0,0,.86))}
+.big-hero-in{position:relative;z-index:2;padding:170px 0 84px;width:100%}
+.big-hero .eyebrow{color:#ffb59d}
+.big-hero h1{color:#fff;font-size:clamp(38px,5.6vw,66px);font-weight:800;max-width:860px}
+.big-hero-lead{font-size:19px;color:#edeae2;margin-top:16px;max-width:640px}
+.chero{min-height:100svh}
+@media(max-width:1020px){.big-hero{min-height:92svh}.big-hero-in{padding:140px 0 64px}}
