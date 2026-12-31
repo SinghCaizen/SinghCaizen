@@ -1561,7 +1561,7 @@ body.fab-hide .cookie-fab{opacity:0;pointer-events:none;transform:translateY(10p
 
 /* Big full-screen page hero (Tata pattern, LILA 2026-12-31) */
 .big-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background-size:cover;background-position:center;color:#fff;overflow:hidden}
-.big-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28) 30%,rgba(0,0,0,.86))}
+.big-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 24%,rgba(0,0,0,.86))}
 .big-hero-in{position:relative;z-index:2;padding:170px 0 84px;width:100%}
 .big-hero .eyebrow{color:#ffb59d}
 .big-hero h1{color:#fff;font-size:clamp(38px,5.6vw,66px);font-weight:800;max-width:860px}
@@ -1731,3 +1731,6 @@ html.snap-home section.snap-sec>.container{width:min(1240px,92%) !important;marg
   nav.main:hover>a.active:not(:hover)::after,
   nav.main:hover>.has-drop:not(:hover)>a.active::after{transform:scaleX(0)}
 }
+
+/* 2026-12-31 header safed hero par (LILA screenshot): hero ke upar halki kaali parat */
+.hero::before,.chero::after,.lead-hero::after,.world-hero::after{content:"";position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none;z-index:1}

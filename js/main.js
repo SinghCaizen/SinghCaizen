@@ -152,7 +152,7 @@ document.querySelectorAll('.rail-nav button').forEach(b=>b.addEventListener('cli
      for(const el of els){
        if(hdr.contains(el)||el===hdr) continue;
        const sec=el.closest('section,footer'); if(!sec) continue;
-       if(sec.matches('.hero,.parallax-band,footer')){dark=true;break}
+       if(sec.matches('.hero,.big-hero,.chero,.lead-hero,.world-hero,.parallax-band,footer')){dark=true;break}
        const bg=getComputedStyle(sec).backgroundColor;
        const m=bg.match(/[\d.]+/g);
        if(!m) continue;
