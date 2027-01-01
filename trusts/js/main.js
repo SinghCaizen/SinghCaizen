@@ -330,11 +330,15 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 (function(){ var y=document.getElementById('yr'); if(y)y.textContent=new Date().getFullYear(); })();
 (function(){
   var top=document.querySelector('.backtop'); if(!top) return;
-  var ring=top.querySelector('.ring'), C=132;
-  function on(){ var y=window.scrollY||0, max=document.documentElement.scrollHeight-innerHeight;
+  var ring=top.querySelector('.ring'), C=2*Math.PI*21, ticking=false;
+  function on(){ ticking=false; var y=window.scrollY||0;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var frac=max>0?Math.min(Math.max(y/max,0),1):0;
     top.classList.toggle('show',y>500);
-    if(ring) ring.style.strokeDashoffset=String(C-(max>0?C*Math.min(y/max,1):0)); }
-  addEventListener('scroll',on,{passive:true}); on();
+    if(ring) ring.style.strokeDashoffset=String(C*(1-frac)); }
+  function queue(){ if(!ticking){ ticking=true; requestAnimationFrame(on); } }
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',queue); on();
   top.addEventListener('click',function(){ if(REDUCED){window.scrollTo(0,0);return;}
     var y0=window.scrollY||0,t0=null;
     function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/700,1),e=1-Math.pow(1-p,4);
