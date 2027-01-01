@@ -3794,3 +3794,15 @@ html body .pub-card>.slot-pub,html body .pg-card>.pg-slot,html body .prio-card>.
 html body .feat>.slot-feat{aspect-ratio:4/3.2 !important;margin-top:auto}
 html body .story>.slot-story{aspect-ratio:4/3 !important}
 html body .feat:hover>.slot-feat,html body .story:hover>.slot-story{background:transparent !important}
+
+/* ===== v119 LILA 2027-01-01: card muda hua parchai (curled shadow) + home About section ===== */
+html body .feat,html body .story,html body .pg-card,html body .report,html body .pub-card,html body .prio-card{overflow:visible !important;isolation:isolate}
+html body .feat::before,html body .story::before,html body .pg-card::before,html body .report::before,html body .pub-card::before,html body .prio-card::before{border-radius:inherit}
+html body .feat>.slot-feat,html body .story>.slot-story{border-radius:0 0 18px 18px !important;overflow:hidden}
+html body .feat::after,html body .story::after,html body .pg-card::after,html body .report::after,html body .pub-card::after,html body .prio-card::after{
+ content:"";position:absolute;left:3%;right:3%;bottom:-9px;height:28px;z-index:-1;pointer-events:none;
+ background:radial-gradient(52% 100% at 10% 50%,rgba(0,0,0,.40),transparent 70%),radial-gradient(52% 100% at 90% 50%,rgba(0,0,0,.40),transparent 70%);
+ filter:blur(7px);transform:rotate(-.6deg)}
+html body .about-grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1100px){html body .about-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){html body .about-grid{grid-template-columns:1fr}}
