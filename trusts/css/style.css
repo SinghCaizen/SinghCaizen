@@ -1897,10 +1897,10 @@ html.js .rv.on{opacity:1;transform:none}
    with a gentle ease (no front-loaded half-fill). */
 html body .feat::before,html body .story::before,html body .report::before,html body .pub-card::before,html body .pg-card::before,html body .prin::before,html body .cat-tile::before,html body .prio-card::before,html body .quick-card::before,html body .gov-card::before,html body .foot-tile::before,html body .voice::before,html body .callout::before,html body .pullquote::before{
  clip-path:ellipse(0px 0px at var(--bx,50%) var(--by,50%)) !important;
- transition:clip-path .6s cubic-bezier(.5,0,.3,1) !important}
+ transition:clip-path .45s cubic-bezier(.5,0,.3,1) !important}
 html body .feat:hover::before,html body .feat:focus-visible::before,html body .story:hover::before,html body .story:focus-visible::before,html body .report:hover::before,html body .pub-card:hover::before,html body .pg-card:hover::before,html body .prin:hover::before,html body .cat-tile:hover::before,html body .prio-card:hover::before,html body .quick-card:hover::before,html body .gov-card:hover::before,html body .foot-tile:hover::before,html body .voice.act:hover::before,html body .callout:hover::before,html body .pullquote:hover::before,html body .feat.bubble-on::before,html body .story.bubble-on::before,html body .pg-card.bubble-on::before,html body .quick-card.bubble-on::before{
  clip-path:ellipse(var(--br,220%) var(--br,220%) at var(--bx,50%) var(--by,50%)) !important;
- transition:clip-path .64s cubic-bezier(.4,.15,.3,1) !important}
+ transition:clip-path .5s cubic-bezier(.4,.15,.3,1) !important}
 /* text crossfades WITH the bubble, same duration, tiny delay only:
    mid-fill text is mid-tone, readable on white and on colour, never
    black-on-red stuck like the Tata screenshot moment */
@@ -1911,9 +1911,9 @@ html body .feat:hover h3,html body .feat:hover p,html body .feat:hover .eyebrow,
 @media(prefers-reduced-motion:reduce){
  /* core bubble still runs on her Windows-animation-off PC, same timing */
  html body .feat::before,html body .story::before,html body .report::before,html body .pub-card::before,html body .pg-card::before,html body .prin::before,html body .cat-tile::before,html body .prio-card::before,html body .quick-card::before,html body .gov-card::before,html body .foot-tile::before,html body .voice::before,html body .callout::before,html body .pullquote::before{
-  transition:clip-path .6s cubic-bezier(.5,0,.3,1) !important}
+  transition:clip-path .45s cubic-bezier(.5,0,.3,1) !important}
  html body .feat:hover::before,html body .story:hover::before,html body .report:hover::before,html body .pub-card:hover::before,html body .pg-card:hover::before,html body .prin:hover::before,html body .cat-tile:hover::before,html body .prio-card:hover::before,html body .quick-card:hover::before,html body .gov-card:hover::before,html body .foot-tile:hover::before,html body .voice.act:hover::before,html body .callout:hover::before,html body .pullquote:hover::before{
-  transition:clip-path .64s cubic-bezier(.4,.15,.3,1) !important}
+  transition:clip-path .5s cubic-bezier(.4,.15,.3,1) !important}
 }
 
 /* ===== v57 header pill + Footprint ghost (user Tata screenshot) =====
@@ -3613,14 +3613,6 @@ html body .ghost-title{padding-top:26px !important}
  html body .ghost-title{padding-top:16px !important}
 }
 
-/* ===== v105 social icon aur chhote, Tata jitne (LILA 2026-12-28) ===== */
-@media(min-width:769px){
- html body .hdr-socials a{width:34px !important;height:34px !important}
- html body .hdr-socials svg{width:14px !important;height:14px !important}
- html body .hdr-icon{width:34px !important;height:34px !important}
- html body .hdr-icon svg{width:16px !important;height:16px !important;stroke-width:1.6 !important}
-}
-
 /* ===== v106 menu khulne ki animation Tata jaisi (LILA 2026-12-28) =====
    Menu khulte hi: upar wale naam ek-ek karke neeche se uthte hain,
    kaali line left se right banti hai, phir card ek-ek karke
@@ -3674,3 +3666,68 @@ html body .menu-rule i{height:10px !important;top:-4px !important;border-radius:
 
 /* page badalte time buffering/logo screen nahi (LILA 2026-12-28) */
 #preloader,.preloader{display:none !important}
+
+/* ===== v123 clean desktop header (exact spec) + card arrow/bubble =====
+   Consolidates scrolled-header geometry/icons/burger into ONE block.
+   Card: bubble fills text area from cursor point, image stays visible
+   above the fill; arrow exits top-right and re-enters from bottom-left. */
+.feat::before,.story::before{z-index:2 !important}
+.feat>.slot-feat,.story>.slot-story{position:relative;z-index:3 !important}
+.feat>h3,.feat>p,.feat>.eyebrow,.story>h3,.story>p,.story>.eyebrow{position:relative;z-index:4}
+.feat-arr,.pg-arr,.quick-arr{overflow:visible}
+@keyframes arr-cycle{
+ 0%{transform:translate(0,0);opacity:1}
+ 38%{transform:translate(15px,-15px);opacity:0}
+ 39%{transform:translate(-15px,15px);opacity:0}
+ 72%{transform:translate(0,0);opacity:1}
+ 100%{transform:translate(0,0);opacity:1}}
+.feat:hover .feat-arr,.feat:focus-visible .feat-arr,
+.pg-card:hover .pg-arr,.pg-card:focus-visible .pg-arr,
+.quick-card:hover .quick-arr,.quick-card:focus-visible .quick-arr{
+ animation:arr-cycle .55s cubic-bezier(.4,.15,.3,1) both;color:#fff !important}
+@media(min-width:1101px){
+ .hdr.scrolled{position:fixed !important;top:20px !important;left:60px !important;right:60px !important;
+  height:52px !important;box-sizing:border-box !important;padding:0 25px !important;
+  border-radius:999px !important;border:1px solid rgba(128,128,128,.5) !important;
+  box-shadow:none !important;align-items:center !important;justify-content:space-between !important}
+ body:not(.menu-open):not(.search-open) .hdr.scrolled{
+  background:rgba(90,90,90,.58) !important;
+  -webkit-backdrop-filter:blur(12px) !important;backdrop-filter:blur(12px) !important;color:#fff !important}
+ .hdr.scrolled .logo-txt{font-size:24px !important;font-weight:700 !important;color:#fff !important;white-space:nowrap !important;line-height:1 !important}
+ .hdr.scrolled .logo-txt b{font-weight:700 !important}
+ .hdr-right{display:flex !important;align-items:center !important}
+ .hdr.scrolled .hdr-icon,.hdr.scrolled .hdr-socials a,.hdr.scrolled .burger{
+  width:40px !important;height:40px !important;flex:none !important;display:grid !important;place-items:center !important}
+ .hdr.scrolled .hdr-socials{display:flex !important;align-items:center !important;gap:0 !important}
+ .hdr.scrolled .hdr-div{display:block !important;width:1px !important;height:34px !important;
+  margin:0 10px !important;background:rgba(255,255,255,.4) !important;flex:none !important;opacity:1 !important}
+ .hdr.scrolled .burger{margin-left:10px !important;position:relative !important}
+ /* shared icon sizes, scrolled and pre-scroll */
+ .hdr .search-open svg{width:18px !important;height:18px !important}
+ .hdr .hdr-socials a[aria-label*="Instagram"] svg{width:19px !important;height:19px !important}
+ .hdr .hdr-socials a[aria-label*="Facebook"] svg{width:10px !important;height:17px !important}
+ .hdr .hdr-socials a[aria-label*="LinkedIn"] svg{width:16px !important;height:16px !important}
+ .hdr .hdr-socials a[aria-label*="on X"] svg{width:13px !important;height:14px !important}
+ .hdr .hdr-socials a[aria-label*="YouTube"] svg{width:25px !important;height:17px !important}
+ .hdr .share-btn svg{width:17px !important;height:18px !important}
+ .hdr.scrolled .hdr-icon::before,.hdr.scrolled .hdr-socials a::before,.hdr.scrolled .burger::before{
+  width:40px !important;height:40px !important;margin:-20px 0 0 -20px !important}
+ /* hamburger: 2.5px lines, centres 8px apart, right-aligned */
+ .hdr.scrolled .burger i{position:absolute !important;height:2.5px !important;border-radius:2.5px !important;
+  background:#fff !important;opacity:1 !important;margin-left:0 !important}
+ .hdr.scrolled .burger i:nth-child(1){left:7px !important;width:26px !important;top:10.75px !important}
+ .hdr.scrolled .burger i.mid{left:12px !important;width:21px !important;top:18.75px !important}
+ .hdr.scrolled .burger i:nth-child(3){left:7px !important;width:26px !important;top:26.75px !important}
+ .hdr.scrolled .burger:hover i.mid,.hdr.scrolled .burger:focus-visible i.mid{
+  left:12px !important;width:21px !important;margin-left:0 !important;opacity:1 !important}
+ body.menu-open .hdr.scrolled .burger i:nth-child(1),
+ body.menu-open .hdr.scrolled .burger:hover i:nth-child(1){
+  left:7px !important;width:26px !important;transform:translateY(8px) rotate(45deg) !important}
+ body.menu-open .hdr.scrolled .burger i.mid,
+ body.menu-open .hdr.scrolled .burger:hover i.mid{opacity:0 !important;width:0 !important;left:20px !important}
+ body.menu-open .hdr.scrolled .burger i:nth-child(3),
+ body.menu-open .hdr.scrolled .burger:hover i:nth-child(3){
+  left:7px !important;width:26px !important;transform:translateY(-8px) rotate(-45deg) !important}
+ body.menu-open .hdr.scrolled .burger i{background:#111 !important}
+ body.menu-open .hdr.scrolled .burger:hover i{background:#fff !important}
+}
