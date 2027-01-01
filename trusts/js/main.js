@@ -283,7 +283,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
     Object.keys(rows).forEach(function(top){
       rows[top].sort(function(a,b){return a.getBoundingClientRect().left-b.getBoundingClientRect().left;});
       rows[top].forEach(function(el,k){
-        if(k>0) el.style.setProperty('--rvd',Math.min(k*120,480)+'ms');
+        if(k>0) el.style.setProperty('--rvd',Math.min(k*150,600)+'ms');
       });
     });
   });
@@ -321,7 +321,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   els.forEach(function(el){el.textContent=fmt(el,0);});
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting)return; io.unobserve(e.target);
     var el=e.target,n=parseInt(el.getAttribute('data-count'),10),t0=null;
-    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/1800,1);
+    function step(t){ if(!t0)t0=t; var pr=Math.min((t-t0)/1500,1);
       el.textContent=fmt(el,Math.round(n*(pr===1?1:1-Math.pow(1-pr,3)))); if(pr<1)requestAnimationFrame(step); }
     requestAnimationFrame(step); }); },{threshold:.15});
   els.forEach(function(el){io.observe(el);}); setTimeout(function(){els.forEach(function(el){if(el.textContent==='0')el.textContent=fmt(el,parseInt(el.getAttribute('data-count'),10));});},6000);
@@ -720,4 +720,28 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   window.addEventListener('mousedown',function(e){
     if(e.clientX>=document.documentElement.clientWidth-18){ target=null; if(raf){cancelAnimationFrame(raf);raf=null;} }
   });
+})();
+
+// v115: page-type classes for thematic/text/FAQ styling + FAQ accordion.
+// No text, links or structure changed; classes only.
+(function(){
+  var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+  var themes={'healthcare.html':'pg-theme-healthcare','rural-livelihoods.html':'pg-theme-rural','education.html':'pg-theme-education','water-sanitation-hygiene.html':'pg-theme-water','safeguarding-planet.html':'pg-theme-planet'};
+  if(themes[page]) document.body.classList.add(themes[page]);
+  if(['privacy.html','terms.html','legal.html','caution.html'].indexOf(page)>-1) document.body.classList.add('pg-text');
+  if(page==='faqs.html'){
+    document.body.classList.add('pg-faq');
+    document.querySelectorAll('.pg-stack>.rv').forEach(function(item){
+      item.setAttribute('tabindex','0'); item.setAttribute('role','button');
+      item.setAttribute('aria-expanded','false');
+      function toggle(){
+        var open=item.classList.toggle('faq-open');
+        item.setAttribute('aria-expanded',open?'true':'false');
+      }
+      item.addEventListener('click',toggle);
+      item.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
+      });
+    });
+  }
 })();
