@@ -3806,3 +3806,29 @@ html body .feat::after,html body .story::after,html body .pg-card::after,html bo
 html body .about-grid{grid-template-columns:repeat(3,1fr)}
 @media(max-width:1100px){html body .about-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){html body .about-grid{grid-template-columns:1fr}}
+
+/* ===== v120 LILA 2027-01-01: header Tata se naap kar (tatatrusts.org menu.css measured) ===== */
+/* Tata measured: outer padding 20px 60px; pill height 50px; inner padding 0 25px; radius 25px;
+   scrolled bg rgba(0,0,0,.38) blur(12px) border 1px rgba(255,255,255,.20);
+   icon button 40x40, svg 18x18; divider 1x34 rgba(255,255,255,.5), group padding 0 10px */
+html body .hdr{top:20px;left:60px;right:60px;height:50px;padding:0 25px;border-radius:25px}
+html body .hdr.scrolled{top:20px;left:60px;right:60px;height:50px;padding:0 25px;border-radius:25px;
+ background:rgba(0,0,0,.38) !important;border:1px solid rgba(255,255,255,.20);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:none}
+html body .logo-txt{font-size:18px;font-weight:800;letter-spacing:.02em}
+html body .hdr-icon,html body .hdr-socials a,html body .burger,html body .person-link{width:40px;height:40px;min-width:40px;min-height:40px}
+html body .hdr-icon::before,html body .hdr-socials a::before,html body .burger::before,html body .person-link::before{width:40px;height:40px;margin:-20px 0 0 -20px}
+html body .hdr-icon svg,html body .hdr-socials svg{width:18px;height:18px}
+html body .hdr-div{width:1px;height:34px;margin:0 10px;background:rgba(255,255,255,.5) !important}
+html body .hdr.scrolled .hdr-div{height:34px;margin:0 10px}
+html body .burger i{left:9px;width:22px;height:2px !important}
+html body .burger i:nth-child(1){top:14px}html body .burger i.mid{top:19px}html body .burger i:nth-child(3){top:24px}
+html body .burger:hover i.mid,html body .burger:focus-visible i.mid{width:14px;margin-left:8px}
+@media(max-width:1199px){html body .hdr-socials{display:none !important}}
+@media(max-width:991px){
+ html body .hdr,html body .hdr.scrolled{top:15px;left:15px;right:15px;height:50px;padding:0 18px}
+ html body .hdr-icon svg,html body .hdr-socials svg{width:16px;height:16px}
+ html body .logo-txt{font-size:16px}}
+@media(max-width:576px){
+ html body .hdr,html body .hdr.scrolled{top:12px;left:14px;right:14px;padding:0 20px}
+ html body .logo-txt{font-size:15px}}
