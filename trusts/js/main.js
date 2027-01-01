@@ -192,11 +192,11 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
   function paint(){ slides.forEach(function(s,k){ s.classList.toggle('act',k===i); s.setAttribute('aria-hidden',k===i?'false':'true'); });
     dots.forEach(function(d,k){ d.classList.toggle('act',k===i);
       var bar=d.querySelector('i'); if(bar){ bar.style.animation='none'; void bar.offsetWidth;
-        if(k===i&&!paused&&!REDUCED) bar.style.animation=''; } }); }
+        if(k===i&&!paused) bar.style.animation=''; } }); }
   function go(n){ i=(n+slides.length)%slides.length; paint(); }
   function overlayOpen(){ return document.body.classList.contains('menu-open')||document.body.classList.contains('search-open')||!!document.querySelector('.pref-overlay.show'); }
   function tick(){ if(paused||document.hidden||overlayOpen()) return; go(i+1); }
-  function restart(){ if(REDUCED) return; if(timer)clearInterval(timer); timer=setInterval(tick,6000); paint(); }
+  function restart(){ if(timer)clearInterval(timer); timer=setInterval(tick,5000); paint(); }
   function setPaused(p){ paused=p; paint(); }
   var prev=document.querySelector('.notch-prev'), next=document.querySelector('.notch-next');
   if(prev) prev.addEventListener('click',function(){ go(i-1); restart(); });

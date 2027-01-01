@@ -3782,3 +3782,15 @@ html body .backtop .ring-bg{stroke:#e3e3e3}
 html body .backtop .ring{stroke:#c8102e;stroke-dasharray:131.95;stroke-dashoffset:131.95;stroke-linecap:round;transition:none}
 html body .backtop span{position:relative;z-index:1;line-height:1}
 @media(max-width:768px){html body .backtop{width:52px;height:52px;right:16px;bottom:16px}}
+
+/* ===== v118 LILA 2027-01-01: card rang image ko na dhake, image badi ===== */
+html body .feat::before,html body .story::before,html body .report::before,html body .pub-card::before,html body .pg-card::before,html body .prio-card::before{z-index:0 !important}
+html body .feat .eyebrow,html body .feat h3,html body .feat p,html body .feat .feat-arr,
+html body .story .eyebrow,html body .story h3,html body .story p,
+html body .report h3,html body .report p,html body .pub-card h3,html body .pub-card p,
+html body .pg-card h3,html body .pg-card p{position:relative;z-index:1}
+html body .feat>.slot-feat,html body .story>.slot-story,html body .report>.slot-report,
+html body .pub-card>.slot-pub,html body .pg-card>.pg-slot,html body .prio-card>.slot-prio{position:relative;z-index:2}
+html body .feat>.slot-feat{aspect-ratio:4/3.2 !important;margin-top:auto}
+html body .story>.slot-story{aspect-ratio:4/3 !important}
+html body .feat:hover>.slot-feat,html body .story:hover>.slot-story{background:transparent !important}
