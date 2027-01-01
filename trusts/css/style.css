@@ -3765,3 +3765,10 @@ body.pg-faq .pg-stack>.rv.faq-open p{display:block}
  html.js .rv,html.js .ghost-wrap .ghost-title{transform:none !important;transition:opacity .2s ease !important}
  html body .feat::before,html body .story::before{transition:none !important}
 }
+
+/* ===== v116 LILA 2027-01-01: har jagah related image/video, family-name slot khaali ===== */
+.slot>img,.slot>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot .slot-tag{z-index:3}
+.hero .slot-hero::before,.slot-banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,8,6,.62) 0%,rgba(10,8,6,.34) 46%,rgba(10,8,6,.08) 78%),linear-gradient(0deg,rgba(10,8,6,.38),transparent 42%)}
+.slot-hero>img,.slot-hero>video,.slot-banner>img,.slot-banner>video{z-index:0}
+@media(prefers-reduced-motion:reduce){.slot>video{display:none}}
