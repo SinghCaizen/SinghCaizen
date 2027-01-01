@@ -3731,3 +3731,12 @@ html body .menu-rule i{height:10px !important;top:-4px !important;border-radius:
  body.menu-open .hdr.scrolled .burger i{background:#111 !important}
  body.menu-open .hdr.scrolled .burger:hover i{background:#fff !important}
 }
+
+/* Representative media (content completion) */
+.slot{overflow:hidden;position:relative}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot-menu img{width:100%;height:100%;object-fit:cover;display:block}
+.rep-tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.trust-video{margin:28px 0}
+.trust-video video{width:100%;max-width:880px;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#111;display:block}
+.trust-video figcaption{font-size:13px;color:#666;margin-top:8px}
